@@ -852,9 +852,9 @@
         <button class="calc-btn" onclick="calcCOP()">คำนวณ COP</button>
         <div class="readout" id="cop-out"></div>
         <p class="note" style="margin-top:12px">
-        COP<sub>heating</sub> = COP<sub>cooling</sub> + 1 &nbsp;•&nbsp; EER = COP × 3.412 &nbsp;•&nbsp; kW/ton = 3.5168 / COP<br>
-        <b>อ้างอิงคร่าว ๆ (Full load):</b> Air-cooled chiller COP ~2.7–3.5 (1.0–1.3 kW/ton) • Water-cooled screw ~4.5–5.8 (0.60–0.78 kW/ton) • Water-cooled centrifugal ~5.8–7.0 (0.50–0.60 kW/ton)<br>
-        หากป้อน SST/SCT จะคำนวณ Carnot COP และ % ของ Carnot (Second-law efficiency) ให้ด้วย — ใช้เพื่อเปรียบเทียบเชิงทฤษฎีเท่านั้น ไม่มีช่วงเดียวที่ใช้ตัดสินเครื่องทุกชนิด</p>
+        COP<sub>heating</sub> ต้องคำนวณจากกำลังความร้อนที่จ่ายจริง ÷ กำลังไฟฟ้าภายในขอบเขตเดียวกัน ไม่ควรอนุมานจาก COP cooling<br>
+        EER = COP × 3.412 (Btu/W·h) • kW/ton = 3.5168 / COP; เปรียบเทียบค่า COP เมื่อเงื่อนไขทดสอบและขอบเขตพลังงานตรงกัน<br>
+        หากป้อน SST/SCT จะแสดง COP ของ Carnot และอัตราส่วน COP จริงต่อ Carnot เพื่ออ้างอิงเชิงทฤษฎี ไม่ใช่เกณฑ์ผ่าน/ไม่ผ่าน</p>
       </div>
     </div>
   </section>
