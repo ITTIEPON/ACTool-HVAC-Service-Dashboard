@@ -1233,19 +1233,25 @@
   <section class="panel hide" id="panel-troubleshooting">
     <div class="card">
       <h2>Troubleshooting Assistant</h2>
-      <p class="desc">ค้นจากชื่อ Alarm, อาการ หรือสาเหตุที่เป็นไปได้ แล้วรวบรวมข้อมูลให้ช่างตรวจต่อ</p>
+      <p class="desc">เลือกหมวดระบบและรุ่นเครื่องหรือหน้าจอควบคุมก่อน จากนั้นค้น Alarm, Error Code, อาการ หรือสาเหตุ</p>
       <div class="warn-line"><b>ขอบเขตความปลอดภัย:</b> ฐานข้อมูลนี้เป็นแนวทางคัดกรองเบื้องต้น ไม่ใช่ขั้นตอนซ่อม ผู้ใช้ทั่วไปให้ทำเฉพาะการอ่าน/ถ่ายภาพหน้าจอจากที่ปลอดภัย ห้ามเปิดตู้ไฟ ถอดฝาครอบ แตะสายหรือชิ้นส่วน รีเซ็ต Alarm ซ้ำ หรือจัดการสารทำความเย็น หากมีควัน กลิ่นไหม้ น้ำรั่วใกล้ไฟ หรือสงสัยสารทำความเย็นรั่ว ให้ถอยห่างและแจ้งผู้ใหญ่/ผู้ดูแลอาคารทันที</div>
-      <p class="note">รหัสตัวเลข เช่น E01/Fxx ไม่มีความหมายสากลเดียวกัน ต้องทราบยี่ห้อ รุ่น และรุ่น controller ก่อนเทียบคู่มือ ฐานตั้งต้นนี้จึงใช้ชื่อ Alarm/อาการทั่วไป และจะไม่เดารหัสเฉพาะรุ่น</p>
-      <div class="field row">
-        <div><label for="trouble-search">ค้น Alarm / Error Code / อาการ / สาเหตุ</label><input type="search" id="trouble-search" placeholder="เช่น HP, low water flow, น้ำแข็งเกาะคอยล์"></div>
-        <div><label for="trouble-category">หมวดระบบ</label>
-          <select id="trouble-category">
-            <option value="">ทุกหมวด</option><option value="condenser">Condenser / แรงดันสูง</option>
-            <option value="refrigerant">วงจรสารทำความเย็น</option><option value="water">น้ำ / Chiller</option>
-            <option value="air-water">ลม / น้ำ / คอยล์</option><option value="controls">Sensor / Controls</option>
-            <option value="electrical">Compressor / Drive</option><option value="performance">สมรรถนะ</option>
-          </select>
-        </div>
+      <p class="note">รหัสตัวเลข เช่น E01/Fxx ไม่มีความหมายสากลเดียวกัน ต้องเลือกยี่ห้อ/รุ่นเครื่องหรือหน้าจอให้ตรงก่อนเทียบข้อมูล</p>
+      <div class="field">
+        <label for="trouble-category">1. เลือกหมวดระบบ</label>
+        <select id="trouble-category">
+          <option value="">เลือกหมวดระบบ</option><option value="condenser">Condenser / แรงดันสูง</option>
+          <option value="refrigerant">วงจรสารทำความเย็น</option><option value="water">น้ำ / Chiller</option>
+          <option value="air-water">ลม / น้ำ / คอยล์</option><option value="controls">Sensor / Controls</option>
+          <option value="electrical">Compressor / Drive</option><option value="performance">สมรรถนะ</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="trouble-model">2. เลือกรุ่น Chiller / หน้าจอควบคุม</label>
+        <select id="trouble-model" disabled><option value="">เลือกหมวดระบบก่อน</option></select>
+      </div>
+      <div class="field">
+        <label for="trouble-search">3. ค้น Alarm / Error Code / อาการ / สาเหตุ</label>
+        <input type="search" id="trouble-search" placeholder="เช่น HP, E01, low water flow" disabled>
       </div>
       <div id="trouble-status" class="sub" role="status" aria-live="polite">กำลังโหลดฐานข้อมูล...</div>
       <div id="trouble-results"></div><div id="trouble-sources" class="note"></div>
@@ -3098,36 +3104,70 @@ const TROUBLE_CATEGORY_LABELS = {
   performance:'สมรรถนะ'
 };
 let TROUBLESHOOTING_DB = [];
+let TROUBLESHOOTING_MODELS = [];
 function troubleText(item){
-  return [item.alarm,item.system,item.codeScope,...(item.aliases||[]),...(item.symptoms||[]),...(item.possibleCauses||[])]
+  return [item.alarm,item.system,item.codeScope,item.manufacturer,item.model,item.controller,...(item.aliases||[]),...(item.symptoms||[]),...(item.possibleCauses||[])]
     .join(' ').toLocaleLowerCase('th');
 }
 function troubleList(title,items){
   if(!items||!items.length)return '';
   return '<h4>'+escapeHtml(title)+'</h4><ul>'+items.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul>';
 }
+function populateTroubleModels(){
+  const category=document.getElementById('trouble-category').value;
+  const select=document.getElementById('trouble-model');
+  const search=document.getElementById('trouble-search');
+  select.innerHTML='';
+  select.disabled=!category;
+  search.disabled=true;
+  search.value='';
+  if(!category){
+    select.innerHTML='<option value="">เลือกหมวดระบบก่อน</option>';
+    renderTroubleshooting();
+    return;
+  }
+  const models=TROUBLESHOOTING_MODELS.filter(model=>model.category==='*'||model.category===category);
+  select.innerHTML='<option value="">เลือกรุ่นเครื่อง/หน้าจอ</option>'+models.map(model=>
+    '<option value="'+escapeHtml(model.id)+'">'+escapeHtml((model.typeLabel?model.typeLabel+' · ':'')+model.label)+'</option>'
+  ).join('');
+  renderTroubleshooting();
+}
 function renderTroubleshooting(){
   const query=(document.getElementById('trouble-search').value||'').trim().toLocaleLowerCase('th');
   const category=document.getElementById('trouble-category').value;
-  const entries=TROUBLESHOOTING_DB.filter(item=>(!category||item.category===category)&&(!query||troubleText(item).includes(query)));
-  document.getElementById('trouble-status').textContent='พบ '+entries.length+' รายการ — ชื่อ Alarm ทั่วไป ไม่ใช่รหัสเฉพาะรุ่น';
+  const modelId=document.getElementById('trouble-model').value;
   const results=document.getElementById('trouble-results');
-  if(!entries.length){
-    results.innerHTML='<div class="empty-state">ยังไม่พบรายการนี้ ถ้าค้นรหัสตัวเลข โปรดตรวจยี่ห้อ รุ่นเครื่อง และรุ่น controller จากป้าย/หน้าจอ แล้วเทียบคู่มือของเครื่องหรือส่งข้อมูลให้ช่างผู้ดูแล</div>';
+  if(!category||!modelId){
+    document.getElementById('trouble-status').textContent='เลือกหมวดระบบและรุ่นเครื่อง/หน้าจอก่อนเริ่มค้นหา';
+    results.innerHTML='';
     return;
   }
-  results.innerHTML=entries.map(item=>`
+  const entries=TROUBLESHOOTING_DB.filter(item=>{
+    const itemModels=Array.isArray(item.modelIds)&&item.modelIds.length?item.modelIds:['generic'];
+    const modelMatch=itemModels.includes(modelId);
+    return item.category===category&&modelMatch&&(!query||troubleText(item).includes(query));
+  });
+  document.getElementById('trouble-status').textContent='พบ '+entries.length+' รายการ';
+  if(!entries.length){
+    results.innerHTML='<div class="empty-state">ยังไม่พบรายการนี้ ตรวจคำค้น หรือเลือกยี่ห้อ/รุ่นเครื่องและรุ่นหน้าจอให้ตรงกับข้อมูลที่มี</div>';
+    return;
+  }
+  results.innerHTML=entries.map(item=>{
+    const model=(TROUBLESHOOTING_MODELS.find(x=>x.id===modelId)||{}).label||'';
+    return `
     <details class="subcard trouble-card">
-      <summary><span class="trouble-title-row">${escapeHtml(item.alarm)}</span><div class="trouble-meta">${escapeHtml(item.system)} · ${escapeHtml(TROUBLE_CATEGORY_LABELS[item.category]||'ทั่วไป')}</div></summary>
+      <summary><span class="trouble-title-row">${escapeHtml(item.alarm)}</span><div class="trouble-meta">${escapeHtml(item.system)} · ${escapeHtml(model)} · ${escapeHtml(TROUBLE_CATEGORY_LABELS[item.category]||'ทั่วไป')}</div></summary>
       <div class="trouble-card-body">
         <div class="warn-line">${escapeHtml(item.codeScope)}</div>
+        ${item.manufacturer||item.model||item.controller?'<div class="trouble-meta">'+escapeHtml([item.manufacturer,item.model,item.controller].filter(Boolean).join(' · '))+'</div>':''}
         ${troubleList('อาการที่พบ',item.symptoms)}
         ${troubleList('สาเหตุที่เป็นไปได้ (ยังไม่ใช่ข้อสรุป)',item.possibleCauses)}
         ${troubleList('ข้อมูลที่เก็บได้จากตำแหน่งปลอดภัย',item.safeObservations)}
         ${troubleList('รายการส่งต่อให้ช่างผู้ชำนาญตรวจตามคู่มือ',item.technicianChecks)}
         ${troubleList('หยุดอยู่ห่างและแจ้งผู้ดูแลทันทีเมื่อ',item.stopIf)}
       </div>
-    </details>`).join('');
+    </details>`;
+  }).join('');
 }
 async function initTroubleshooting(){
   const status=document.getElementById('trouble-status');
@@ -3136,18 +3176,23 @@ async function initTroubleshooting(){
     if(!response.ok)throw new Error('database unavailable');
     const data=await response.json();
     TROUBLESHOOTING_DB=Array.isArray(data.entries)?data.entries:[];
+    TROUBLESHOOTING_MODELS=Array.isArray(data.models)?data.models:[];
     document.getElementById('trouble-sources').innerHTML=
-      '<b>แหล่งตัวอย่างชื่อ Alarm (การวินิจฉัย/แก้ไขจริงให้ยึดคู่มือรุ่นเครื่อง):</b><div class="trouble-source-list">'+
+      '<b>แหล่งข้อมูล:</b><div class="trouble-source-list">'+
       (data.sources||[]).map(source=>'<a href="'+escapeHtml(source.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(source.title)+'</a>').join('')+
       '</div>';
-    renderTroubleshooting();
+    populateTroubleModels();
   }catch(error){
     status.textContent='โหลดฐานข้อมูลไม่ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่';
     document.getElementById('trouble-results').innerHTML='';
   }
 }
 document.getElementById('trouble-search').addEventListener('input',renderTroubleshooting);
-document.getElementById('trouble-category').addEventListener('change',renderTroubleshooting);
+document.getElementById('trouble-category').addEventListener('change',populateTroubleModels);
+document.getElementById('trouble-model').addEventListener('change',()=>{
+  document.getElementById('trouble-search').disabled=!document.getElementById('trouble-model').value;
+  renderTroubleshooting();
+});
 initTroubleshooting();
 
 renderLog();
