@@ -1239,10 +1239,12 @@
       <div class="field">
         <label for="trouble-category">1. เลือกหมวดระบบ</label>
         <select id="trouble-category">
-          <option value="">เลือกหมวดระบบ</option><option value="condenser">Condenser / แรงดันสูง</option>
-          <option value="refrigerant">วงจรสารทำความเย็น</option><option value="water">น้ำ / Chiller</option>
-          <option value="air-water">ลม / น้ำ / คอยล์</option><option value="controls">Sensor / Controls</option>
-          <option value="electrical">Compressor / Drive</option><option value="performance">สมรรถนะ</option>
+          <option value="">เลือกหมวดระบบ</option>
+          <option value="water-cooled">Water cooled</option>
+          <option value="air-cooled">Air cooled</option>
+          <option value="package-chiller">Package Chiller</option>
+          <option value="heat-pump">Heat Pump</option>
+          <option value="cold-room">Cold room</option>
         </select>
       </div>
       <div class="field">
@@ -3098,10 +3100,12 @@ async function exportLogCSV(){
 }
 
 
-const TROUBLE_CATEGORY_LABELS = {
-  condenser:'Condenser / แรงดันสูง', refrigerant:'วงจรสารทำความเย็น', water:'น้ำ / Chiller',
-  'air-water':'ลม / น้ำ / คอยล์', controls:'Sensor / Controls', electrical:'Compressor / Drive',
-  performance:'สมรรถนะ'
+const TROUBLE_SYSTEM_LABELS = {
+  'water-cooled':'Water cooled',
+  'air-cooled':'Air cooled',
+  'package-chiller':'Package Chiller',
+  'heat-pump':'Heat Pump',
+  'cold-room':'Cold room'
 };
 let TROUBLESHOOTING_DB = [];
 let TROUBLESHOOTING_MODELS = [];
@@ -3145,7 +3149,9 @@ function renderTroubleshooting(){
   const entries=TROUBLESHOOTING_DB.filter(item=>{
     const itemModels=Array.isArray(item.modelIds)&&item.modelIds.length?item.modelIds:['generic'];
     const modelMatch=itemModels.includes(modelId);
-    return item.category===category&&modelMatch&&(!query||troubleText(item).includes(query));
+    const systemTypes=Array.isArray(item.systemTypes)&&item.systemTypes.length?item.systemTypes:null;
+    const systemMatch=!systemTypes||systemTypes.includes(category);
+    return systemMatch&&modelMatch&&(!query||troubleText(item).includes(query));
   });
   document.getElementById('trouble-status').textContent='พบ '+entries.length+' รายการ';
   if(!entries.length){
@@ -3156,7 +3162,7 @@ function renderTroubleshooting(){
     const model=(TROUBLESHOOTING_MODELS.find(x=>x.id===modelId)||{}).label||'';
     return `
     <details class="subcard trouble-card">
-      <summary><span class="trouble-title-row">${escapeHtml(item.alarm)}</span><div class="trouble-meta">${escapeHtml(item.system)} · ${escapeHtml(model)} · ${escapeHtml(TROUBLE_CATEGORY_LABELS[item.category]||'ทั่วไป')}</div></summary>
+      <summary><span class="trouble-title-row">${escapeHtml(item.alarm)}</span><div class="trouble-meta">${escapeHtml(item.system)} · ${escapeHtml(model)} · ${escapeHtml(TROUBLE_SYSTEM_LABELS[category]||'')}</div></summary>
       <div class="trouble-card-body">
         <div class="warn-line">${escapeHtml(item.codeScope)}</div>
         ${item.manufacturer||item.model||item.controller?'<div class="trouble-meta">'+escapeHtml([item.manufacturer,item.model,item.controller].filter(Boolean).join(' · '))+'</div>':''}
