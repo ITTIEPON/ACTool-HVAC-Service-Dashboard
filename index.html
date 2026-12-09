@@ -232,7 +232,7 @@
 
       <button class="calc-btn" onclick="calcCondWater()">คำนวณ Approach</button>
       <div class="readout" id="condw-out"></div>
-      <p class="note">เกณฑ์ทั่วไปคอนเดนเซอร์ระบายความร้อนด้วยน้ำ: Approach <b>2–6°C</b> — ค่าที่สูงกว่านี้มักบ่งชี้คอนเดนเซอร์สกปรก/มีตะกรัน น้ำยาล้น หรือมีก๊าซไม่ควบแน่น (non-condensable) ปนในระบบ</p>
+      <p class="note">ไม่มีค่า Approach เดียวที่ใช้เป็นเกณฑ์ผ่าน/ไม่ผ่านได้กับทุกเครื่อง ต้องเทียบกับแบบและคู่มือผู้ผลิตภายใต้สภาวะทดสอบเดียวกัน ค่า Approach ที่สูงขึ้นอาจมีหลายสาเหตุ เช่น การถ่ายเทความร้อนลดลง อัตราการไหลน้ำผิดปกติ หรือสภาวะสารทำความเย็นผิดปกติ จึงใช้ค่านี้วินิจฉัยสาเหตุเพียงลำพังไม่ได้</p>
     </div>
   </section>
 
@@ -281,7 +281,7 @@
 
       <button class="calc-btn" onclick="calcCondAir()">คำนวณ Approach</button>
       <div class="readout" id="conda-out"></div>
-      <p class="note">เกณฑ์ทั่วไปคอนเดนเซอร์ระบายความร้อนด้วยอากาศ: Approach <b>8–16°C</b> — ค่าที่สูงกว่านี้มักบ่งชี้ครีบคอยล์อุดตัน ลมผ่านคอยล์ไม่พอ พัดลมมีปัญหา หรือน้ำยาล้นเกิน</p>
+      <p class="note">ไม่มีค่า Approach เดียวที่ใช้เป็นเกณฑ์ผ่าน/ไม่ผ่านได้กับทุกเครื่อง ให้เทียบกับแบบและคู่มือผู้ผลิต โดยพิจารณาอุณหภูมิอากาศเข้าคอยล์และสภาวะโหลดร่วมด้วย ค่า Approach ที่สูงขึ้นอาจเกิดได้จากหลายสาเหตุ จึงไม่ควรใช้ระบุสาเหตุเสียเพียงอย่างเดียว</p>
     </div>
   </section>
 
@@ -338,7 +338,7 @@
 
       <button class="calc-btn" onclick="calcEvap()">คำนวณ Approach</button>
       <div class="readout" id="evap-out"></div>
-      <p class="note" id="evap-note">เกณฑ์ทั่วไปของ Chiller น้ำเย็น: Approach <b>2–6°C</b> ค่าที่สูงขึ้นมักบ่งชี้ท่อคอยล์ระเหยสกปรก/มีตะกรัน หรือน้ำยาไม่พอ</p>
+      <p class="note" id="evap-note">ค่า Approach ของ Evaporator ขึ้นกับแบบเครื่องและจุดวัด ไม่มีช่วงผ่าน/ไม่ผ่านที่ใช้ได้กับทุก Chiller ให้เทียบคู่มือผู้ผลิตและสภาวะออกแบบ</p>
     </div>
   </section>
   </section>
@@ -440,8 +440,7 @@
 
       <button class="calc-btn" onclick="calcSH()">คำนวณ Superheat</button>
       <div class="readout" id="sh-out"></div>
-      <p class="note">ค่าอ้างอิงทั่วไปของ Total Superheat (วัดที่ท่อ Suction ใกล้คอมเพรสเซอร์ ตามที่เครื่องมือนี้คำนวณ): ราว <b>4–10°C</b> — ค่าจริงขึ้นกับชนิดวาล์ว/สเปคผู้ผลิต ควรอ้างอิงคู่มือเครื่องเป็นหลัก<br>
-      หมายเหตุ: Superheat ที่วัดเฉพาะกระเปาะ TXV (ไม่รวมท่อ suction line) มักต่ำกว่านี้ ราว 4–8°C</p>
+      <p class="note">เป้าหมาย Superheat ขึ้นกับชนิดระบบ วาล์ว จุดวัด โหลด และคู่มือผู้ผลิต ผลนี้เป็นค่า total superheat จากอุณหภูมิท่อกับ dew-point saturation temperature; อย่าใช้ช่วงตายตัววินิจฉัยทุกระบบ</p>
     </div>
   </section>
 
@@ -490,7 +489,7 @@
 
       <button class="calc-btn" onclick="calcSC()">คำนวณ Subcool</button>
       <div class="readout" id="sc-out"></div>
-      <p class="note">ค่าอ้างอิงทั่วไป: Subcooling ราว <b>4–8°C</b> สำหรับระบบ TXV — ต่ำเกินไปอาจบ่งชี้น้ำยาไม่พอ/มีการรั่ว สูงเกินไปอาจบ่งชี้น้ำยาล้นหรือตัวกรองอุดตัน</p>
+      <p class="note">เป้าหมาย Subcooling ขึ้นกับการออกแบบและคู่มือผู้ผลิต ค่าเพียงค่าเดียวใช้ระบุปริมาณน้ำยาหรือสาเหตุอุดตันไม่ได้; ตรวจสภาวะระบบและวิธีชาร์จตามผู้ผลิต</p>
     </div>
   </section>
 
@@ -515,7 +514,7 @@
         </div>
         <button class="calc-btn" onclick="calcAirProps()">คำนวณคุณสมบัติอากาศ</button>
         <div class="readout" id="psych-props-out"></div>
-        <p class="note" style="margin-top:12px">ใช้สมการ Magnus/ASHRAE โดยประมาณ (รองรับทั้งเหนือน้ำและเหนือน้ำแข็ง จึงใช้ได้กับห้องเย็น/ฟรีซเซอร์) — งานที่ต้องการความละเอียดสูงควรใช้ตาราง psychrometric chart มาตรฐาน</p>
+        <p class="note" style="margin-top:12px">คำนวณด้วยสมการความดันไออิ่มตัวแบบ Magnus (ช่วง −45 ถึง 60°C) และสมการประมาณคุณสมบัติอากาศชื้นที่ความดันบรรยากาศมาตรฐาน ไม่ใช่ค่าจากตาราง ASHRAE โดยตรง; งานที่ต้องการความแม่นยำสูงให้ใช้ข้อมูล/เครื่องมือ psychrometric ที่ตรวจสอบกับสภาวะจริง</p>
       </div>
 
       <!-- ---------- ENTHALPY-BASED TOTAL LOAD ---------- -->
@@ -548,7 +547,7 @@
         </div>
         <button class="calc-btn" onclick="calcEnthalpyLoad()">คำนวณภาระความเย็นรวม</button>
         <div class="readout" id="psych-enthalpy-out"></div>
-        <p class="note" style="margin-top:12px">ใช้เมื่อทราบค่า Enthalpy ของอากาศเข้า/ออกอยู่แล้ว (เช่น อ่านจาก psychrometric chart หรือจากหัวข้อ "คุณสมบัติของอากาศ" ด้านบน) — ความหนาแน่นอากาศมาตรฐานที่ใช้แปลงอัตราการไหลคือ 1.202 kg/m³</p>
+        <p class="note" style="margin-top:12px">ใช้เมื่อทราบ Enthalpy อากาศเข้า/ออก อัตราการไหลเป็นปริมาตรจะถูกแปลงเป็นมวลด้วยความหนาแน่นอากาศอ้างอิง 1.202 kg/m³ ที่สภาวะมาตรฐาน ผลจึงเป็นค่าประมาณ; หากอุณหภูมิหรือความดันต่างจากสภาวะอ้างอิงมาก ควรคำนวณมวลอากาศแห้งจาก specific volume ณ จุดวัด</p>
       </div>
 
       <!-- ---------- SENSIBLE / LATENT SPLIT ---------- -->
@@ -591,7 +590,7 @@
         </div>
         <button class="calc-btn" onclick="calcSensLatent()">คำนวณ Sensible / Latent</button>
         <div class="readout" id="psych-shl-out"></div>
-        <p class="note" style="margin-top:12px">SHF (Sensible Heat Factor) ทั่วไปของระบบปรับอากาศสำนักงาน/ที่พักอาศัยอยู่ราว <b>0.7–0.85</b> — ค่าต่ำกว่านี้บ่งชี้ภาระความชื้นแฝง (latent) สูง เช่น พื้นที่คนเยอะหรือมีความชื้นภายนอกสูง</p>
+        <p class="note" style="margin-top:12px">ค่า SHF ขึ้นกับสัดส่วนภาระ sensible/latent ของพื้นที่และสภาวะอากาศเข้า–ออก ไม่มีช่วงเดียวที่ใช้ตัดสินได้กับทุกระบบ ให้เทียบกับภาระที่ออกแบบไว้</p>
       </div>
     </div>
   </section>
@@ -691,7 +690,7 @@
         </div>
         <button class="calc-btn" onclick="calcACH()">คำนวณ ACH</button>
         <div class="readout" id="cap-ach-out"></div>
-        <p class="note" style="margin-top:12px">ค่าอ้างอิงทั่วไป: ห้องพักอาศัย <b>4–6 ACH</b> • สำนักงาน <b>6–8 ACH</b> • ห้องผ่าตัด/คลีนรูม <b>15–25+ ACH</b> — ขึ้นกับมาตรฐานและการใช้งานพื้นที่จริง</p>
+        <p class="note" style="margin-top:12px">ACH = อัตราลมจ่ายหารด้วยปริมาตรห้อง ใช้บอกอัตราการหมุนเวียนอากาศเท่านั้น ไม่ยืนยันว่าได้อากาศภายนอกหรือผ่านข้อกำหนดการระบายอากาศ/คุณภาพอากาศของ ASHRAE ซึ่งต้องพิจารณาประเภทพื้นที่ จำนวนคน และวิธีคำนวณตามมาตรฐานที่เกี่ยวข้อง</p>
       </div>
 
       <!-- ---------- AHU COOLING LOAD (AIR-SIDE) ---------- -->
@@ -734,7 +733,7 @@
         </div>
         <button class="calc-btn" onclick="calcAHULoad()">คำนวณภาระความเย็นของ AHU</button>
         <div class="readout" id="cap-ahu-out"></div>
-        <p class="note" style="margin-top:12px">คำนวณจากคุณสมบัติอากาศเข้า/ออกโดยประมาณ (สมการ Magnus/ASHRAE) — ดูรายละเอียดคุณสมบัติอากาศแต่ละจุดเพิ่มเติมได้ในแท็บ <b>Psychrometric</b></p>
+        <p class="note" style="margin-top:12px">คำนวณจากสมการคุณสมบัติอากาศชื้นแบบประมาณที่ความดันบรรยากาศมาตรฐาน ไม่ใช่การรับรองตาม ASHRAE Standard 62.1/62.2 หรือการคำนวณออกแบบภาระอาคาร ใช้ตรวจประเมินภาคสนามเบื้องต้น; ดูสมบัติแต่ละจุดในแท็บ <b>Psychrometric</b></p>
       </div>
 
       <!-- ---------- COP ---------- -->
@@ -805,7 +804,7 @@
         <p class="note" style="margin-top:12px">
         COP<sub>heating</sub> = COP<sub>cooling</sub> + 1 &nbsp;•&nbsp; EER = COP × 3.412 &nbsp;•&nbsp; kW/ton = 3.5168 / COP<br>
         <b>อ้างอิงคร่าว ๆ (Full load):</b> Air-cooled chiller COP ~2.7–3.5 (1.0–1.3 kW/ton) • Water-cooled screw ~4.5–5.8 (0.60–0.78 kW/ton) • Water-cooled centrifugal ~5.8–7.0 (0.50–0.60 kW/ton)<br>
-        หากป้อน SST/SCT จะคำนวณ Carnot COP และ % ของ Carnot (Second-law efficiency) ให้ด้วย — ค่าปกติของชิลเลอร์จริงอยู่ราว <b>40–60% ของ Carnot</b></p>
+        หากป้อน SST/SCT จะคำนวณ Carnot COP และ % ของ Carnot (Second-law efficiency) ให้ด้วย — ใช้เพื่อเปรียบเทียบเชิงทฤษฎีเท่านั้น ไม่มีช่วงเดียวที่ใช้ตัดสินเครื่องทุกชนิด</p>
       </div>
 
       <!-- ---------- CR ---------- -->
@@ -833,7 +832,7 @@
         </div>
         <button class="calc-btn" onclick="calcCR()">คำนวณ Compression Ratio</button>
         <div class="readout" id="cr-out"></div>
-        <p class="note" style="margin-top:12px">อ้างอิงคร่าว ๆ: ลูกสูบ/สกรอลล์ CR ~2.5–5 • สกรู ~2–4 • ค่าที่สูงผิดปกติอาจบ่งชี้คอนเดนเซอร์ระบายความร้อนไม่ดี ลมเย็นไม่พอ หรือวาล์ว/ตัวกรองมีปัญหา</p>
+        <p class="note" style="margin-top:12px">Compression ratio คำนวณจากความดันสัมบูรณ์ด้านจ่ายหารด้านดูด ค่าที่เหมาะสมขึ้นกับชนิดสารทำความเย็น อุณหภูมิทำงาน และขีดจำกัดของคอมเพรสเซอร์ ให้เทียบ operating envelope ของผู้ผลิต; ค่า CR เพียงอย่างเดียวระบุสาเหตุขัดข้องไม่ได้</p>
       </div>
     </div>
   </section>
@@ -924,7 +923,7 @@
         <p class="note" style="margin-top:12px">
         <b>สูตรที่ใช้:</b> PV = LRV + (I − 4)/16 × (URV − LRV) &nbsp;|&nbsp; I = 4 + 16 × (PV − LRV)/(URV − LRV)<br>
         <b>NAMUR NE43:</b> &lt; 3.6 mA = สัญญาณขาด/เซนเซอร์เสีย • 3.6–3.8 mA = ต่ำกว่าช่วงใช้งาน • 20.5–21.0 mA = เกินช่วง • &gt; 21 mA = ผิดปกติ/ลัดวงจร<br>
-        ตารางสอบเทียบ 5 จุด (0/25/50/75/100%) เป็นมาตรฐานการตรวจ linearity — ยอมรับได้ทั่วไปที่ ±0.5 %FS สำหรับเซนเซอร์อุตสาหกรรม<br>
+        ตาราง 5 จุดเป็นตัวช่วยตรวจสอบหลายตำแหน่งของสเกล ไม่ได้กำหนดเกณฑ์ยอมรับสากล; ให้ใช้ tolerance ของเซนเซอร์ เครื่องอ่าน และโครงการ<br>
         <b>เคล็ดลับ:</b> สัญญาณ 1–5 V มักเกิดจาก 4–20 mA ผ่านตัวต้านทาน 250 Ω จึงเทียบสเกลได้เหมือนกันทุกประการ</p>
       </div>
 
@@ -969,11 +968,11 @@
         <button class="calc-btn" onclick="calcRTD()">คำนวณ RTD</button>
         <div class="readout" id="rtd-out"></div>
 
-        <p class="note" style="margin-top:12px">สมการ Callendar-Van Dusen ตามมาตรฐาน IEC 60751 / DIN EN 60751 (α = 0.0038515):<br>
+        <p class="note" style="margin-top:12px">สมการ nominal Callendar–Van Dusen ตาม IEC 60751 (α ตามนิยามทั่วไปประมาณ 0.003851):<br>
         T ≥ 0°C: &nbsp;R(T) = R₀ (1 + AT + BT²)<br>
         T &lt; 0°C: &nbsp;R(T) = R₀ [1 + AT + BT² + C(T−100)T³]<br>
         โดย A = 3.9083×10⁻³ °C⁻¹, B = −5.775×10⁻⁷ °C⁻², C = −4.183×10⁻¹² °C⁻⁴ (เฉพาะช่วง T&lt;0)<br>
-        ช่วงใช้งานมาตรฐานของ Pt100/Pt1000 (Class B ทั่วไป): <b>−200 ถึง 850 °C</b> — นอกช่วงนี้ค่าที่ได้เป็นการประมาณค่านอกช่วงเท่านั้น</p>
+        สมการ nominal ใช้ช่วง −200 ถึง 850 °C; ช่วงใช้งานและ tolerance ของ Class B ขึ้นกับชนิดโครงสร้าง/สเปกหัววัด และความแม่นยำทั้งระบบยังรวมสายกับเครื่องอ่าน</p>
       </div>
 
       <!-- ---------- NTC THERMISTOR ---------- -->
@@ -1535,8 +1534,8 @@ document.getElementById('evap-type').addEventListener('click', e=>{
     ? 'อุณหภูมิน้ำเย็นออก LCHWT (°C)'
     : 'อุณหภูมิลมเข้าคอยล์เย็น / Return Air (°C)';
   document.getElementById('evap-note').innerHTML = isWater
-    ? 'เกณฑ์ทั่วไปของ Chiller น้ำเย็น: Approach <b>2–6°C</b> ค่าที่สูงขึ้นมักบ่งชี้ท่อคอยล์ระเหยสกปรก/มีตะกรัน หรือน้ำยาไม่พอ'
-    : 'เกณฑ์ทั่วไปของ DX Coil (ลม): Approach ระหว่างลมเข้ากับอุณหภูมิระเหยราว <b>10–22°C</b> ขึ้นกับความชื้น/โหลดและการออกแบบคอยล์ — เป็นค่าประมาณเท่านั้น';
+    ? 'ค่า Approach ของ Chiller ขึ้นกับแบบเครื่องและจุดวัด ไม่มีช่วงผ่าน/ไม่ผ่านที่ใช้ได้กับทุกเครื่อง ให้เทียบคู่มือผู้ผลิตและสภาวะออกแบบ'
+    : 'ค่า Approach ของ DX Coil ขึ้นกับความชื้น โหลด และแบบคอยล์ ไม่มีช่วงผ่าน/ไม่ผ่านที่ใช้ได้กับทุกเครื่อง ให้เทียบคู่มือผู้ผลิต';
 });
 
 /* ---------- inline validation ---------- */
@@ -1576,9 +1575,9 @@ function fmtInt(n){
 }
 function statusPill(value, lo, hi){
   if(!isFinite(value)) return '';
-  if(value < lo) return `<span class="status-pill status-low">ต่ำกว่าเกณฑ์ทั่วไป</span>`;
-  if(value > hi) return `<span class="status-pill status-warn">สูงกว่าเกณฑ์ทั่วไป</span>`;
-  return `<span class="status-pill status-good">อยู่ในเกณฑ์ทั่วไป</span>`;
+  if(value < lo) return `<span class="status-pill status-low">ต่ำกว่าช่วงอ้างอิงตัวอย่าง</span>`;
+  if(value > hi) return `<span class="status-pill status-warn">สูงกว่าช่วงอ้างอิงตัวอย่าง</span>`;
+  return `<span class="status-pill status-good">อยู่ในช่วงอ้างอิงตัวอย่าง</span>`;
 }
 function readPressureAbs(inputId, unitId){
   const el = document.getElementById(inputId);
@@ -1666,6 +1665,7 @@ function calcCondWater(){
   const lcwt = parseFloat(document.getElementById('condw-lcwt').value);
   if(!isFinite(tcond) || !isFinite(lcwt)){ showFieldError('condw', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
   if(!isPhysicalTempC(lcwt)){ showFieldError('condw', 'อุณหภูมิน้ำต้องสูงกว่าศูนย์สัมบูรณ์ (−273.15 °C)'); return; }
+  if(tcond < lcwt){ showFieldError('condw', 'อุณหภูมิอิ่มตัวควบแน่นต้องไม่ต่ำกว่าอุณหภูมิน้ำออกสำหรับการคำนวณ Approach'); return; }
   if(mode==='t' && !isSatTempSupported(ref,tcond,'bubble')){ showFieldError('condw', satTempInputError(ref)); return; }
   clearFieldError('condw');
   const approach = tcond - lcwt;
@@ -1697,6 +1697,7 @@ function calcCondAir(){
   const amb = parseFloat(document.getElementById('conda-amb').value);
   if(!isFinite(tcond) || !isFinite(amb)){ showFieldError('conda', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
   if(!isPhysicalTempC(amb)){ showFieldError('conda', 'อุณหภูมิอากาศต้องสูงกว่าศูนย์สัมบูรณ์ (−273.15 °C)'); return; }
+  if(tcond < amb){ showFieldError('conda', 'อุณหภูมิอิ่มตัวควบแน่นต้องไม่ต่ำกว่าอุณหภูมิอากาศเข้า สำหรับการคำนวณ Approach'); return; }
   if(mode==='t' && !isSatTempSupported(ref,tcond,'bubble')){ showFieldError('conda', satTempInputError(ref)); return; }
   clearFieldError('conda');
   const approach = tcond - amb;
@@ -1729,6 +1730,7 @@ function calcEvap(){
   const refVal = parseFloat(document.getElementById('evap-refval').value);
   if(!isFinite(tevap) || !isFinite(refVal)){ showFieldError('evap', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
   if(!isPhysicalTempC(refVal)){ showFieldError('evap', 'อุณหภูมิอ้างอิงต้องสูงกว่าศูนย์สัมบูรณ์ (−273.15 °C)'); return; }
+  if(refVal < tevap){ showFieldError('evap', 'อุณหภูมิอ้างอิงต้องไม่ต่ำกว่าอุณหภูมิอิ่มตัวระเหยสำหรับการคำนวณ Approach'); return; }
   if(mode==='t' && !isSatTempSupported(ref,tevap,'dew')){ showFieldError('evap', satTempInputError(ref)); return; }
   clearFieldError('evap');
   const approach = refVal - tevap;
@@ -2016,6 +2018,7 @@ function calcACH(){
   const vol = parseFloat(document.getElementById('cap-ach-vol').value);
   if(!isFinite(flowVal) || !isFinite(vol)){ showFieldError('cap-ach', 'กรุณาป้อนอัตราการไหลและปริมาตรห้องให้ครบ'); return; }
   if(vol <= 0){ showFieldError('cap-ach', 'ปริมาตรห้องต้องมากกว่า 0'); return; }
+  if(flowVal <= 0){ showFieldError('cap-ach', 'อัตราการไหลของอากาศต้องมากกว่า 0'); return; }
   const m3h = airFlowToM3h(flowVal, flowUnit);
   if(!isFinite(m3h)){ showFieldError('cap-ach', 'หน่วยอัตราการไหลไม่ถูกต้อง'); return; }
   clearFieldError('cap-ach');
@@ -2048,7 +2051,7 @@ function ambientPkPa(){
 }
 
 function satPws(Tc){
-  if(!isFinite(Tc)) return NaN;
+  if(!isFinite(Tc) || Tc <= -273.15 || Tc < -45 || Tc > 60) return NaN;  // valid range for this Magnus approximation
   const m = (Tc >= 0) ? MAG_W : MAG_I;
   if(Tc + m.c <= 0) return NaN;
   return m.a * Math.exp(m.b*Tc/(Tc+m.c));            // Pa
@@ -2333,17 +2336,16 @@ function calcCal(){
   const disp = parseFloat(document.getElementById('cal-display').value);
   if(isFinite(disp)){
     const dev = disp - eng;
-    const errFS = (dev/span)*100;
-    const good = Math.abs(errFS) <= 0.5;
+    const errFS = (dev/Math.abs(span))*100;
     errBlock = `
       <div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)">
         <div class="rlabel">เทียบกับค่าที่อ่านได้จากจอ/PLC</div>
         <div class="sub" style="margin-top:4px">
           ค่าตามทฤษฎี: <b>${fmt(eng,2)} ${unit}</b> &nbsp;|&nbsp; ค่าที่อ่านได้: <b>${fmt(disp,2)} ${unit}</b><br>
-          ความคลาดเคลื่อน: <b style="color:${good?'var(--good)':'var(--warn)'}">${dev>=0?'+':''}${fmt(dev,2)} ${unit}</b>
+          ความคลาดเคลื่อน: <b style="color:var(--text)">${dev>=0?'+':''}${fmt(dev,2)} ${unit}</b>
           &nbsp;(<b>${errFS>=0?'+':''}${fmt(errFS,2)} %FS</b>)
         </div>
-        <span class="status-pill ${good?'status-good':'status-warn'}">${good?'ผ่านเกณฑ์ ±0.5 %FS':'เกินเกณฑ์ ±0.5 %FS — ควรปรับสอบเทียบ'}</span>
+        <div class="sub">โปรดเปรียบเทียบความคลาดเคลื่อนกับเกณฑ์ของเครื่องมือและโครงการ</div>
       </div>`;
   }
 
@@ -2352,7 +2354,7 @@ function calcCal(){
     const c = ne43Check(sig);
     ne43 = `<div style="margin-top:8px"><span class="status-pill ${c.cls}">${c.txt}</span></div>`;
   }
-  const outOfRange = (pct < -1 || pct > 101)
+  const outOfRange = (pct < 0 || pct > 100)
     ? `<div class="warn-line">⚠ ค่าอยู่นอกช่วงสเกล (${fmt(pct,1)}% of span) — ตรวจสอบ LRV/URV หรือชนิดสัญญาณที่เลือก</div>` : '';
 
   const out = document.getElementById('cal-out');
@@ -2446,6 +2448,7 @@ function calcRTD(){
     R = rtdRFromT(R0, T);
     if(!isFinite(R)){ showFieldError('rtd', 'ไม่สามารถคำนวณความต้านทานที่อุณหภูมินี้ได้'); return; }
   }
+  if(T < RTD_TMIN || T > RTD_TMAX){ showFieldError('rtd', `อุณหภูมิอยู่นอกช่วงสมการ IEC 60751 (${RTD_TMIN} ถึง ${RTD_TMAX} °C)`); return; }
   clearFieldError('rtd');
 
   let errBlock = '';
@@ -2461,12 +2464,11 @@ function calcRTD(){
           ค่าตามทฤษฎี: <b>${fmt(T,2)} °C</b> &nbsp;|&nbsp; ค่าที่อ่านได้: <b>${fmt(disp,2)} °C</b><br>
           ความคลาดเคลื่อน: <b style="color:${good?'var(--good)':'var(--warn)'}">${dev>=0?'+':''}${fmt(dev,2)} °C</b>
         </div>
-        <span class="status-pill ${good?'status-good':'status-warn'}">${good?'ผ่านเกณฑ์ Class B โดยประมาณ (±'+fmt(tolB,2)+'°C)':'เกินเกณฑ์ Class B โดยประมาณ (±'+fmt(tolB,2)+'°C) — ควรตรวจสอบสายสัญญาณ/หัววัด'}</span>
+        <span class="status-pill ${good?'status-good':'status-warn'}">อ้างอิง tolerance ของ element Class B โดยประมาณ ±${fmt(tolB,2)}°C เท่านั้น; ไม่ใช่เกณฑ์รับรองความแม่นยำรวมของระบบวัด</span>
       </div>`;
   }
 
-  const outOfRange = (T < RTD_TMIN || T > RTD_TMAX)
-    ? `<div class="warn-line">⚠ อุณหภูมิอยู่นอกช่วงมาตรฐานของ RTD (${RTD_TMIN} ถึง ${RTD_TMAX} °C) — ตรวจสอบค่าความต้านทานที่ป้อนหรือสภาพสายสัญญาณ</div>` : '';
+  const outOfRange = '';
 
   const out = document.getElementById('rtd-out');
   out.classList.add('show');
@@ -2528,15 +2530,14 @@ function calcNTC(){
   const disp = parseFloat(document.getElementById('ntc-display').value);
   if(isFinite(disp)){
     const dev = disp - T;
-    const good = Math.abs(dev) <= 0.5;
-    errBlock = `
+    const errBlock = `
       <div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)">
         <div class="rlabel">เทียบกับค่าที่อ่านได้จากจอ/PLC</div>
         <div class="sub" style="margin-top:4px">
           ค่าตามทฤษฎี: <b>${fmt(T,2)} °C</b> &nbsp;|&nbsp; ค่าที่อ่านได้: <b>${fmt(disp,2)} °C</b><br>
-          ความคลาดเคลื่อน: <b style="color:${good?'var(--good)':'var(--warn)'}">${dev>=0?'+':''}${fmt(dev,2)} °C</b>
+          ความคลาดเคลื่อน: <b>${dev>=0?'+':''}${fmt(dev,2)} °C</b><br>
+          การยอมรับต้องพิจารณาความคลาดเคลื่อนรวมของหัววัด สาย และเครื่องอ่านตามสเปกที่ใช้
         </div>
-        <span class="status-pill ${good?'status-good':'status-warn'}">${good?'ใกล้เคียงค่าทฤษฎี (±0.5°C)':'ค่าต่างจากทฤษฎีเกิน ±0.5°C — ตรวจสอบ β/R₀ ที่ใช้ หรือสภาพเซนเซอร์'}</span>
       </div>`;
   }
 
