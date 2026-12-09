@@ -49,14 +49,26 @@
   .title-block p{margin:2px 0 0;font-size:13px;color:var(--muted);}
 
   .tabs-wrap{position:relative;margin-bottom:2px;}
-  .category-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:2px 34px 6px;}
+  .category-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:2px 34px 6px;}
   .category-btn{min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--muted);
     padding:8px 4px;border-radius:10px;font-family:inherit;font-size:12.5px;font-weight:600;
     cursor:pointer;white-space:nowrap;transition:all .15s ease;}
   .category-btn.active{background:linear-gradient(135deg,var(--low-dim),var(--panel-2));border-color:var(--low);color:#fff;}
-  @media(max-width:560px){.category-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  @media(max-width:560px){.category-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}.tabs-scroll-btn{top:89px;}.tabs-fade{top:88px;height:calc(100% - 102px);}}
   .tabs-scroll-btn{top:48px;}
   .tabs-fade{top:47px;height:calc(100% - 61px);}
+  .trouble-card{padding:0;overflow:hidden;}
+  .trouble-card summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;color:#fff;}
+  .trouble-card summary::-webkit-details-marker{display:none;}
+  .trouble-card summary:after{content:'＋';float:right;color:var(--low);}
+  .trouble-card[open] summary:after{content:'−';}
+  .trouble-card-body{padding:0 16px 14px;}
+  .trouble-card-body h4{margin:12px 0 4px;color:#fff;font-size:13px;}
+  .trouble-card-body ul{margin:4px 0 8px;padding-left:20px;color:#c3cddb;font-size:13px;line-height:1.6;}
+  .trouble-meta{font-size:12px;color:var(--muted);margin-top:4px;}
+  .trouble-title-row{display:inline-flex;align-items:center;gap:8px;max-width:90%;}
+  .trouble-source-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+  .trouble-source-list a{color:var(--low);font-size:12px;}
   nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 34px 14px 34px;scrollbar-width:none;scroll-behavior:smooth;}
   nav.tabs::-webkit-scrollbar{display:none;}
   .tabs-fade{position:absolute;top:0;right:0;height:calc(100% - 14px);width:44px;
@@ -182,6 +194,7 @@
       <button class="category-btn" data-group="performance">สมรรถนะ</button>
       <button class="category-btn" data-group="sensors">เครื่องมือวัด</button>
       <button class="category-btn" data-group="other">ทั่วไป / บันทึก</button>
+      <button class="category-btn" data-group="troubleshooting">Troubleshooting</button>
     </nav>
     <nav class="tabs" id="tabs" aria-label="เครื่องคำนวณในหมวดที่เลือก">
       <button class="tab-btn active" data-group="refrigeration" data-tab="approach">Approach</button>
@@ -202,6 +215,7 @@
       <button class="tab-btn hide" data-group="sensors" data-tab="ntc">NTC</button>
       <button class="tab-btn hide" data-group="other" data-tab="tools">แปลงหน่วย</button>
       <button class="tab-btn hide" data-group="other" data-tab="log">บันทึกงาน</button>
+      <button class="tab-btn hide" data-group="troubleshooting" data-tab="troubleshooting">ค้น Alarm / อาการ</button>
     </nav>
     <div class="tabs-fade left"></div>
     <div class="tabs-fade"></div>
@@ -1213,6 +1227,28 @@
       <button class="export-btn" onclick="exportLogCSV()">ส่งออกทั้งหมดเป็น CSV</button>
 
       <div id="log-list" style="margin-top:20px"></div>
+    </div>
+  </section>
+
+  <section class="panel hide" id="panel-troubleshooting">
+    <div class="card">
+      <h2>Troubleshooting Assistant</h2>
+      <p class="desc">ค้นจากชื่อ Alarm, อาการ หรือสาเหตุที่เป็นไปได้ แล้วรวบรวมข้อมูลให้ช่างตรวจต่อ</p>
+      <div class="warn-line"><b>ขอบเขตความปลอดภัย:</b> ฐานข้อมูลนี้เป็นแนวทางคัดกรองเบื้องต้น ไม่ใช่ขั้นตอนซ่อม ผู้ใช้ทั่วไปให้ทำเฉพาะการอ่าน/ถ่ายภาพหน้าจอจากที่ปลอดภัย ห้ามเปิดตู้ไฟ ถอดฝาครอบ แตะสายหรือชิ้นส่วน รีเซ็ต Alarm ซ้ำ หรือจัดการสารทำความเย็น หากมีควัน กลิ่นไหม้ น้ำรั่วใกล้ไฟ หรือสงสัยสารทำความเย็นรั่ว ให้ถอยห่างและแจ้งผู้ใหญ่/ผู้ดูแลอาคารทันที</div>
+      <p class="note">รหัสตัวเลข เช่น E01/Fxx ไม่มีความหมายสากลเดียวกัน ต้องทราบยี่ห้อ รุ่น และรุ่น controller ก่อนเทียบคู่มือ ฐานตั้งต้นนี้จึงใช้ชื่อ Alarm/อาการทั่วไป และจะไม่เดารหัสเฉพาะรุ่น</p>
+      <div class="field row">
+        <div><label for="trouble-search">ค้น Alarm / Error Code / อาการ / สาเหตุ</label><input type="search" id="trouble-search" placeholder="เช่น HP, low water flow, น้ำแข็งเกาะคอยล์"></div>
+        <div><label for="trouble-category">หมวดระบบ</label>
+          <select id="trouble-category">
+            <option value="">ทุกหมวด</option><option value="condenser">Condenser / แรงดันสูง</option>
+            <option value="refrigerant">วงจรสารทำความเย็น</option><option value="water">น้ำ / Chiller</option>
+            <option value="air-water">ลม / น้ำ / คอยล์</option><option value="controls">Sensor / Controls</option>
+            <option value="electrical">Compressor / Drive</option><option value="performance">สมรรถนะ</option>
+          </select>
+        </div>
+      </div>
+      <div id="trouble-status" class="sub" role="status" aria-live="polite">กำลังโหลดฐานข้อมูล...</div>
+      <div id="trouble-results"></div><div id="trouble-sources" class="note"></div>
     </div>
   </section>
 
@@ -3054,6 +3090,65 @@ async function exportLogCSV(){
     if(btn) btn.disabled = false;
   }
 }
+
+
+const TROUBLE_CATEGORY_LABELS = {
+  condenser:'Condenser / แรงดันสูง', refrigerant:'วงจรสารทำความเย็น', water:'น้ำ / Chiller',
+  'air-water':'ลม / น้ำ / คอยล์', controls:'Sensor / Controls', electrical:'Compressor / Drive',
+  performance:'สมรรถนะ'
+};
+let TROUBLESHOOTING_DB = [];
+function troubleText(item){
+  return [item.alarm,item.system,item.codeScope,...(item.aliases||[]),...(item.symptoms||[]),...(item.possibleCauses||[])]
+    .join(' ').toLocaleLowerCase('th');
+}
+function troubleList(title,items){
+  if(!items||!items.length)return '';
+  return '<h4>'+escapeHtml(title)+'</h4><ul>'+items.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul>';
+}
+function renderTroubleshooting(){
+  const query=(document.getElementById('trouble-search').value||'').trim().toLocaleLowerCase('th');
+  const category=document.getElementById('trouble-category').value;
+  const entries=TROUBLESHOOTING_DB.filter(item=>(!category||item.category===category)&&(!query||troubleText(item).includes(query)));
+  document.getElementById('trouble-status').textContent='พบ '+entries.length+' รายการ — ชื่อ Alarm ทั่วไป ไม่ใช่รหัสเฉพาะรุ่น';
+  const results=document.getElementById('trouble-results');
+  if(!entries.length){
+    results.innerHTML='<div class="empty-state">ยังไม่พบรายการนี้ ถ้าค้นรหัสตัวเลข โปรดตรวจยี่ห้อ รุ่นเครื่อง และรุ่น controller จากป้าย/หน้าจอ แล้วเทียบคู่มือของเครื่องหรือส่งข้อมูลให้ช่างผู้ดูแล</div>';
+    return;
+  }
+  results.innerHTML=entries.map(item=>`
+    <details class="subcard trouble-card">
+      <summary><span class="trouble-title-row">${escapeHtml(item.alarm)}</span><div class="trouble-meta">${escapeHtml(item.system)} · ${escapeHtml(TROUBLE_CATEGORY_LABELS[item.category]||'ทั่วไป')}</div></summary>
+      <div class="trouble-card-body">
+        <div class="warn-line">${escapeHtml(item.codeScope)}</div>
+        ${troubleList('อาการที่พบ',item.symptoms)}
+        ${troubleList('สาเหตุที่เป็นไปได้ (ยังไม่ใช่ข้อสรุป)',item.possibleCauses)}
+        ${troubleList('ข้อมูลที่เก็บได้จากตำแหน่งปลอดภัย',item.safeObservations)}
+        ${troubleList('รายการส่งต่อให้ช่างผู้ชำนาญตรวจตามคู่มือ',item.technicianChecks)}
+        ${troubleList('หยุดอยู่ห่างและแจ้งผู้ดูแลทันทีเมื่อ',item.stopIf)}
+      </div>
+    </details>`).join('');
+}
+async function initTroubleshooting(){
+  const status=document.getElementById('trouble-status');
+  try{
+    const response=await fetch('./troubleshooting.json');
+    if(!response.ok)throw new Error('database unavailable');
+    const data=await response.json();
+    TROUBLESHOOTING_DB=Array.isArray(data.entries)?data.entries:[];
+    document.getElementById('trouble-sources').innerHTML=
+      '<b>แหล่งตัวอย่างชื่อ Alarm (การวินิจฉัย/แก้ไขจริงให้ยึดคู่มือรุ่นเครื่อง):</b><div class="trouble-source-list">'+
+      (data.sources||[]).map(source=>'<a href="'+escapeHtml(source.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(source.title)+'</a>').join('')+
+      '</div>';
+    renderTroubleshooting();
+  }catch(error){
+    status.textContent='โหลดฐานข้อมูลไม่ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่';
+    document.getElementById('trouble-results').innerHTML='';
+  }
+}
+document.getElementById('trouble-search').addEventListener('input',renderTroubleshooting);
+document.getElementById('trouble-category').addEventListener('change',renderTroubleshooting);
+initTroubleshooting();
 
 renderLog();
 </script>
