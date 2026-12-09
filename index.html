@@ -1247,7 +1247,7 @@ const REF = {
     [55,3450.0],[60,3845.0],[65,4326.0]
   ]},
   /* zeotropic — [T, P_bubble, P_dew] */
-  R407C: { label:'R-407C (ซีโอโทรปิก)', critT:86.0, glide:true, sat:[
+  R407C: { label:'R-407C (ซีโอโทรปิก)', critT:86.74, glide:true, sat:[
     [-40,120.3,85.3],[-30,187.3,138.3],[-20,280.3,214.3],[-10,404.3,320.3],
     [  0,568.3,460.3],[ 10,776.3,645.3],[ 20,1037.3,880.3],[ 25,1190.3,1020.3],
     [ 30,1359.3,1176.3],[ 35,1545.3,1349.3],[ 40,1749.3,1541.3],[ 45,1972.3,1753.3],
@@ -1380,6 +1380,10 @@ function satTempInputError(refKey){
 
 function isSatTempSupported(refKey,tC,curve){
   return isFinite(tC) && isFinite(satPFromTemp(refKey,tC,curve || 'mid'));
+}
+
+function isPhysicalTempC(tC){
+  return isFinite(tC) && tC > -273.15;
 }
 
 /* ---------- Pressure units — GAUGE ONLY (internal = absolute) ---------- */
@@ -1661,6 +1665,7 @@ function calcCondWater(){
   }
   const lcwt = parseFloat(document.getElementById('condw-lcwt').value);
   if(!isFinite(tcond) || !isFinite(lcwt)){ showFieldError('condw', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
+  if(!isPhysicalTempC(lcwt)){ showFieldError('condw', 'อุณหภูมิน้ำต้องสูงกว่าศูนย์สัมบูรณ์ (−273.15 °C)'); return; }
   if(mode==='t' && !isSatTempSupported(ref,tcond,'bubble')){ showFieldError('condw', satTempInputError(ref)); return; }
   clearFieldError('condw');
   const approach = tcond - lcwt;
@@ -1691,6 +1696,7 @@ function calcCondAir(){
   }
   const amb = parseFloat(document.getElementById('conda-amb').value);
   if(!isFinite(tcond) || !isFinite(amb)){ showFieldError('conda', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
+  if(!isPhysicalTempC(amb)){ showFieldError('conda', 'อุณหภูมิอากาศต้องสูงกว่าศูนย์สัมบูรณ์ (−273.15 °C)'); return; }
   if(mode==='t' && !isSatTempSupported(ref,tcond,'bubble')){ showFieldError('conda', satTempInputError(ref)); return; }
   clearFieldError('conda');
   const approach = tcond - amb;
@@ -1722,6 +1728,7 @@ function calcEvap(){
   }
   const refVal = parseFloat(document.getElementById('evap-refval').value);
   if(!isFinite(tevap) || !isFinite(refVal)){ showFieldError('evap', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
+  if(!isPhysicalTempC(refVal)){ showFieldError('evap', 'อุณหภูมิอ้างอิงต้องสูงกว่าศูนย์สัมบูรณ์ (−273.15 °C)'); return; }
   if(mode==='t' && !isSatTempSupported(ref,tevap,'dew')){ showFieldError('evap', satTempInputError(ref)); return; }
   clearFieldError('evap');
   const approach = refVal - tevap;
@@ -1754,6 +1761,7 @@ function calcSH(){
   }
   const actual = parseFloat(document.getElementById('sh-actual').value);
   if(!isFinite(tsat) || !isFinite(actual)){ showFieldError('sh', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
+  if(!isPhysicalTempC(actual)){ showFieldError('sh', 'อุณหภูมิท่อ Suction ต้องสูงกว่าศูนย์สัมบูรณ์ (−273.15 °C)'); return; }
   if(mode==='t' && !isSatTempSupported(ref,tsat,'dew')){ showFieldError('sh', satTempInputError(ref)); return; }
   clearFieldError('sh');
   const sh = actual - tsat;
@@ -1785,6 +1793,7 @@ function calcSC(){
   }
   const actual = parseFloat(document.getElementById('sc-actual').value);
   if(!isFinite(tsat) || !isFinite(actual)){ showFieldError('sc', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
+  if(!isPhysicalTempC(actual)){ showFieldError('sc', 'อุณหภูมิท่อน้ำยาเหลวต้องสูงกว่าศูนย์สัมบูรณ์ (−273.15 °C)'); return; }
   if(mode==='t' && !isSatTempSupported(ref,tsat,'bubble')){ showFieldError('sc', satTempInputError(ref)); return; }
   clearFieldError('sc');
   const sc = tsat - actual;
@@ -1816,10 +1825,10 @@ function calcPT(){
     const p = readPressureAbs('pt-p','pt-p-unit');
     if(p.err){ showFieldError('pt', p.err); return; }
     showUnit = p.unit;
-    const tMid = satTempFromP(ref, p.abs, 'mid');
-    if(!isFinite(tMid)){ showFieldError('pt', satTempError(ref)); return; }
     const tB = satTempFromP(ref, p.abs, 'bubble');
     const tD = satTempFromP(ref, p.abs, 'dew');
+    const tMid = glide ? (tB + tD) / 2 : satTempFromP(ref, p.abs, 'mid');
+    if(!isFinite(tMid) || (glide && (!isFinite(tB) || !isFinite(tD)))){ showFieldError('pt', satTempError(ref)); return; }
     highlightT = tMid;
     clearFieldError('pt');
     out.classList.add('show');
@@ -1837,15 +1846,15 @@ function calcPT(){
     const outUnit = document.getElementById('pt-out-unit').value;
     showUnit = outUnit;
     if(!isFinite(t)){ showFieldError('pt', 'กรุณาป้อนค่าอุณหภูมิ'); return; }
-    const pMid = satPFromTemp(ref, t, 'mid');
-    if(!isFinite(pMid)){
+    const pMid = glide ? NaN : satPFromTemp(ref, t, 'mid');
+    const pB = satPFromTemp(ref, t, 'bubble');
+    const pD = satPFromTemp(ref, t, 'dew');
+    if(glide ? (!isFinite(pB) || !isFinite(pD)) : !isFinite(pMid)){
       showFieldError('pt', `ไม่สามารถคำนวณความดันอิ่มตัวของ ${REF[ref].label} ที่ ${fmt(t)} °C ได้ — อยู่นอกช่วงข้อมูลอ้างอิงหรือเกินจุดวิกฤต ${REF[ref].critT} °C`);
       return;
     }
     highlightT = t;
     clearFieldError('pt');
-    const pB = satPFromTemp(ref, t, 'bubble');
-    const pD = satPFromTemp(ref, t, 'dew');
     out.classList.add('show');
     out.innerHTML = `
       <div class="rlabel">ความดันอิ่มตัว — ${REF[ref].label}</div>
@@ -2608,7 +2617,7 @@ function calcCOP(){
     ${miniGauge(cop,0,8,2.7,7.0)}
     <div class="sub" style="margin-top:10px">
       EER: <b>${fmt(eer,2)} BTU/W·h</b> &nbsp;•&nbsp; kW/ton: <b>${fmt(kwton,3)}</b><br>
-      COP<sub>heating</sub> (ถ้าเป็นฮีตปั๊ม): <b>${fmt(cop+1,2)}</b><br>
+      COP<sub>heating</sub>: ใช้ความร้อนที่จ่ายจริงหารด้วยกำลังไฟฟ้าขอบเขตเดียวกัน — ไม่อนุมานจาก COP เย็น<br>
       กำลังทำความเย็น: <b>${fmt(kW)} kW</b> = <b>${fmt(tr)} TR</b> &nbsp;|&nbsp; กำลังไฟฟ้า: <b>${fmt(power,2)} kW</b>
     </div>
     ${carnotBlock}`;
