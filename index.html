@@ -169,9 +169,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
     <nav class="tabs" id="tabs">
-      <button class="tab-btn active" data-tab="condw">Cond. (น้ำ)</button>
-      <button class="tab-btn" data-tab="conda">Cond. (อากาศ)</button>
-      <button class="tab-btn" data-tab="evap">Evap. Approach</button>
+      <button class="tab-btn active" data-tab="approach">Approach</button>
       <button class="tab-btn" data-tab="pt">P–T น้ำยา</button>
       <button class="tab-btn" data-tab="sh">Superheat</button>
       <button class="tab-btn" data-tab="sc">Subcool</button>
@@ -189,7 +187,8 @@
   </div>
 
   <!-- ================= COND APPROACH - WATER ================= -->
-  <section class="panel" id="panel-condw">
+  <section class="panel" id="panel-approach">
+    <section class="approach-calc" id="panel-condw">
     <div class="card">
       <h2>Condenser Approach — Water Cooled <span class="badge hi">High Side</span></h2>
       <p class="desc">Approach = อุณหภูมิควบแน่นอิ่มตัว (SCT) − อุณหภูมิน้ำด้านออกจากคอนเดนเซอร์ (LCWT)</p>
@@ -238,7 +237,7 @@
   </section>
 
   <!-- ================= COND APPROACH - AIR ================= -->
-  <section class="panel hide" id="panel-conda">
+  <section class="approach-calc" id="panel-conda">
     <div class="card">
       <h2>Condenser Approach — Air Cooled <span class="badge hi">High Side</span></h2>
       <p class="desc">Approach = อุณหภูมิควบแน่นอิ่มตัว (SCT) − อุณหภูมิอากาศเข้าคอนเดนเซอร์</p>
@@ -287,7 +286,7 @@
   </section>
 
   <!-- ================= EVAP APPROACH ================= -->
-  <section class="panel hide" id="panel-evap">
+  <section class="approach-calc" id="panel-evap">
     <div class="card">
       <h2>Evaporator Approach <span class="badge">Low Side</span></h2>
       <p class="desc">Approach = อุณหภูมิอ้างอิง (น้ำเย็นออก / ลมเข้าคอยล์) − อุณหภูมิระเหยอิ่มตัว (SST)</p>
@@ -341,6 +340,7 @@
       <div class="readout" id="evap-out"></div>
       <p class="note" id="evap-note">เกณฑ์ทั่วไปของ Chiller น้ำเย็น: Approach <b>2–6°C</b> ค่าที่สูงขึ้นมักบ่งชี้ท่อคอยล์ระเหยสกปรก/มีตะกรัน หรือน้ำยาไม่พอ</p>
     </div>
+  </section>
   </section>
 
   <!-- ================= PT CONVERTER ================= -->
@@ -1247,7 +1247,7 @@ const REF = {
     [55,3450.0],[60,3845.0],[65,4326.0]
   ]},
   /* zeotropic — [T, P_bubble, P_dew] */
-  R407C: { label:'R-407C (ซีโอโทรปิก)', critT:86.0, glide:true, sat:[
+  R407C: { label:'R-407C (ซีโอโทรปิก)', critT:86.74, glide:true, sat:[
     [-40,120.3,85.3],[-30,187.3,138.3],[-20,280.3,214.3],[-10,404.3,320.3],
     [  0,568.3,460.3],[ 10,776.3,645.3],[ 20,1037.3,880.3],[ 25,1190.3,1020.3],
     [ 30,1359.3,1176.3],[ 35,1545.3,1349.3],[ 40,1749.3,1541.3],[ 45,1972.3,1753.3],
@@ -1369,6 +1369,21 @@ function satTempError(refKey){
   const R = REF[refKey];
   return `ไม่สามารถหาอุณหภูมิอิ่มตัวของ ${R.label} ที่ความดันนี้ได้ — อยู่นอกช่วงข้อมูลอ้างอิง`
        + (R.critT != null ? ` หรือเกินจุดวิกฤต ${R.critT} °C (สภาวะเหนือวิกฤตไม่มีจุดอิ่มตัว)` : '');
+}
+
+function satTempInputError(refKey){
+  const R = REF[refKey];
+  const {tMin,tMax} = satCurve(refKey,'mid');
+  return `อุณหภูมิอิ่มตัวอยู่นอกช่วงที่รองรับ (${tMin} ถึง ${tMax} °C; อนุญาตประมาณค่านอกช่วงไม่เกิน ${EXTRAP_MARGIN_K} K)`
+       + (R.critT != null ? ` หรือเกินจุดวิกฤต ${R.critT} °C` : '');
+}
+
+function isSatTempSupported(refKey,tC,curve){
+  return isFinite(tC) && isFinite(satPFromTemp(refKey,tC,curve || 'mid'));
+}
+
+function isPhysicalTempC(tC){
+  return isFinite(tC) && tC > -273.15;
 }
 
 /* ---------- Pressure units — GAUGE ONLY (internal = absolute) ---------- */
@@ -1650,6 +1665,8 @@ function calcCondWater(){
   }
   const lcwt = parseFloat(document.getElementById('condw-lcwt').value);
   if(!isFinite(tcond) || !isFinite(lcwt)){ showFieldError('condw', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
+  if(!isPhysicalTempC(lcwt)){ showFieldError('condw', 'อุณหภูมิน้ำต้องสูงกว่าศูนย์สัมบูรณ์ (−273.15 °C)'); return; }
+  if(mode==='t' && !isSatTempSupported(ref,tcond,'bubble')){ showFieldError('condw', satTempInputError(ref)); return; }
   clearFieldError('condw');
   const approach = tcond - lcwt;
   const out = document.getElementById('condw-out');
@@ -1679,6 +1696,8 @@ function calcCondAir(){
   }
   const amb = parseFloat(document.getElementById('conda-amb').value);
   if(!isFinite(tcond) || !isFinite(amb)){ showFieldError('conda', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
+  if(!isPhysicalTempC(amb)){ showFieldError('conda', 'อุณหภูมิอากาศต้องสูงกว่าศูนย์สัมบูรณ์ (−273.15 °C)'); return; }
+  if(mode==='t' && !isSatTempSupported(ref,tcond,'bubble')){ showFieldError('conda', satTempInputError(ref)); return; }
   clearFieldError('conda');
   const approach = tcond - amb;
   const out = document.getElementById('conda-out');
@@ -1709,6 +1728,8 @@ function calcEvap(){
   }
   const refVal = parseFloat(document.getElementById('evap-refval').value);
   if(!isFinite(tevap) || !isFinite(refVal)){ showFieldError('evap', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
+  if(!isPhysicalTempC(refVal)){ showFieldError('evap', 'อุณหภูมิอ้างอิงต้องสูงกว่าศูนย์สัมบูรณ์ (−273.15 °C)'); return; }
+  if(mode==='t' && !isSatTempSupported(ref,tevap,'dew')){ showFieldError('evap', satTempInputError(ref)); return; }
   clearFieldError('evap');
   const approach = refVal - tevap;
   const [lo,hi] = type==='water' ? [2,6] : [10,22];
@@ -1740,6 +1761,8 @@ function calcSH(){
   }
   const actual = parseFloat(document.getElementById('sh-actual').value);
   if(!isFinite(tsat) || !isFinite(actual)){ showFieldError('sh', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
+  if(!isPhysicalTempC(actual)){ showFieldError('sh', 'อุณหภูมิท่อ Suction ต้องสูงกว่าศูนย์สัมบูรณ์ (−273.15 °C)'); return; }
+  if(mode==='t' && !isSatTempSupported(ref,tsat,'dew')){ showFieldError('sh', satTempInputError(ref)); return; }
   clearFieldError('sh');
   const sh = actual - tsat;
   const out = document.getElementById('sh-out');
@@ -1770,6 +1793,8 @@ function calcSC(){
   }
   const actual = parseFloat(document.getElementById('sc-actual').value);
   if(!isFinite(tsat) || !isFinite(actual)){ showFieldError('sc', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
+  if(!isPhysicalTempC(actual)){ showFieldError('sc', 'อุณหภูมิท่อน้ำยาเหลวต้องสูงกว่าศูนย์สัมบูรณ์ (−273.15 °C)'); return; }
+  if(mode==='t' && !isSatTempSupported(ref,tsat,'bubble')){ showFieldError('sc', satTempInputError(ref)); return; }
   clearFieldError('sc');
   const sc = tsat - actual;
   const out = document.getElementById('sc-out');
@@ -1800,10 +1825,10 @@ function calcPT(){
     const p = readPressureAbs('pt-p','pt-p-unit');
     if(p.err){ showFieldError('pt', p.err); return; }
     showUnit = p.unit;
-    const tMid = satTempFromP(ref, p.abs, 'mid');
-    if(!isFinite(tMid)){ showFieldError('pt', satTempError(ref)); return; }
     const tB = satTempFromP(ref, p.abs, 'bubble');
     const tD = satTempFromP(ref, p.abs, 'dew');
+    const tMid = glide ? (tB + tD) / 2 : satTempFromP(ref, p.abs, 'mid');
+    if(!isFinite(tMid) || (glide && (!isFinite(tB) || !isFinite(tD)))){ showFieldError('pt', satTempError(ref)); return; }
     highlightT = tMid;
     clearFieldError('pt');
     out.classList.add('show');
@@ -1821,15 +1846,15 @@ function calcPT(){
     const outUnit = document.getElementById('pt-out-unit').value;
     showUnit = outUnit;
     if(!isFinite(t)){ showFieldError('pt', 'กรุณาป้อนค่าอุณหภูมิ'); return; }
-    const pMid = satPFromTemp(ref, t, 'mid');
-    if(!isFinite(pMid)){
+    const pMid = glide ? NaN : satPFromTemp(ref, t, 'mid');
+    const pB = satPFromTemp(ref, t, 'bubble');
+    const pD = satPFromTemp(ref, t, 'dew');
+    if(glide ? (!isFinite(pB) || !isFinite(pD)) : !isFinite(pMid)){
       showFieldError('pt', `ไม่สามารถคำนวณความดันอิ่มตัวของ ${REF[ref].label} ที่ ${fmt(t)} °C ได้ — อยู่นอกช่วงข้อมูลอ้างอิงหรือเกินจุดวิกฤต ${REF[ref].critT} °C`);
       return;
     }
     highlightT = t;
     clearFieldError('pt');
-    const pB = satPFromTemp(ref, t, 'bubble');
-    const pD = satPFromTemp(ref, t, 'dew');
     out.classList.add('show');
     out.innerHTML = `
       <div class="rlabel">ความดันอิ่มตัว — ${REF[ref].label}</div>
@@ -2592,7 +2617,7 @@ function calcCOP(){
     ${miniGauge(cop,0,8,2.7,7.0)}
     <div class="sub" style="margin-top:10px">
       EER: <b>${fmt(eer,2)} BTU/W·h</b> &nbsp;•&nbsp; kW/ton: <b>${fmt(kwton,3)}</b><br>
-      COP<sub>heating</sub> (ถ้าเป็นฮีตปั๊ม): <b>${fmt(cop+1,2)}</b><br>
+      COP<sub>heating</sub>: ใช้ความร้อนที่จ่ายจริงหารด้วยกำลังไฟฟ้าขอบเขตเดียวกัน — ไม่อนุมานจาก COP เย็น<br>
       กำลังทำความเย็น: <b>${fmt(kW)} kW</b> = <b>${fmt(tr)} TR</b> &nbsp;|&nbsp; กำลังไฟฟ้า: <b>${fmt(power,2)} kW</b>
     </div>
     ${carnotBlock}`;
