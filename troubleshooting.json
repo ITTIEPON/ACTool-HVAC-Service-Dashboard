@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "Contains generic HVAC records and user-provided model-specific alarm descriptions. Numeric codes are tied to their listed equipment models.",
+  "scope": "Contains generic HVAC records and AI-generated preliminary explanations for ACT / AX alarm descriptions supplied by the user. Verify model-specific diagnosis with a qualified technician and the equipment manual.",
   "entries": [
     {
       "id": "high-pressure",
@@ -23,11 +23,6 @@
         "การระบายความร้อนที่คอนเดนเซอร์ลดลง",
         "พัดลมหรือการไหลน้ำทำงานผิดปกติ",
         "สภาวะน้ำยา/สารทำความเย็นหรือเซนเซอร์ผิดปกติ ซึ่งต้องให้ช่างตรวจ"
-      ],
-      "safeObservations": [
-        "จดข้อความ Alarm ตามหน้าจอและถ่ายภาพจากตำแหน่งปลอดภัย",
-        "บันทึกเวลา โหมดทำงาน และอุณหภูมิแวดล้อมโดยประมาณ",
-        "มองจากภายนอกว่ามีสิ่งกีดขวางรอบช่องลมหรือไม่ โดยไม่เข้าใกล้ชิ้นส่วนที่กำลังหมุน"
       ],
       "technicianChecks": [
         "ช่างตรวจอัตราการไหล/การระบายความร้อน ค่าแรงดัน เซนเซอร์ และขีดจำกัดตามคู่มือยี่ห้อรุ่น"
@@ -59,11 +54,6 @@
         "โหลดหรืออุณหภูมิการทำงานอยู่นอกช่วงออกแบบ",
         "วาล์ว/ทางเดินสารทำความเย็น เซนเซอร์ หรือการรั่ว ซึ่งต้องให้ช่างตรวจ"
       ],
-      "safeObservations": [
-        "จดข้อความ Alarm และอาการก่อนเครื่องหยุด",
-        "สังเกตจากระยะปลอดภัยว่ามีน้ำแข็งหรือมีเสียงเตือนหรือไม่",
-        "อย่ากด Reset ซ้ำเพื่อบังคับให้เครื่องเดิน"
-      ],
       "technicianChecks": [
         "ช่างตรวจการไหล อุณหภูมิและแรงดัน พร้อมตรวจรอยรั่ว/อุปกรณ์ควบคุมตามคู่มือ"
       ],
@@ -94,10 +84,6 @@
         "ค่า setpoint/โหลด/สภาวะระบบไม่เหมาะกับช่วงทำงาน",
         "เซนเซอร์อุณหภูมิหรือสัญญาณควบคุมคลาดเคลื่อน"
       ],
-      "safeObservations": [
-        "จดค่าอุณหภูมิที่แสดง โหมด และข้อความเตือน",
-        "ตรวจดูเฉพาะหน้าจอควบคุมและแจ้งผู้ดูแลระบบ"
-      ],
       "technicianChecks": [
         "ช่างยืนยันการไหล อุณหภูมิจริง เซนเซอร์ และการตั้งค่าป้องกันตามคู่มือเครื่อง"
       ],
@@ -126,10 +112,6 @@
         "ปั๊มหรือคำสั่งปั๊มไม่ทำงานตามปกติ",
         "วาล์ว/strainer/ทางน้ำหรือ flow sensor มีปัญหา",
         "สัญญาณ interlock หรือค่าตั้งควบคุมไม่ถูกต้อง"
-      ],
-      "safeObservations": [
-        "อ่านสถานะปั๊มและ Alarm จากหน้าจอเท่านั้น",
-        "บันทึกว่าเกิดหลังเริ่มเครื่อง หลังเปลี่ยนโหมด หรือหลังงานซ่อม"
       ],
       "technicianChecks": [
         "ช่างตรวจ flow, pump, valves, strainers, flow switch และ interlock ตามขั้นตอน OEM"
@@ -162,10 +144,6 @@
         "ชนิดหัววัดหรือการตั้งค่า input ไม่ตรง",
         "ช่อง input หรือ controller มีปัญหา"
       ],
-      "safeObservations": [
-        "จดชื่อ sensor/input และค่าที่หน้าจอแสดง",
-        "ถ่ายภาพหน้าจอและชื่อรุ่น controller โดยไม่เปิดฝาครอบ"
-      ],
       "technicianChecks": [
         "ช่างตรวจชนิดเซนเซอร์ การต่อสาย และอินพุตเทียบ wiring diagram ของรุ่นนั้น"
       ],
@@ -195,10 +173,6 @@
         "อุปกรณ์ป้องกันตรวจพบกระแส/อุณหภูมิหรือสภาวะทำงานผิดปกติ",
         "แรงดันไฟฟ้าหรือการระบายความร้อนผิดปกติ",
         "คอมเพรสเซอร์หรือ drive มีปัญหา"
-      ],
-      "safeObservations": [
-        "จดรหัสและข้อความ trip เต็ม ๆ จากหน้าจอ",
-        "บันทึกว่าเกิดตอนเริ่มเดินหรือหลังทำงานไประยะหนึ่ง"
       ],
       "technicianChecks": [
         "ช่างตรวจ log, สภาวะไฟฟ้า, drive, motor protection และ operating envelope ตามคู่มือ"
@@ -230,10 +204,6 @@
         "สายพาน/มอเตอร์/drive หรือ sensor feedback มีปัญหา",
         "interlock หรือสัญญาณควบคุมไม่ครบ"
       ],
-      "safeObservations": [
-        "ดูสถานะ run/fault จากหน้าจอ",
-        "สังเกตจากภายนอกเท่านั้น ไม่เอามือหรือสิ่งของเข้าใกล้พัดลม/สายพาน"
-      ],
       "technicianChecks": [
         "ช่างตรวจ fan/pump, drive, protection และ feedback circuit ตามคู่มือ"
       ],
@@ -262,10 +232,6 @@
         "โหลดพื้นที่หรืออากาศภายนอกสูงกว่าปกติ",
         "อัตราลม/น้ำหรือการถ่ายเทความร้อนลดลง",
         "ค่าควบคุม เซนเซอร์ หรือวงจรทำความเย็นผิดปกติ"
-      ],
-      "safeObservations": [
-        "บันทึกอุณหภูมิห้อง setpoint เวลา และสถานะเครื่อง",
-        "แจ้งว่าประตู/หน้าต่างหรือโหลดภายในเปลี่ยนไปหรือไม่"
       ],
       "technicianChecks": [
         "ช่างเทียบค่าลม/น้ำ/สารทำความเย็นและภาระกับแบบและสเปกผู้ผลิต"
@@ -296,10 +262,6 @@
         "การละลายน้ำแข็ง/เซนเซอร์/การควบคุมผิดปกติ",
         "สภาวะวงจรทำความเย็นอยู่นอกช่วงที่กำหนด"
       ],
-      "safeObservations": [
-        "ถ่ายภาพจากภายนอกเมื่อทำได้โดยไม่ถอดแผงหรือเข้าใกล้ชิ้นส่วน",
-        "จด alarm, เวลา และสถานะพัดลมจาก controller"
-      ],
       "technicianChecks": [
         "ช่างตรวจ airflow, defrost sequence, sensor และ refrigerant circuit ตามคู่มือ"
       ],
@@ -329,10 +291,6 @@
         "interlock/protection ตัดซ้ำ",
         "โหลด อัตราการไหล หรือขนาดระบบไม่เหมาะกับช่วงทำงาน"
       ],
-      "safeObservations": [
-        "บันทึกเวลาเริ่ม/หยุดและข้อความที่หน้าจอ",
-        "อย่าปรับพารามิเตอร์หรือ bypass ระบบป้องกัน"
-      ],
       "technicianChecks": [
         "ช่างตรวจ alarm history, sensor, control sequence และ minimum flow/load ตามคู่มือ"
       ],
@@ -342,311 +300,355 @@
     },
     {
       "id": "actax-e1",
-      "system": "Package Chiller",
+      "system": "Package Chiller ACT / AX",
       "systemTypes": [
         "package-chiller"
       ],
       "modelIds": [
-        "act",
-        "ax"
+        "act-ax"
       ],
       "alarm": "E1",
       "descriptionEn": "Sensor Broken",
       "descriptionTh": "สายเซนเซอร์ขาด",
-      "descriptionOnly": true,
-      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "codeScope": "คำอธิบายรหัสจากข้อมูล ACT / AX ที่ผู้ใช้ให้มา",
       "aliases": [
         "E1",
         "Sensor Broken",
         "สายเซนเซอร์ขาด"
       ],
       "symptoms": [],
-      "possibleCauses": [],
-      "safeObservations": [
-        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      "possibleCauses": [
+        "เซนเซอร์หรือสายสัญญาณขาด/ลัดวงจร",
+        "ชนิดเซนเซอร์หรือการตั้งค่าอินพุตไม่ตรง",
+        "ช่องรับสัญญาณหรือ controller ผิดปกติ"
       ],
-      "technicianChecks": [],
-      "stopIf": []
+      "technicianChecks": [
+        "ให้ช่างตรวจชนิดเซนเซอร์และการตั้งค่าเทียบคู่มือ ACT / AX",
+        "ให้ช่างตรวจค่าที่ controller อ่านได้และวงจรเซนเซอร์ตาม wiring diagram ของรุ่น"
+      ],
+      "stopIf": [],
+      "aiGenerated": true,
+      "aiExplanation": "ตัวควบคุมรายงานว่าสัญญาณเซนเซอร์ขาดหรือผิดปกติ รหัสนี้ยังบอกไม่ได้ว่าเสียที่ตัวเซนเซอร์ สายสัญญาณ หรือช่องรับสัญญาณของ controller"
     },
     {
       "id": "actax-e1h",
-      "system": "Package Chiller",
+      "system": "Package Chiller ACT / AX",
       "systemTypes": [
         "package-chiller"
       ],
       "modelIds": [
-        "act",
-        "ax"
+        "act-ax"
       ],
       "alarm": "E1H",
       "descriptionEn": "High temperature alarm",
       "descriptionTh": "อุณหภูมิน้ำในคอยล์ร้อนสูง",
-      "descriptionOnly": true,
-      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "codeScope": "คำอธิบายรหัสจากข้อมูล ACT / AX ที่ผู้ใช้ให้มา",
       "aliases": [
         "E1H",
         "High temperature alarm",
         "อุณหภูมิน้ำในคอยล์ร้อนสูง"
       ],
       "symptoms": [],
-      "possibleCauses": [],
-      "safeObservations": [
-        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      "possibleCauses": [
+        "อุณหภูมิน้ำหรือภาระความเย็นสูงกว่าช่วงทำงาน",
+        "การไหลหรือการถ่ายเทความร้อนผิดปกติ",
+        "เซนเซอร์หรือการตั้งค่าอุณหภูมิคลาดเคลื่อน"
       ],
-      "technicianChecks": [],
-      "stopIf": []
+      "technicianChecks": [
+        "ให้ช่างเทียบค่าอุณหภูมิที่ controller แสดงกับเครื่องมือวัดที่เหมาะสม",
+        "ให้ช่างตรวจการไหล สภาวะโหลด และตำแหน่ง/การตั้งค่าเซนเซอร์ตามคู่มือ"
+      ],
+      "stopIf": [],
+      "aiGenerated": true,
+      "aiExplanation": "ระบบรายงานอุณหภูมิน้ำในคอยล์สูงกว่าขีดเตือน รหัสนี้เพียงอย่างเดียวยังแยกไม่ได้ว่าอุณหภูมิสูงจริงหรือค่าจากเซนเซอร์คลาดเคลื่อน"
     },
     {
       "id": "actax-e1l",
-      "system": "Package Chiller",
+      "system": "Package Chiller ACT / AX",
       "systemTypes": [
         "package-chiller"
       ],
       "modelIds": [
-        "act",
-        "ax"
+        "act-ax"
       ],
       "alarm": "E1L",
       "descriptionEn": "Low-temperature fault",
       "descriptionTh": "อุณหภูมิน้ำในคอยล์ต่ำ",
-      "descriptionOnly": true,
-      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "codeScope": "คำอธิบายรหัสจากข้อมูล ACT / AX ที่ผู้ใช้ให้มา",
       "aliases": [
         "E1L",
         "Low-temperature fault",
         "อุณหภูมิน้ำในคอยล์ต่ำ"
       ],
       "symptoms": [],
-      "possibleCauses": [],
-      "safeObservations": [
-        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      "possibleCauses": [
+        "อุณหภูมิน้ำหรือโหลดต่ำกว่าช่วงที่กำหนด",
+        "การไหลหรือ setpoint ไม่เหมาะกับสภาวะ",
+        "เซนเซอร์หรือการอ่านค่าอุณหภูมิคลาดเคลื่อน"
       ],
-      "technicianChecks": [],
-      "stopIf": []
+      "technicianChecks": [
+        "ให้ช่างตรวจค่าอุณหภูมิจริง การไหล และ setpoint เทียบช่วงที่ผู้ผลิตกำหนด",
+        "ให้ช่างตรวจเซนเซอร์และการทำงานของระบบป้องกันน้ำแข็งตามคู่มือ"
+      ],
+      "stopIf": [],
+      "aiGenerated": true,
+      "aiExplanation": "ระบบรายงานอุณหภูมิน้ำในคอยล์ต่ำกว่าขีดเตือน รหัสนี้ไม่ยืนยันสาเหตุและควรพิจารณาร่วมกับสถานะป้องกันอุณหภูมิต่ำของรุ่น"
     },
     {
       "id": "actax-e2",
-      "system": "Package Chiller",
+      "system": "Package Chiller ACT / AX",
       "systemTypes": [
         "package-chiller"
       ],
       "modelIds": [
-        "act",
-        "ax"
+        "act-ax"
       ],
       "alarm": "E2",
       "descriptionEn": "Compressor1 overload fault",
       "descriptionTh": "คอม 1 ตัดโอเวอร์โหลด",
-      "descriptionOnly": true,
-      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "codeScope": "คำอธิบายรหัสจากข้อมูล ACT / AX ที่ผู้ใช้ให้มา",
       "aliases": [
         "E2",
         "Compressor1 overload fault",
         "คอม 1 ตัดโอเวอร์โหลด"
       ],
       "symptoms": [],
-      "possibleCauses": [],
-      "safeObservations": [
-        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      "possibleCauses": [
+        "ภาวะโหลดหรือสภาวะการทำงานเกินช่วงที่กำหนด",
+        "แหล่งจ่ายไฟหรืออุปกรณ์ป้องกันมอเตอร์ผิดปกติ",
+        "คอมเพรสเซอร์หรือวงจรขับมีปัญหา"
       ],
-      "technicianChecks": [],
-      "stopIf": []
+      "technicianChecks": [
+        "ให้ช่างตรวจประวัติ trip ค่ากระแส/ไฟฟ้า และอุปกรณ์ป้องกันตามคู่มือ",
+        "ให้ช่างเทียบสภาวะการทำงานกับขอบเขตของคอมเพรสเซอร์"
+      ],
+      "stopIf": [],
+      "aiGenerated": true,
+      "aiExplanation": "ระบบป้องกันตรวจพบภาวะโอเวอร์โหลดของคอมเพรสเซอร์ 1 ซึ่งอาจมาจากกระแสหรืออุณหภูมิของมอเตอร์สูง รหัสนี้ไม่ยืนยันว่าคอมเพรสเซอร์เสีย"
     },
     {
       "id": "actax-e3",
-      "system": "Package Chiller",
+      "system": "Package Chiller ACT / AX",
       "systemTypes": [
         "package-chiller"
       ],
       "modelIds": [
-        "act",
-        "ax"
+        "act-ax"
       ],
       "alarm": "E3",
       "descriptionEn": "High-pressure compressor1 failure",
       "descriptionTh": "คอม 1 ตัดเพรสเชอร์สูง",
-      "descriptionOnly": true,
-      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "codeScope": "คำอธิบายรหัสจากข้อมูล ACT / AX ที่ผู้ใช้ให้มา",
       "aliases": [
         "E3",
         "High-pressure compressor1 failure",
         "คอม 1 ตัดเพรสเชอร์สูง"
       ],
       "symptoms": [],
-      "possibleCauses": [],
-      "safeObservations": [
-        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      "possibleCauses": [
+        "อัตราการไหลหรือการถ่ายเทความร้อนฝั่งคอนเดนเซอร์ไม่เพียงพอ",
+        "สภาวะการทำงานหรือโหลดอยู่นอกช่วงที่กำหนด",
+        "สวิตช์/เซนเซอร์ความดันหรือสัญญาณควบคุมคลาดเคลื่อน"
       ],
-      "technicianChecks": [],
-      "stopIf": []
+      "technicianChecks": [
+        "ให้ช่างตรวจค่าความดันและการระบายความร้อนเทียบขีดจำกัดในคู่มือ",
+        "ให้ช่างตรวจเซนเซอร์/สวิตช์ความดันและประวัติ alarm ตามขั้นตอนผู้ผลิต"
+      ],
+      "stopIf": [],
+      "aiGenerated": true,
+      "aiExplanation": "ระบบป้องกันแรงดันสูงของคอมเพรสเซอร์ 1 ทำงาน อาจเกี่ยวกับการระบายความร้อนฝั่งคอนเดนเซอร์ สภาวะโหลด หรือการอ่านค่าความดัน"
     },
     {
       "id": "actax-e4",
-      "system": "Package Chiller",
+      "system": "Package Chiller ACT / AX",
       "systemTypes": [
         "package-chiller"
       ],
       "modelIds": [
-        "act",
-        "ax"
+        "act-ax"
       ],
       "alarm": "E4",
       "descriptionEn": "Low-pressure compressor1 failure",
       "descriptionTh": "คอม 1 ตัดเพรสเชอร์ต่ำ",
-      "descriptionOnly": true,
-      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "codeScope": "คำอธิบายรหัสจากข้อมูล ACT / AX ที่ผู้ใช้ให้มา",
       "aliases": [
         "E4",
         "Low-pressure compressor1 failure",
         "คอม 1 ตัดเพรสเชอร์ต่ำ"
       ],
       "symptoms": [],
-      "possibleCauses": [],
-      "safeObservations": [
-        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      "possibleCauses": [
+        "ภาระหรืออัตราการไหลในระบบต่ำกว่าช่วงทำงาน",
+        "วงจรสารทำความเย็นหรืออุปกรณ์ควบคุมมีความผิดปกติ",
+        "สวิตช์/เซนเซอร์ความดันหรือสัญญาณคลาดเคลื่อน"
       ],
-      "technicianChecks": [],
-      "stopIf": []
+      "technicianChecks": [
+        "ให้ช่างตรวจประวัติและค่าความดันเทียบ operating envelope ของรุ่น",
+        "ให้ช่างตรวจวงจรสารทำความเย็นและอุปกรณ์ควบคุมตามคู่มือ โดยไม่ปล่อย/เติมสารจากการคาดเดา"
+      ],
+      "stopIf": [],
+      "aiGenerated": true,
+      "aiExplanation": "ระบบป้องกันแรงดันต่ำของคอมเพรสเซอร์ 1 ทำงาน รหัสนี้ไม่ยืนยันว่ามีสารทำความเย็นรั่ว และต้องวิเคราะห์ร่วมกับสภาวะวงจรและค่าเซนเซอร์"
     },
     {
       "id": "actax-e5",
-      "system": "Package Chiller",
+      "system": "Package Chiller ACT / AX",
       "systemTypes": [
         "package-chiller"
       ],
       "modelIds": [
-        "act",
-        "ax"
+        "act-ax"
       ],
       "alarm": "E5",
       "descriptionEn": "Compressor2 overload fault",
       "descriptionTh": "คอม 2 ตัดโอเวอร์โหลด",
-      "descriptionOnly": true,
-      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "codeScope": "คำอธิบายรหัสจากข้อมูล ACT / AX ที่ผู้ใช้ให้มา",
       "aliases": [
         "E5",
         "Compressor2 overload fault",
         "คอม 2 ตัดโอเวอร์โหลด"
       ],
       "symptoms": [],
-      "possibleCauses": [],
-      "safeObservations": [
-        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      "possibleCauses": [
+        "ภาวะโหลดหรือสภาวะการทำงานเกินช่วงที่กำหนด",
+        "แหล่งจ่ายไฟหรืออุปกรณ์ป้องกันมอเตอร์ผิดปกติ",
+        "คอมเพรสเซอร์หรือวงจรขับมีปัญหา"
       ],
-      "technicianChecks": [],
-      "stopIf": []
+      "technicianChecks": [
+        "ให้ช่างตรวจประวัติ trip ค่ากระแส/ไฟฟ้า และอุปกรณ์ป้องกันตามคู่มือ",
+        "ให้ช่างเทียบสภาวะการทำงานกับขอบเขตของคอมเพรสเซอร์"
+      ],
+      "stopIf": [],
+      "aiGenerated": true,
+      "aiExplanation": "ระบบป้องกันตรวจพบภาวะโอเวอร์โหลดของคอมเพรสเซอร์ 2 ซึ่งอาจมาจากกระแสหรืออุณหภูมิของมอเตอร์สูง รหัสนี้ไม่ยืนยันว่าคอมเพรสเซอร์เสีย"
     },
     {
       "id": "actax-e6",
-      "system": "Package Chiller",
+      "system": "Package Chiller ACT / AX",
       "systemTypes": [
         "package-chiller"
       ],
       "modelIds": [
-        "act",
-        "ax"
+        "act-ax"
       ],
       "alarm": "E6",
       "descriptionEn": "High-pressure compressor2 failure",
       "descriptionTh": "คอม 2 ตัดเพรสเชอร์สูง",
-      "descriptionOnly": true,
-      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "codeScope": "คำอธิบายรหัสจากข้อมูล ACT / AX ที่ผู้ใช้ให้มา",
       "aliases": [
         "E6",
         "High-pressure compressor2 failure",
         "คอม 2 ตัดเพรสเชอร์สูง"
       ],
       "symptoms": [],
-      "possibleCauses": [],
-      "safeObservations": [
-        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      "possibleCauses": [
+        "อัตราการไหลหรือการถ่ายเทความร้อนฝั่งคอนเดนเซอร์ไม่เพียงพอ",
+        "สภาวะการทำงานหรือโหลดอยู่นอกช่วงที่กำหนด",
+        "สวิตช์/เซนเซอร์ความดันหรือสัญญาณควบคุมคลาดเคลื่อน"
       ],
-      "technicianChecks": [],
-      "stopIf": []
+      "technicianChecks": [
+        "ให้ช่างตรวจค่าความดันและการระบายความร้อนเทียบขีดจำกัดในคู่มือ",
+        "ให้ช่างตรวจเซนเซอร์/สวิตช์ความดันและประวัติ alarm ตามขั้นตอนผู้ผลิต"
+      ],
+      "stopIf": [],
+      "aiGenerated": true,
+      "aiExplanation": "ระบบป้องกันแรงดันสูงของคอมเพรสเซอร์ 2 ทำงาน อาจเกี่ยวกับการระบายความร้อนฝั่งคอนเดนเซอร์ สภาวะโหลด หรือการอ่านค่าความดัน"
     },
     {
       "id": "actax-e7",
-      "system": "Package Chiller",
+      "system": "Package Chiller ACT / AX",
       "systemTypes": [
         "package-chiller"
       ],
       "modelIds": [
-        "act",
-        "ax"
+        "act-ax"
       ],
       "alarm": "E7",
       "descriptionEn": "Low-pressure compressor2 failure",
       "descriptionTh": "คอม 2 ตัดเพรสเชอร์ต่ำ",
-      "descriptionOnly": true,
-      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "codeScope": "คำอธิบายรหัสจากข้อมูล ACT / AX ที่ผู้ใช้ให้มา",
       "aliases": [
         "E7",
         "Low-pressure compressor2 failure",
         "คอม 2 ตัดเพรสเชอร์ต่ำ"
       ],
       "symptoms": [],
-      "possibleCauses": [],
-      "safeObservations": [
-        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      "possibleCauses": [
+        "ภาระหรืออัตราการไหลในระบบต่ำกว่าช่วงทำงาน",
+        "วงจรสารทำความเย็นหรืออุปกรณ์ควบคุมมีความผิดปกติ",
+        "สวิตช์/เซนเซอร์ความดันหรือสัญญาณคลาดเคลื่อน"
       ],
-      "technicianChecks": [],
-      "stopIf": []
+      "technicianChecks": [
+        "ให้ช่างตรวจประวัติและค่าความดันเทียบ operating envelope ของรุ่น",
+        "ให้ช่างตรวจวงจรสารทำความเย็นและอุปกรณ์ควบคุมตามคู่มือ โดยไม่ปล่อย/เติมสารจากการคาดเดา"
+      ],
+      "stopIf": [],
+      "aiGenerated": true,
+      "aiExplanation": "ระบบป้องกันแรงดันต่ำของคอมเพรสเซอร์ 2 ทำงาน รหัสนี้ไม่ยืนยันว่ามีสารทำความเย็นรั่ว และต้องวิเคราะห์ร่วมกับสภาวะวงจรและค่าเซนเซอร์"
     },
     {
       "id": "actax-e8",
-      "system": "Package Chiller",
+      "system": "Package Chiller ACT / AX",
       "systemTypes": [
         "package-chiller"
       ],
       "modelIds": [
-        "act",
-        "ax"
+        "act-ax"
       ],
       "alarm": "E8",
       "descriptionEn": "Phase sequence protection fault",
       "descriptionTh": "ไฟสลับเฟส",
-      "descriptionOnly": true,
-      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "codeScope": "คำอธิบายรหัสจากข้อมูล ACT / AX ที่ผู้ใช้ให้มา",
       "aliases": [
         "E8",
         "Phase sequence protection fault",
         "ไฟสลับเฟส"
       ],
       "symptoms": [],
-      "possibleCauses": [],
-      "safeObservations": [
-        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      "possibleCauses": [
+        "ลำดับเฟสหรือเฟสของแหล่งจ่ายผิดปกติ",
+        "แรงดันไม่สมดุลหรือเฟสขาด",
+        "อุปกรณ์ตรวจเฟสหรือสัญญาณควบคุมมีปัญหา"
       ],
-      "technicianChecks": [],
-      "stopIf": []
+      "technicianChecks": [
+        "ให้ช่างไฟฟ้าหรือช่างผู้ชำนาญตรวจแหล่งจ่ายและอุปกรณ์ตรวจเฟสตาม wiring diagram ของรุ่น",
+        "ห้ามผู้ใช้เปิดตู้ไฟหรือสลับสายเอง"
+      ],
+      "stopIf": [],
+      "aiGenerated": true,
+      "aiExplanation": "ระบบป้องกันตรวจพบลำดับเฟสหรือสภาวะไฟฟ้าที่ไม่เป็นไปตามเงื่อนไขของเครื่อง รหัสนี้ไม่บอกว่าต้นเหตุอยู่ที่แหล่งจ่ายหรืออุปกรณ์เฝ้าระวังเฟส"
     },
     {
       "id": "actax-e9",
-      "system": "Package Chiller",
+      "system": "Package Chiller ACT / AX",
       "systemTypes": [
         "package-chiller"
       ],
       "modelIds": [
-        "act",
-        "ax"
+        "act-ax"
       ],
       "alarm": "E9",
       "descriptionEn": "Ambient Temp. Alarm",
       "descriptionTh": "อุณหภูมิรอบเครื่องสูงเกิน 49°C",
-      "descriptionOnly": true,
-      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "codeScope": "คำอธิบายรหัสจากข้อมูล ACT / AX ที่ผู้ใช้ให้มา",
       "aliases": [
         "E9",
         "Ambient Temp. Alarm",
         "อุณหภูมิรอบเครื่องสูงเกิน 49°C"
       ],
       "symptoms": [],
-      "possibleCauses": [],
-      "safeObservations": [
-        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      "possibleCauses": [
+        "อุณหภูมิแวดล้อมบริเวณเครื่องสูงกว่าขีดเตือน",
+        "อากาศร้อนหมุนเวียนกลับเข้าบริเวณเครื่องหรือการระบายอากาศไม่เพียงพอ",
+        "เซนเซอร์อุณหภูมิหรือการติดตั้งคลาดเคลื่อน"
       ],
-      "technicianChecks": [],
-      "stopIf": []
+      "technicianChecks": [
+        "ให้ช่างเทียบอุณหภูมิแวดล้อมและค่าที่ controller อ่านกับเครื่องมือวัดที่เหมาะสม",
+        "ให้ช่างตรวจตำแหน่งเซนเซอร์และข้อกำหนดสภาพแวดล้อมของรุ่น"
+      ],
+      "stopIf": [],
+      "aiGenerated": true,
+      "aiExplanation": "หน้าจอระบุ Ambient Temp. Alarm เมื่ออุณหภูมิรอบเครื่องสูงเกิน 49°C ตามข้อมูลที่ให้มา ควรยืนยันว่าเป็นอุณหภูมิจริงหรือค่าจากเซนเซอร์คลาดเคลื่อน"
     }
   ],
   "models": [
@@ -657,16 +659,10 @@
       "label": "ยังไม่ระบุรุ่น"
     },
     {
-      "id": "act",
+      "id": "act-ax",
       "category": "package-chiller",
       "typeLabel": "Package Chiller",
-      "label": "ACT"
-    },
-    {
-      "id": "ax",
-      "category": "package-chiller",
-      "typeLabel": "Package Chiller",
-      "label": "AX"
+      "label": "ACT / AX"
     }
   ]
 }

@@ -95,12 +95,13 @@
   .row{display:flex;gap:10px;}
   .row > *{flex:1;min-width:0;}
 
-  select, input[type=number], input[type=text]{
+  select, input[type=number], input[type=text], input[type=search]{
     width:100%;background:var(--panel-2);border:1px solid var(--line);color:var(--text);
     border-radius:10px;padding:11px 12px;font-family:'JetBrains Mono', monospace;font-size:16px;
     outline:none;transition:border-color .15s ease;}
   select{font-family:'Sarabun',sans-serif;}
   select:focus, input:focus{border-color:var(--low);}
+  input::placeholder{color:var(--muted);opacity:.8;}
 
   .segmented{display:flex;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
   .segmented button{flex:1;background:transparent;border:none;color:var(--muted);
@@ -1234,6 +1235,7 @@
       <p class="desc">เลือกหมวดระบบและรุ่นเครื่องหรือหน้าจอควบคุมก่อน จากนั้นค้น Alarm, Error Code, อาการ หรือสาเหตุ</p>
       <div class="warn-line"><b>ขอบเขตความปลอดภัย:</b> ฐานข้อมูลนี้เป็นแนวทางคัดกรองเบื้องต้น ไม่ใช่ขั้นตอนซ่อม ผู้ใช้ทั่วไปให้ทำเฉพาะการอ่าน/ถ่ายภาพหน้าจอจากที่ปลอดภัย ห้ามเปิดตู้ไฟ ถอดฝาครอบ แตะสายหรือชิ้นส่วน รีเซ็ต Alarm ซ้ำ หรือจัดการสารทำความเย็น หากมีควัน กลิ่นไหม้ น้ำรั่วใกล้ไฟ หรือสงสัยสารทำความเย็นรั่ว ให้ถอยห่างและแจ้งผู้ใหญ่/ผู้ดูแลอาคารทันที</div>
       <p class="note">รหัสตัวเลข เช่น E01/Fxx ไม่มีความหมายสากลเดียวกัน ต้องเลือกยี่ห้อ/รุ่นเครื่องหรือหน้าจอให้ตรงก่อนเทียบข้อมูล</p>
+      <p class="note">คำอธิบายและสาเหตุที่ AI แนะนำเป็นแนวทางเบื้องต้นจากชื่อ Alarm เท่านั้น ไม่ใช่การวินิจฉัยยืนยัน ให้ช่างผู้ชำนาญตรวจเทียบคู่มือและสภาวะจริงของเครื่อง</p>
       <div class="field">
         <label for="trouble-category">1. เลือกหมวดระบบ</label>
         <select id="trouble-category">
@@ -3171,12 +3173,11 @@ function renderTroubleshooting(){
       <div class="trouble-card-body">
         <div class="warn-line">${escapeHtml(item.codeScope)}</div>
         ${troubleDescription(item)}
-        ${item.descriptionOnly?'<p class="trouble-meta">ข้อมูลนี้มีเฉพาะรหัสและคำอธิบาย ยังไม่มีรายละเอียดสาเหตุหรือแนวทางตรวจสอบเพิ่มเติม</p>':''}
+        ${item.aiExplanation?'<div><h4>คำอธิบายจาก AI</h4><p>'+escapeHtml(item.aiExplanation)+'</p></div>':''}
         ${item.manufacturer||item.model||item.controller?'<div class="trouble-meta">'+escapeHtml([item.manufacturer,item.model,item.controller].filter(Boolean).join(' · '))+'</div>':''}
         ${troubleList('อาการที่พบ',item.symptoms)}
-        ${troubleList('สาเหตุที่เป็นไปได้ (ยังไม่ใช่ข้อสรุป)',item.possibleCauses)}
-        ${troubleList('ข้อมูลที่เก็บได้จากตำแหน่งปลอดภัย',item.safeObservations)}
-        ${troubleList('รายการส่งต่อให้ช่างผู้ชำนาญตรวจตามคู่มือ',item.technicianChecks)}
+        ${troubleList(item.aiGenerated?'สาเหตุที่เป็นไปได้ (AI แนะนำ)':'สาเหตุที่เป็นไปได้ (ยังไม่ใช่ข้อสรุป)',item.possibleCauses)}
+                ${troubleList(item.aiGenerated?'หัวข้อให้ช่างตรวจตามคู่มือ (AI แนะนำ)':'รายการส่งต่อให้ช่างผู้ชำนาญตรวจตามคู่มือ',item.technicianChecks)}
         ${troubleList('หยุดอยู่ห่างและแจ้งผู้ดูแลทันทีเมื่อ',item.stopIf)}
       </div>
     </details>`;
