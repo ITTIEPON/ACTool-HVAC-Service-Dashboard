@@ -49,6 +49,14 @@
   .title-block p{margin:2px 0 0;font-size:13px;color:var(--muted);}
 
   .tabs-wrap{position:relative;margin-bottom:2px;}
+  .category-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:2px 34px 6px;}
+  .category-btn{min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--muted);
+    padding:8px 4px;border-radius:10px;font-family:inherit;font-size:12.5px;font-weight:600;
+    cursor:pointer;white-space:nowrap;transition:all .15s ease;}
+  .category-btn.active{background:linear-gradient(135deg,var(--low-dim),var(--panel-2));border-color:var(--low);color:#fff;}
+  @media(max-width:560px){.category-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  .tabs-scroll-btn{top:48px;}
+  .tabs-fade{top:47px;height:calc(100% - 61px);}
   nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 34px 14px 34px;scrollbar-width:none;scroll-behavior:smooth;}
   nav.tabs::-webkit-scrollbar{display:none;}
   .tabs-fade{position:absolute;top:0;right:0;height:calc(100% - 14px);width:44px;
@@ -160,7 +168,7 @@
     </div>
     <div class="title-block">
       <h1>ACTool HVAC Service</h1>
-      <p>Approach • Superheat • Subcool • COP • Calibration • ตาราง P–T</p>
+      <p>เครื่องคำนวณ HVAC แยกตามงาน: ทำความเย็น • อากาศ • สมรรถนะ • เครื่องมือวัด</p>
     </div>
   </header>
 
@@ -168,16 +176,32 @@
     <button class="tabs-scroll-btn left" id="tabsScrollBtnLeft" aria-label="เลื่อนกลับ">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
-    <nav class="tabs" id="tabs">
-      <button class="tab-btn active" data-tab="approach">Approach</button>
-      <button class="tab-btn" data-tab="pt">P–T น้ำยา</button>
-      <button class="tab-btn" data-tab="sh">Superheat</button>
-      <button class="tab-btn" data-tab="sc">Subcool</button>
-      <button class="tab-btn" data-tab="psych">Psychrometric</button>
-      <button class="tab-btn" data-tab="cap">Capacity</button>
-      <button class="tab-btn" data-tab="cal">Calibration</button>
-      <button class="tab-btn" data-tab="tools">เครื่องมือช่าง</button>
-      <button class="tab-btn" data-tab="log">บันทึกค่า</button>
+    <nav class="category-tabs" id="categoryTabs" aria-label="หมวดเครื่องคำนวณ">
+      <button class="category-btn active" data-group="refrigeration">ทำความเย็น</button>
+      <button class="category-btn" data-group="air">อากาศ / โหลด</button>
+      <button class="category-btn" data-group="performance">สมรรถนะ</button>
+      <button class="category-btn" data-group="sensors">เครื่องมือวัด</button>
+      <button class="category-btn" data-group="other">ทั่วไป / บันทึก</button>
+    </nav>
+    <nav class="tabs" id="tabs" aria-label="เครื่องคำนวณในหมวดที่เลือก">
+      <button class="tab-btn active" data-group="refrigeration" data-tab="approach">Approach</button>
+      <button class="tab-btn" data-group="refrigeration" data-tab="pt">P–T น้ำยา</button>
+      <button class="tab-btn" data-group="refrigeration" data-tab="sh">Superheat</button>
+      <button class="tab-btn" data-group="refrigeration" data-tab="sc">Subcool</button>
+      <button class="tab-btn hide" data-group="air" data-tab="air-props">คุณสมบัติอากาศ</button>
+      <button class="tab-btn hide" data-group="air" data-tab="air-enthalpy">โหลด Enthalpy</button>
+      <button class="tab-btn hide" data-group="air" data-tab="air-shl">Sensible / Latent</button>
+      <button class="tab-btn hide" data-group="air" data-tab="cap-water">Water Capacity</button>
+      <button class="tab-btn hide" data-group="air" data-tab="airflow">อัตราลม</button>
+      <button class="tab-btn hide" data-group="air" data-tab="ach">ACH</button>
+      <button class="tab-btn hide" data-group="air" data-tab="ahu">AHU Load</button>
+      <button class="tab-btn hide" data-group="performance" data-tab="cop">COP</button>
+      <button class="tab-btn hide" data-group="performance" data-tab="cr">Compression Ratio</button>
+      <button class="tab-btn hide" data-group="sensors" data-tab="cal-analog">Analog Calibration</button>
+      <button class="tab-btn hide" data-group="sensors" data-tab="rtd">RTD Pt100 / Pt1000</button>
+      <button class="tab-btn hide" data-group="sensors" data-tab="ntc">NTC</button>
+      <button class="tab-btn hide" data-group="other" data-tab="tools">แปลงหน่วย</button>
+      <button class="tab-btn hide" data-group="other" data-tab="log">บันทึกงาน</button>
     </nav>
     <div class="tabs-fade left"></div>
     <div class="tabs-fade"></div>
@@ -494,12 +518,10 @@
   </section>
 
   <!-- ================= PSYCHROMETRIC ================= -->
-  <section class="panel hide" id="panel-psych">
+  <section class="panel hide" id="panel-air-props">
     <div class="card">
-      <h2>Psychrometric — คุณสมบัติของอากาศ</h2>
-      <p class="desc">คำนวณคุณสมบัติของอากาศชื้นและภาระการทำความเย็นฝั่งลม (air-side) โดยอ้างอิงความดันบรรยากาศมาตรฐาน 101.325 kPa (ระดับน้ำทะเล) — หากติดตั้งที่ความสูงมาก ค่าจะคลาดเคลื่อนเล็กน้อย</p>
-
-      <!-- ---------- AIR PROPERTIES ---------- -->
+      <h2>คุณสมบัติอากาศ</h2>
+      <p class="desc">คำนวณสถานะอากาศจาก Tdb และ RH</p>
       <div class="subcard" id="subcard-psych-props">
         <h3>คุณสมบัติของอากาศ <span class="tag">Tdb + RH → W, h, Tdp, Twb, v</span></h3>
         <div class="field row">
@@ -516,8 +538,13 @@
         <div class="readout" id="psych-props-out"></div>
         <p class="note" style="margin-top:12px">คำนวณด้วยสมการความดันไออิ่มตัวแบบ Magnus (ช่วง −45 ถึง 60°C) และสมการประมาณคุณสมบัติอากาศชื้นที่ความดันบรรยากาศมาตรฐาน ไม่ใช่ค่าจากตาราง ASHRAE โดยตรง; งานที่ต้องการความแม่นยำสูงให้ใช้ข้อมูล/เครื่องมือ psychrometric ที่ตรวจสอบกับสภาวะจริง</p>
       </div>
+    </div>
+  </section>
 
-      <!-- ---------- ENTHALPY-BASED TOTAL LOAD ---------- -->
+<section class="panel hide" id="panel-air-enthalpy">
+    <div class="card">
+      <h2>โหลดจาก Enthalpy</h2>
+      <p class="desc">คำนวณโหลดความเย็นจากอัตราลมและ enthalpy เข้า–ออก</p>
       <div class="subcard" id="subcard-psych-enthalpy">
         <h3>ภาระการทำความเย็นรวมจาก Enthalpy <span class="tag">Q = ṁ × Δh</span></h3>
         <div class="field row">
@@ -549,8 +576,13 @@
         <div class="readout" id="psych-enthalpy-out"></div>
         <p class="note" style="margin-top:12px">ใช้เมื่อทราบ Enthalpy อากาศเข้า/ออก อัตราการไหลเป็นปริมาตรจะถูกแปลงเป็นมวลด้วยความหนาแน่นอากาศอ้างอิง 1.202 kg/m³ ที่สภาวะมาตรฐาน ผลจึงเป็นค่าประมาณ; หากอุณหภูมิหรือความดันต่างจากสภาวะอ้างอิงมาก ควรคำนวณมวลอากาศแห้งจาก specific volume ณ จุดวัด</p>
       </div>
+    </div>
+  </section>
 
-      <!-- ---------- SENSIBLE / LATENT SPLIT ---------- -->
+<section class="panel hide" id="panel-air-shl">
+    <div class="card">
+      <h2>Sensible / Latent</h2>
+      <p class="desc">แยกภาระ sensible และ latent จากสภาวะอากาศเข้า–ออก</p>
       <div class="subcard" id="subcard-psych-shl">
         <h3>แยก Sensible / Latent Heat <span class="tag">SHF = Qs / Qtotal</span></h3>
         <div class="field row">
@@ -596,12 +628,10 @@
   </section>
 
   <!-- ================= CAPACITY ================= -->
-  <section class="panel hide" id="panel-cap">
+  <section class="panel hide" id="panel-cap-water">
     <div class="card">
-      <h2>กำลังทำความเย็น (Cooling Capacity)</h2>
-      <p class="desc">คำนวณ TR / kW ฝั่งน้ำ (water-side) และฝั่งลม (air-side) พร้อมอัตราการไหลของอากาศ, ACH, COP/ประสิทธิภาพ และ Compression Ratio — ใช้ตรวจสอบโหลดจริงเทียบสเปกเครื่อง</p>
-
-      <!-- ---------- WATER-SIDE CAPACITY ---------- -->
+      <h2>Water-side Capacity</h2>
+      <p class="desc">คำนวณกำลังความเย็นจากอัตราการไหลน้ำและ ΔT</p>
       <div class="subcard" id="subcard-cap-water">
         <h3>Water-side Capacity <span class="tag">Q = Flow × 4.186 × ΔT</span></h3>
         <div class="field">
@@ -647,8 +677,13 @@
         <div class="readout" id="cap-out"></div>
         <p class="note" style="margin-top:12px">สูตร: Q(kW) = Flow(L/s) × 4.186 × ΔT(°C) &nbsp;•&nbsp; 1 TR = 3.5168 kW &nbsp;•&nbsp; ใช้ค่าคุณสมบัติของน้ำล้วน หากใช้ไกลคอลผสมควรปรับ Specific Heat ตามความเข้มข้นจริง</p>
       </div>
+    </div>
+  </section>
 
-      <!-- ---------- AIR FLOW ---------- -->
+<section class="panel hide" id="panel-airflow">
+    <div class="card">
+      <h2>อัตราการไหลอากาศ</h2>
+      <p class="desc">คำนวณอัตราลมจากพื้นที่หน้าตัดและความเร็ว</p>
       <div class="subcard" id="subcard-cap-airflow">
         <h3>อัตราการไหลของอากาศ (Air Flow) <span class="tag">Q = A × v</span></h3>
         <div class="field row">
@@ -665,8 +700,13 @@
         <div class="readout" id="cap-airflow-out"></div>
         <p class="note" style="margin-top:12px">วัดความเร็วลมด้วย anemometer ที่กึ่งกลางหน้าตัดท่อ (หรือค่าเฉลี่ยหลายจุดตาม traverse method เพื่อความแม่นยำ) — ความเร็วลมในท่อจ่ายทั่วไปมักออกแบบไว้ราว 3–8 m/s</p>
       </div>
+    </div>
+  </section>
 
-      <!-- ---------- ACH ---------- -->
+<section class="panel hide" id="panel-ach">
+    <div class="card">
+      <h2>Air Changes per Hour</h2>
+      <p class="desc">คำนวณ ACH จากอัตราลมและปริมาตรห้อง</p>
       <div class="subcard" id="subcard-cap-ach">
         <h3>ACH — Air Changes per Hour <span class="tag">ACH = Flow(m³/h) / Volume</span></h3>
         <div class="field row">
@@ -692,8 +732,13 @@
         <div class="readout" id="cap-ach-out"></div>
         <p class="note" style="margin-top:12px">ACH = อัตราลมจ่ายหารด้วยปริมาตรห้อง ใช้บอกอัตราการหมุนเวียนอากาศเท่านั้น ไม่ยืนยันว่าได้อากาศภายนอกหรือผ่านข้อกำหนดการระบายอากาศ/คุณภาพอากาศของ ASHRAE ซึ่งต้องพิจารณาประเภทพื้นที่ จำนวนคน และวิธีคำนวณตามมาตรฐานที่เกี่ยวข้อง</p>
       </div>
+    </div>
+  </section>
 
-      <!-- ---------- AHU COOLING LOAD (AIR-SIDE) ---------- -->
+<section class="panel hide" id="panel-ahu">
+    <div class="card">
+      <h2>AHU Air-side Load</h2>
+      <p class="desc">คำนวณโหลดรวม Sensible และ Latent ของ AHU</p>
       <div class="subcard" id="subcard-cap-ahu">
         <h3>ภาระความเย็นของ AHU (Air-side) <span class="tag">Total / Sensible / Latent</span></h3>
         <div class="field row">
@@ -735,8 +780,13 @@
         <div class="readout" id="cap-ahu-out"></div>
         <p class="note" style="margin-top:12px">คำนวณจากสมการคุณสมบัติอากาศชื้นแบบประมาณที่ความดันบรรยากาศมาตรฐาน ไม่ใช่การรับรองตาม ASHRAE Standard 62.1/62.2 หรือการคำนวณออกแบบภาระอาคาร ใช้ตรวจประเมินภาคสนามเบื้องต้น; ดูสมบัติแต่ละจุดในแท็บ <b>Psychrometric</b></p>
       </div>
+    </div>
+  </section>
 
-      <!-- ---------- COP ---------- -->
+<section class="panel hide" id="panel-cop">
+    <div class="card">
+      <h2>COP</h2>
+      <p class="desc">คำนวณประสิทธิภาพจากกำลังความเย็นและกำลังไฟฟ้า</p>
       <div class="subcard" id="subcard-cop">
         <h3>COP / ประสิทธิภาพเครื่องทำความเย็น <span class="tag">COP = Q cooling / W input</span></h3>
 
@@ -806,8 +856,13 @@
         <b>อ้างอิงคร่าว ๆ (Full load):</b> Air-cooled chiller COP ~2.7–3.5 (1.0–1.3 kW/ton) • Water-cooled screw ~4.5–5.8 (0.60–0.78 kW/ton) • Water-cooled centrifugal ~5.8–7.0 (0.50–0.60 kW/ton)<br>
         หากป้อน SST/SCT จะคำนวณ Carnot COP และ % ของ Carnot (Second-law efficiency) ให้ด้วย — ใช้เพื่อเปรียบเทียบเชิงทฤษฎีเท่านั้น ไม่มีช่วงเดียวที่ใช้ตัดสินเครื่องทุกชนิด</p>
       </div>
+    </div>
+  </section>
 
-      <!-- ---------- CR ---------- -->
+<section class="panel hide" id="panel-cr">
+    <div class="card">
+      <h2>Compression Ratio</h2>
+      <p class="desc">คำนวณอัตราส่วนความดันสัมบูรณ์ด้านจ่ายต่อด้านดูด</p>
       <div class="subcard" id="subcard-cr">
         <h3>Compression Ratio <span class="tag">CR = P disch(abs) / P suc(abs)</span></h3>
         <div class="field row">
@@ -838,12 +893,10 @@
   </section>
 
   <!-- ================= CALIBRATION ================= -->
-  <section class="panel hide" id="panel-cal">
+  <section class="panel hide" id="panel-cal-analog">
     <div class="card">
-      <h2>Calibration — เทียบสเกล / สอบเทียบเซนเซอร์</h2>
-      <p class="desc">แปลงสัญญาณอนาล็อก 4–20 mA / 0–10 V และเทียบสเกลเซนเซอร์วัดอุณหภูมิ RTD (Pt100/Pt1000) และ NTC Thermistor</p>
-
-      <!-- ---------- ANALOG SIGNAL SCALING ---------- -->
+      <h2>Analog Calibration</h2>
+      <p class="desc">แปลงสัญญาณ 4–20 mA / 0–10 V เป็นค่าทางวิศวกรรม</p>
       <div class="subcard" id="subcard-cal-analog">
         <h3>สัญญาณอนาล็อก <span class="tag">4–20 mA / 0–10 V ↔ ค่าจริง</span></h3>
 
@@ -926,8 +979,13 @@
         ตาราง 5 จุดเป็นตัวช่วยตรวจสอบหลายตำแหน่งของสเกล ไม่ได้กำหนดเกณฑ์ยอมรับสากล; ให้ใช้ tolerance ของเซนเซอร์ เครื่องอ่าน และโครงการ<br>
         <b>เคล็ดลับ:</b> สัญญาณ 1–5 V มักเกิดจาก 4–20 mA ผ่านตัวต้านทาน 250 Ω จึงเทียบสเกลได้เหมือนกันทุกประการ</p>
       </div>
+    </div>
+  </section>
 
-      <!-- ---------- RTD Pt100 / Pt1000 ---------- -->
+<section class="panel hide" id="panel-rtd">
+    <div class="card">
+      <h2>RTD Pt100 / Pt1000</h2>
+      <p class="desc">คำนวณความสัมพันธ์อุณหภูมิและความต้านทานของ RTD</p>
       <div class="subcard" id="subcard-rtd">
         <h3>RTD — Pt100 / Pt1000 <span class="tag">Callendar-Van Dusen, α=0.00385055</span></h3>
 
@@ -974,8 +1032,13 @@
         โดย A = 3.9083×10⁻³ °C⁻¹, B = −5.775×10⁻⁷ °C⁻², C = −4.183×10⁻¹² °C⁻⁴ (เฉพาะช่วง T&lt;0)<br>
         สมการ nominal ใช้ช่วง −200 ถึง 850 °C; ช่วงใช้งานและ tolerance ของ Class B ขึ้นกับชนิดโครงสร้าง/สเปกหัววัด และความแม่นยำทั้งระบบยังรวมสายกับเครื่องอ่าน</p>
       </div>
+    </div>
+  </section>
 
-      <!-- ---------- NTC THERMISTOR ---------- -->
+<section class="panel hide" id="panel-ntc">
+    <div class="card">
+      <h2>NTC Thermistor</h2>
+      <p class="desc">คำนวณอุณหภูมิและความต้านทานจากสมการ Beta</p>
       <div class="subcard" id="subcard-ntc">
         <h3>NTC Thermistor <span class="tag">Beta Equation (β)</span></h3>
 
@@ -1479,6 +1542,18 @@ tabsNav.addEventListener('scroll', updateTabsScrollHint);
 window.addEventListener('resize', updateTabsScrollHint);
 updateTabsScrollHint();
 
+const categoryTabs = document.getElementById('categoryTabs');
+categoryTabs.addEventListener('click', e=>{
+  const category = e.target.closest('.category-btn');
+  if(!category) return;
+  document.querySelectorAll('.category-btn').forEach(b=>b.classList.remove('active'));
+  category.classList.add('active');
+  const matching = [...tabsNav.querySelectorAll('.tab-btn')].filter(b=>b.dataset.group===category.dataset.group);
+  tabsNav.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('hide',b.dataset.group!==category.dataset.group));
+  if(matching[0]) matching[0].click();
+  updateTabsScrollHint();
+});
+
 tabsNav.addEventListener('click', e=>{
   const btn = e.target.closest('.tab-btn');
   if(!btn) return;
@@ -1486,6 +1561,7 @@ tabsNav.addEventListener('click', e=>{
   if(!panel) return;
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
+  document.querySelectorAll('.category-btn').forEach(c=>c.classList.toggle('active',c.dataset.group===btn.dataset.group));
   document.querySelectorAll('.panel').forEach(p=>p.classList.add('hide'));
   panel.classList.remove('hide');
   btn.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
