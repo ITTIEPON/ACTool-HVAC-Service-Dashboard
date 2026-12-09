@@ -67,8 +67,6 @@
   .trouble-card-body ul{margin:4px 0 8px;padding-left:20px;color:#c3cddb;font-size:13px;line-height:1.6;}
   .trouble-meta{font-size:12px;color:var(--muted);margin-top:4px;}
   .trouble-title-row{display:inline-flex;align-items:center;gap:8px;max-width:90%;}
-  .trouble-source-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
-  .trouble-source-list a{color:var(--low);font-size:12px;}
   nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 34px 14px 34px;scrollbar-width:none;scroll-behavior:smooth;}
   nav.tabs::-webkit-scrollbar{display:none;}
   .tabs-fade{position:absolute;top:0;right:0;height:calc(100% - 14px);width:44px;
@@ -1256,7 +1254,7 @@
         <input type="search" id="trouble-search" placeholder="เช่น HP, E01, low water flow" disabled>
       </div>
       <div id="trouble-status" class="sub" role="status" aria-live="polite">กำลังโหลดฐานข้อมูล...</div>
-      <div id="trouble-results"></div><div id="trouble-sources" class="note"></div>
+      <div id="trouble-results"></div>
     </div>
   </section>
 
@@ -3110,12 +3108,18 @@ const TROUBLE_SYSTEM_LABELS = {
 let TROUBLESHOOTING_DB = [];
 let TROUBLESHOOTING_MODELS = [];
 function troubleText(item){
-  return [item.alarm,item.system,item.codeScope,item.manufacturer,item.model,item.controller,...(item.aliases||[]),...(item.symptoms||[]),...(item.possibleCauses||[])]
+  return [item.alarm,item.descriptionEn,item.descriptionTh,item.system,item.codeScope,item.manufacturer,item.model,item.controller,...(item.aliases||[]),...(item.symptoms||[]),...(item.possibleCauses||[])]
     .join(' ').toLocaleLowerCase('th');
 }
 function troubleList(title,items){
   if(!items||!items.length)return '';
   return '<h4>'+escapeHtml(title)+'</h4><ul>'+items.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul>';
+}
+function troubleDescription(item){
+  const parts=[];
+  if(item.descriptionEn)parts.push('<p><b>EN:</b> '+escapeHtml(item.descriptionEn)+'</p>');
+  if(item.descriptionTh)parts.push('<p><b>TH:</b> '+escapeHtml(item.descriptionTh)+'</p>');
+  return parts.length?'<div><h4>รายละเอียด</h4>'+parts.join('')+'</div>':'';
 }
 function populateTroubleModels(){
   const category=document.getElementById('trouble-category').value;
@@ -3130,7 +3134,8 @@ function populateTroubleModels(){
     renderTroubleshooting();
     return;
   }
-  const models=TROUBLESHOOTING_MODELS.filter(model=>model.category==='*'||model.category===category);
+  const exactModels=TROUBLESHOOTING_MODELS.filter(model=>model.category===category);
+  const models=exactModels.length?exactModels:TROUBLESHOOTING_MODELS.filter(model=>model.category==='*');
   select.innerHTML='<option value="">เลือกรุ่นเครื่อง/หน้าจอ</option>'+models.map(model=>
     '<option value="'+escapeHtml(model.id)+'">'+escapeHtml((model.typeLabel?model.typeLabel+' · ':'')+model.label)+'</option>'
   ).join('');
@@ -3162,9 +3167,11 @@ function renderTroubleshooting(){
     const model=(TROUBLESHOOTING_MODELS.find(x=>x.id===modelId)||{}).label||'';
     return `
     <details class="subcard trouble-card">
-      <summary><span class="trouble-title-row">${escapeHtml(item.alarm)}</span><div class="trouble-meta">${escapeHtml(item.system)} · ${escapeHtml(model)} · ${escapeHtml(TROUBLE_SYSTEM_LABELS[category]||'')}</div></summary>
+      <summary><span class="trouble-title-row">${escapeHtml(item.alarm)}${item.descriptionEn ? ' — '+escapeHtml(item.descriptionEn):''}</span><div class="trouble-meta">${escapeHtml(item.system)} · ${escapeHtml(model)} · ${escapeHtml(TROUBLE_SYSTEM_LABELS[category]||'')}</div></summary>
       <div class="trouble-card-body">
         <div class="warn-line">${escapeHtml(item.codeScope)}</div>
+        ${troubleDescription(item)}
+        ${item.descriptionOnly?'<p class="trouble-meta">ข้อมูลนี้มีเฉพาะรหัสและคำอธิบาย ยังไม่มีรายละเอียดสาเหตุหรือแนวทางตรวจสอบเพิ่มเติม</p>':''}
         ${item.manufacturer||item.model||item.controller?'<div class="trouble-meta">'+escapeHtml([item.manufacturer,item.model,item.controller].filter(Boolean).join(' · '))+'</div>':''}
         ${troubleList('อาการที่พบ',item.symptoms)}
         ${troubleList('สาเหตุที่เป็นไปได้ (ยังไม่ใช่ข้อสรุป)',item.possibleCauses)}
@@ -3183,10 +3190,6 @@ async function initTroubleshooting(){
     const data=await response.json();
     TROUBLESHOOTING_DB=Array.isArray(data.entries)?data.entries:[];
     TROUBLESHOOTING_MODELS=Array.isArray(data.models)?data.models:[];
-    document.getElementById('trouble-sources').innerHTML=
-      '<b>แหล่งข้อมูล:</b><div class="trouble-source-list">'+
-      (data.sources||[]).map(source=>'<a href="'+escapeHtml(source.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(source.title)+'</a>').join('')+
-      '</div>';
     populateTroubleModels();
   }catch(error){
     status.textContent='โหลดฐานข้อมูลไม่ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่';
