@@ -169,9 +169,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
     <nav class="tabs" id="tabs">
-      <button class="tab-btn active" data-tab="condw">Cond. (น้ำ)</button>
-      <button class="tab-btn" data-tab="conda">Cond. (อากาศ)</button>
-      <button class="tab-btn" data-tab="evap">Evap. Approach</button>
+      <button class="tab-btn active" data-tab="approach">Approach</button>
       <button class="tab-btn" data-tab="pt">P–T น้ำยา</button>
       <button class="tab-btn" data-tab="sh">Superheat</button>
       <button class="tab-btn" data-tab="sc">Subcool</button>
@@ -189,7 +187,8 @@
   </div>
 
   <!-- ================= COND APPROACH - WATER ================= -->
-  <section class="panel" id="panel-condw">
+  <section class="panel" id="panel-approach">
+    <section class="approach-calc" id="panel-condw">
     <div class="card">
       <h2>Condenser Approach — Water Cooled <span class="badge hi">High Side</span></h2>
       <p class="desc">Approach = อุณหภูมิควบแน่นอิ่มตัว (SCT) − อุณหภูมิน้ำด้านออกจากคอนเดนเซอร์ (LCWT)</p>
@@ -238,7 +237,7 @@
   </section>
 
   <!-- ================= COND APPROACH - AIR ================= -->
-  <section class="panel hide" id="panel-conda">
+  <section class="approach-calc" id="panel-conda">
     <div class="card">
       <h2>Condenser Approach — Air Cooled <span class="badge hi">High Side</span></h2>
       <p class="desc">Approach = อุณหภูมิควบแน่นอิ่มตัว (SCT) − อุณหภูมิอากาศเข้าคอนเดนเซอร์</p>
@@ -287,7 +286,7 @@
   </section>
 
   <!-- ================= EVAP APPROACH ================= -->
-  <section class="panel hide" id="panel-evap">
+  <section class="approach-calc" id="panel-evap">
     <div class="card">
       <h2>Evaporator Approach <span class="badge">Low Side</span></h2>
       <p class="desc">Approach = อุณหภูมิอ้างอิง (น้ำเย็นออก / ลมเข้าคอยล์) − อุณหภูมิระเหยอิ่มตัว (SST)</p>
@@ -341,6 +340,7 @@
       <div class="readout" id="evap-out"></div>
       <p class="note" id="evap-note">เกณฑ์ทั่วไปของ Chiller น้ำเย็น: Approach <b>2–6°C</b> ค่าที่สูงขึ้นมักบ่งชี้ท่อคอยล์ระเหยสกปรก/มีตะกรัน หรือน้ำยาไม่พอ</p>
     </div>
+  </section>
   </section>
 
   <!-- ================= PT CONVERTER ================= -->
