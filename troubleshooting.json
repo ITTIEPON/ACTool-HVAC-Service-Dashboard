@@ -1,0 +1,362 @@
+{
+  "version": 1,
+  "scope": "Generic HVAC alarm names and symptom patterns only. Numerical/error codes are manufacturer, controller, and model specific.",
+  "sources": [
+    {
+      "title": "Carrier AquaSnap 61CG — Installation, Operation and Maintenance (alarm table)",
+      "url": "https://brandportal.carrier.com/m/14384a76ccf3f80b/original/10768_IOM_01_2025_AquaSnap_61CG.pdf"
+    },
+    {
+      "title": "Carrier 30FQ — Diagnosis and Troubleshooting (alarm codes)",
+      "url": "https://brandportal.carrier.com/m/69b97ba898184b2a/original/10863_IOM_12_2025_30FQ.pdf"
+    },
+    {
+      "title": "Danfoss — Troubleshoot Cold Room Faults",
+      "url": "https://www.danfoss.com/en-us/industries/food-and-beverage/dcs/cold-rooms/system-design-component-selection/application-vertical-market-sizing/troubleshooting-fault-diagnosis/"
+    },
+    {
+      "title": "Danfoss — Fault diagnosis",
+      "url": "https://assets.danfoss.com/documents/latest/353308/AX452438944357en-000301.pdf"
+    }
+  ],
+  "entries": [
+    {
+      "id": "high-pressure",
+      "category": "condenser",
+      "system": "Chiller / DX / Condensing unit",
+      "alarm": "High pressure / High condensing pressure / HP trip",
+      "codeScope": "ชื่อเตือนทั่วไป ไม่ใช่รหัสตัวเลขเฉพาะรุ่น",
+      "aliases": [
+        "HP",
+        "high pressure",
+        "condensing pressure high",
+        "high head pressure",
+        "คอนเดนเซอร์แรงดันสูง"
+      ],
+      "symptoms": [
+        "เครื่องหยุดหรือคอมเพรสเซอร์ถูกตัด",
+        "อาจเกิดเมื่ออากาศร้อนหรือโหลดสูง"
+      ],
+      "possibleCauses": [
+        "การระบายความร้อนที่คอนเดนเซอร์ลดลง",
+        "พัดลมหรือการไหลน้ำทำงานผิดปกติ",
+        "สภาวะน้ำยา/สารทำความเย็นหรือเซนเซอร์ผิดปกติ ซึ่งต้องให้ช่างตรวจ"
+      ],
+      "safeObservations": [
+        "จดข้อความ Alarm ตามหน้าจอและถ่ายภาพจากตำแหน่งปลอดภัย",
+        "บันทึกเวลา โหมดทำงาน และอุณหภูมิแวดล้อมโดยประมาณ",
+        "มองจากภายนอกว่ามีสิ่งกีดขวางรอบช่องลมหรือไม่ โดยไม่เข้าใกล้ชิ้นส่วนที่กำลังหมุน"
+      ],
+      "technicianChecks": [
+        "ช่างตรวจอัตราการไหล/การระบายความร้อน ค่าแรงดัน เซนเซอร์ และขีดจำกัดตามคู่มือยี่ห้อรุ่น"
+      ],
+      "stopIf": [
+        "เกิดซ้ำหลังเครื่องหยุด",
+        "มีกลิ่นไหม้ เสียงผิดปกติ หรือมีควัน"
+      ]
+    },
+    {
+      "id": "low-pressure",
+      "category": "refrigerant",
+      "system": "DX / Chiller",
+      "alarm": "Low pressure / Suction pressure low / LP trip",
+      "codeScope": "ชื่อเตือนทั่วไป ไม่ใช่รหัสตัวเลขเฉพาะรุ่น",
+      "aliases": [
+        "LP",
+        "low pressure",
+        "suction pressure low",
+        "evaporating pressure low",
+        "แรงดันดูดต่ำ"
+      ],
+      "symptoms": [
+        "เครื่องตัดการทำงานหรือทำความเย็นได้น้อย",
+        "อาจมีน้ำแข็งเกาะที่คอยล์เย็น"
+      ],
+      "possibleCauses": [
+        "ลมผ่านคอยล์เย็นหรือน้ำไหลผ่าน evaporator ไม่พอ",
+        "โหลดหรืออุณหภูมิการทำงานอยู่นอกช่วงออกแบบ",
+        "วาล์ว/ทางเดินสารทำความเย็น เซนเซอร์ หรือการรั่ว ซึ่งต้องให้ช่างตรวจ"
+      ],
+      "safeObservations": [
+        "จดข้อความ Alarm และอาการก่อนเครื่องหยุด",
+        "สังเกตจากระยะปลอดภัยว่ามีน้ำแข็งหรือมีเสียงเตือนหรือไม่",
+        "อย่ากด Reset ซ้ำเพื่อบังคับให้เครื่องเดิน"
+      ],
+      "technicianChecks": [
+        "ช่างตรวจการไหล อุณหภูมิและแรงดัน พร้อมตรวจรอยรั่ว/อุปกรณ์ควบคุมตามคู่มือ"
+      ],
+      "stopIf": [
+        "สงสัยสารทำความเย็นรั่ว",
+        "มีกลิ่นผิดปกติ เวียนศีรษะ หรือเกิดอาการระคายเคือง ให้ถอยออกจากบริเวณและแจ้งผู้ดูแลทันที"
+      ]
+    },
+    {
+      "id": "freeze-protection",
+      "category": "water",
+      "system": "Chiller / Hydronic system",
+      "alarm": "Freeze protection / Antifreeze / Leaving water temperature low",
+      "codeScope": "ชื่อเตือนทั่วไป ไม่ใช่รหัสตัวเลขเฉพาะรุ่น",
+      "aliases": [
+        "freeze alarm",
+        "antifreeze",
+        "low leaving water temperature",
+        "น้ำเย็นต่ำ",
+        "ป้องกันน้ำแข็ง"
+      ],
+      "symptoms": [
+        "ชิลเลอร์หยุดเพื่อป้องกันอุณหภูมิต่ำเกิน",
+        "อุณหภูมิน้ำออกต่ำกว่าค่าที่ตั้งหรือค่าป้องกัน"
+      ],
+      "possibleCauses": [
+        "อัตราการไหลน้ำต่ำหรือหยุด",
+        "ค่า setpoint/โหลด/สภาวะระบบไม่เหมาะกับช่วงทำงาน",
+        "เซนเซอร์อุณหภูมิหรือสัญญาณควบคุมคลาดเคลื่อน"
+      ],
+      "safeObservations": [
+        "จดค่าอุณหภูมิที่แสดง โหมด และข้อความเตือน",
+        "ตรวจดูเฉพาะหน้าจอควบคุมและแจ้งผู้ดูแลระบบ"
+      ],
+      "technicianChecks": [
+        "ช่างยืนยันการไหล อุณหภูมิจริง เซนเซอร์ และการตั้งค่าป้องกันตามคู่มือเครื่อง"
+      ],
+      "stopIf": [
+        "พบการรั่วของน้ำ น้ำใกล้อุปกรณ์ไฟฟ้า หรือ Alarm กลับมาทันที"
+      ]
+    },
+    {
+      "id": "low-water-flow",
+      "category": "water",
+      "system": "Chiller / Hydronic system",
+      "alarm": "Water flow low / Flow switch / Low differential pressure",
+      "codeScope": "ชื่อเตือนทั่วไป ไม่ใช่รหัสตัวเลขเฉพาะรุ่น",
+      "aliases": [
+        "flow alarm",
+        "low water flow",
+        "flow switch",
+        "low differential pressure",
+        "น้ำไหลต่ำ"
+      ],
+      "symptoms": [
+        "เครื่องหยุดก่อนหรือระหว่างเริ่มคอมเพรสเซอร์",
+        "ค่าความดันต่างหรือสถานะ flow แสดงผิดปกติ"
+      ],
+      "possibleCauses": [
+        "ปั๊มหรือคำสั่งปั๊มไม่ทำงานตามปกติ",
+        "วาล์ว/strainer/ทางน้ำหรือ flow sensor มีปัญหา",
+        "สัญญาณ interlock หรือค่าตั้งควบคุมไม่ถูกต้อง"
+      ],
+      "safeObservations": [
+        "อ่านสถานะปั๊มและ Alarm จากหน้าจอเท่านั้น",
+        "บันทึกว่าเกิดหลังเริ่มเครื่อง หลังเปลี่ยนโหมด หรือหลังงานซ่อม"
+      ],
+      "technicianChecks": [
+        "ช่างตรวจ flow, pump, valves, strainers, flow switch และ interlock ตามขั้นตอน OEM"
+      ],
+      "stopIf": [
+        "มีน้ำรั่ว เสียงปั๊มผิดปกติ หรือเครื่องตัดซ้ำ"
+      ]
+    },
+    {
+      "id": "sensor-fault",
+      "category": "controls",
+      "system": "All HVAC equipment",
+      "alarm": "Sensor fault / Open / Short / Invalid reading",
+      "codeScope": "ข้อความและหมายเลขอินพุตแตกต่างตาม controller",
+      "aliases": [
+        "sensor failure",
+        "open circuit",
+        "short circuit",
+        "temperature sensor",
+        "pressure sensor",
+        "probe fault",
+        "เซนเซอร์เสีย"
+      ],
+      "symptoms": [
+        "ค่าที่แสดงหายไป กระโดด หรือไม่สอดคล้องกับสภาพแวดล้อม",
+        "controller แจ้ง sensor/input fault"
+      ],
+      "possibleCauses": [
+        "หัววัดหรือสายสัญญาณเสีย/หลวม",
+        "ชนิดหัววัดหรือการตั้งค่า input ไม่ตรง",
+        "ช่อง input หรือ controller มีปัญหา"
+      ],
+      "safeObservations": [
+        "จดชื่อ sensor/input และค่าที่หน้าจอแสดง",
+        "ถ่ายภาพหน้าจอและชื่อรุ่น controller โดยไม่เปิดฝาครอบ"
+      ],
+      "technicianChecks": [
+        "ช่างตรวจชนิดเซนเซอร์ การต่อสาย และอินพุตเทียบ wiring diagram ของรุ่นนั้น"
+      ],
+      "stopIf": [
+        "ต้องเปิดตู้ไฟหรือแตะสาย/ขั้วต่อ — ให้หยุดและส่งต่อช่างผู้ชำนาญ"
+      ]
+    },
+    {
+      "id": "compressor-overload",
+      "category": "electrical",
+      "system": "Chiller / DX / Condensing unit",
+      "alarm": "Compressor overload / Drive trip / Motor protection",
+      "codeScope": "รหัส trip ต้องดูยี่ห้อและรุ่น compressor/controller",
+      "aliases": [
+        "overload",
+        "motor protection",
+        "inverter trip",
+        "VFD fault",
+        "compressor trip",
+        "คอมเพรสเซอร์ตัด"
+      ],
+      "symptoms": [
+        "คอมเพรสเซอร์หยุดและมี alarm จาก controller, starter หรือ drive",
+        "เครื่องอาจกลับมาหยุดซ้ำ"
+      ],
+      "possibleCauses": [
+        "อุปกรณ์ป้องกันตรวจพบกระแส/อุณหภูมิหรือสภาวะทำงานผิดปกติ",
+        "แรงดันไฟฟ้าหรือการระบายความร้อนผิดปกติ",
+        "คอมเพรสเซอร์หรือ drive มีปัญหา"
+      ],
+      "safeObservations": [
+        "จดรหัสและข้อความ trip เต็ม ๆ จากหน้าจอ",
+        "บันทึกว่าเกิดตอนเริ่มเดินหรือหลังทำงานไประยะหนึ่ง"
+      ],
+      "technicianChecks": [
+        "ช่างตรวจ log, สภาวะไฟฟ้า, drive, motor protection และ operating envelope ตามคู่มือ"
+      ],
+      "stopIf": [
+        "มีกลิ่นไหม้ ควัน เสียงกระแทก หรือ trip เกิดซ้ำ"
+      ]
+    },
+    {
+      "id": "fan-pump-feedback",
+      "category": "air-water",
+      "system": "AHU / Condenser / Chiller",
+      "alarm": "Fan fault / Pump fault / Proof-of-operation missing",
+      "codeScope": "Alarm label และ feedback logic ขึ้นกับ controller",
+      "aliases": [
+        "fan failure",
+        "pump failure",
+        "airflow fault",
+        "proof alarm",
+        "พัดลมไม่ทำงาน",
+        "ปั๊มไม่ทำงาน"
+      ],
+      "symptoms": [
+        "controller ไม่ได้รับสถานะยืนยันการทำงาน",
+        "อัตราลมหรืออัตราการไหลน้ำอาจลดลง"
+      ],
+      "possibleCauses": [
+        "อุปกรณ์หยุดหรือระบบป้องกันตัด",
+        "สายพาน/มอเตอร์/drive หรือ sensor feedback มีปัญหา",
+        "interlock หรือสัญญาณควบคุมไม่ครบ"
+      ],
+      "safeObservations": [
+        "ดูสถานะ run/fault จากหน้าจอ",
+        "สังเกตจากภายนอกเท่านั้น ไม่เอามือหรือสิ่งของเข้าใกล้พัดลม/สายพาน"
+      ],
+      "technicianChecks": [
+        "ช่างตรวจ fan/pump, drive, protection และ feedback circuit ตามคู่มือ"
+      ],
+      "stopIf": [
+        "มีชิ้นส่วนหมุนผิดปกติ การ์ดครอบหลุด หรือเสียง/กลิ่นผิดปกติ"
+      ]
+    },
+    {
+      "id": "low-capacity",
+      "category": "performance",
+      "system": "AHU / DX / Chiller",
+      "alarm": "Cooling low / Room not reaching setpoint / Capacity low",
+      "codeScope": "อาจไม่มี Alarm code; เป็นอาการที่ต้องเทียบสภาวะจริง",
+      "aliases": [
+        "not cooling",
+        "low capacity",
+        "room warm",
+        "อุณหภูมิไม่ลง",
+        "แอร์ไม่เย็น"
+      ],
+      "symptoms": [
+        "เครื่องทำงานแต่พื้นที่ไม่ถึง setpoint",
+        "อุณหภูมิอากาศหรือน้ำออกเปลี่ยนช้ากว่าปกติ"
+      ],
+      "possibleCauses": [
+        "โหลดพื้นที่หรืออากาศภายนอกสูงกว่าปกติ",
+        "อัตราลม/น้ำหรือการถ่ายเทความร้อนลดลง",
+        "ค่าควบคุม เซนเซอร์ หรือวงจรทำความเย็นผิดปกติ"
+      ],
+      "safeObservations": [
+        "บันทึกอุณหภูมิห้อง setpoint เวลา และสถานะเครื่อง",
+        "แจ้งว่าประตู/หน้าต่างหรือโหลดภายในเปลี่ยนไปหรือไม่"
+      ],
+      "technicianChecks": [
+        "ช่างเทียบค่าลม/น้ำ/สารทำความเย็นและภาระกับแบบและสเปกผู้ผลิต"
+      ],
+      "stopIf": [
+        "อาการมาพร้อม Alarm ป้องกัน น้ำรั่ว ควัน หรือกลิ่นไหม้"
+      ]
+    },
+    {
+      "id": "evaporator-ice",
+      "category": "air-water",
+      "system": "DX coil / AHU / Cold room",
+      "alarm": "Evaporator icing / Coil frost / Low-temperature alarm",
+      "codeScope": "ชื่อเตือนทั่วไป; สาเหตุขึ้นกับชนิดเครื่องและลำดับ defrost",
+      "aliases": [
+        "ice on coil",
+        "evaporator frost",
+        "coil freezing",
+        "น้ำแข็งเกาะคอยล์",
+        "คอยล์เป็นน้ำแข็ง"
+      ],
+      "symptoms": [
+        "มีน้ำแข็งที่คอยล์หรือทางลมลดลง",
+        "อุณหภูมิพื้นที่ไม่นิ่งหรือเครื่องตัดด้วย low-temperature alarm"
+      ],
+      "possibleCauses": [
+        "อากาศผ่านคอยล์ไม่พอ",
+        "การละลายน้ำแข็ง/เซนเซอร์/การควบคุมผิดปกติ",
+        "สภาวะวงจรทำความเย็นอยู่นอกช่วงที่กำหนด"
+      ],
+      "safeObservations": [
+        "ถ่ายภาพจากภายนอกเมื่อทำได้โดยไม่ถอดแผงหรือเข้าใกล้ชิ้นส่วน",
+        "จด alarm, เวลา และสถานะพัดลมจาก controller"
+      ],
+      "technicianChecks": [
+        "ช่างตรวจ airflow, defrost sequence, sensor และ refrigerant circuit ตามคู่มือ"
+      ],
+      "stopIf": [
+        "ต้องถอดฝาครอบหรือใช้อุปกรณ์ละลายน้ำแข็ง — ห้ามทำเอง; แจ้งผู้ดูแล/ช่าง"
+      ]
+    },
+    {
+      "id": "short-cycling",
+      "category": "controls",
+      "system": "All HVAC equipment",
+      "alarm": "Frequent start-stop / Short cycling",
+      "codeScope": "อาการ ไม่ใช่รหัส Alarm สากล",
+      "aliases": [
+        "short cycling",
+        "frequent cycling",
+        "starts and stops",
+        "ตัดต่อบ่อย",
+        "เดินๆหยุดๆ"
+      ],
+      "symptoms": [
+        "เครื่องเริ่มและหยุดถี่กว่าปกติ",
+        "อุณหภูมิพื้นที่หรือค่าน้ำแกว่ง"
+      ],
+      "possibleCauses": [
+        "setpoint/control differential หรือ sensor ทำงานผิดปกติ",
+        "interlock/protection ตัดซ้ำ",
+        "โหลด อัตราการไหล หรือขนาดระบบไม่เหมาะกับช่วงทำงาน"
+      ],
+      "safeObservations": [
+        "บันทึกเวลาเริ่ม/หยุดและข้อความที่หน้าจอ",
+        "อย่าปรับพารามิเตอร์หรือ bypass ระบบป้องกัน"
+      ],
+      "technicianChecks": [
+        "ช่างตรวจ alarm history, sensor, control sequence และ minimum flow/load ตามคู่มือ"
+      ],
+      "stopIf": [
+        "มี alarm ป้องกันซ้ำ เสียง/กลิ่นผิดปกติ หรืออุปกรณ์ร้อนผิดปกติ"
+      ]
+    }
+  ]
+}
