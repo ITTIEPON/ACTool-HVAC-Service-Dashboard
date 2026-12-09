@@ -1,24 +1,6 @@
 {
   "version": 1,
-  "scope": "Generic HVAC alarm names and symptom patterns only. Numerical/error codes are manufacturer, controller, and model specific.",
-  "sources": [
-    {
-      "title": "Carrier AquaSnap 61CG — Installation, Operation and Maintenance (alarm table)",
-      "url": "https://brandportal.carrier.com/m/14384a76ccf3f80b/original/10768_IOM_01_2025_AquaSnap_61CG.pdf"
-    },
-    {
-      "title": "Carrier 30FQ — Diagnosis and Troubleshooting (alarm codes)",
-      "url": "https://brandportal.carrier.com/m/69b97ba898184b2a/original/10863_IOM_12_2025_30FQ.pdf"
-    },
-    {
-      "title": "Danfoss — Troubleshoot Cold Room Faults",
-      "url": "https://www.danfoss.com/en-us/industries/food-and-beverage/dcs/cold-rooms/system-design-component-selection/application-vertical-market-sizing/troubleshooting-fault-diagnosis/"
-    },
-    {
-      "title": "Danfoss — Fault diagnosis",
-      "url": "https://assets.danfoss.com/documents/latest/353308/AX452438944357en-000301.pdf"
-    }
-  ],
+  "scope": "Contains generic HVAC records and user-provided model-specific alarm descriptions. Numeric codes are tied to their listed equipment models.",
   "entries": [
     {
       "id": "high-pressure",
@@ -357,6 +339,314 @@
       "stopIf": [
         "มี alarm ป้องกันซ้ำ เสียง/กลิ่นผิดปกติ หรืออุปกรณ์ร้อนผิดปกติ"
       ]
+    },
+    {
+      "id": "actax-e1",
+      "system": "Package Chiller",
+      "systemTypes": [
+        "package-chiller"
+      ],
+      "modelIds": [
+        "act",
+        "ax"
+      ],
+      "alarm": "E1",
+      "descriptionEn": "Sensor Broken",
+      "descriptionTh": "สายเซนเซอร์ขาด",
+      "descriptionOnly": true,
+      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "aliases": [
+        "E1",
+        "Sensor Broken",
+        "สายเซนเซอร์ขาด"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "safeObservations": [
+        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      ],
+      "technicianChecks": [],
+      "stopIf": []
+    },
+    {
+      "id": "actax-e1h",
+      "system": "Package Chiller",
+      "systemTypes": [
+        "package-chiller"
+      ],
+      "modelIds": [
+        "act",
+        "ax"
+      ],
+      "alarm": "E1H",
+      "descriptionEn": "High temperature alarm",
+      "descriptionTh": "อุณหภูมิน้ำในคอยล์ร้อนสูง",
+      "descriptionOnly": true,
+      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "aliases": [
+        "E1H",
+        "High temperature alarm",
+        "อุณหภูมิน้ำในคอยล์ร้อนสูง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "safeObservations": [
+        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      ],
+      "technicianChecks": [],
+      "stopIf": []
+    },
+    {
+      "id": "actax-e1l",
+      "system": "Package Chiller",
+      "systemTypes": [
+        "package-chiller"
+      ],
+      "modelIds": [
+        "act",
+        "ax"
+      ],
+      "alarm": "E1L",
+      "descriptionEn": "Low-temperature fault",
+      "descriptionTh": "อุณหภูมิน้ำในคอยล์ต่ำ",
+      "descriptionOnly": true,
+      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "aliases": [
+        "E1L",
+        "Low-temperature fault",
+        "อุณหภูมิน้ำในคอยล์ต่ำ"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "safeObservations": [
+        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      ],
+      "technicianChecks": [],
+      "stopIf": []
+    },
+    {
+      "id": "actax-e2",
+      "system": "Package Chiller",
+      "systemTypes": [
+        "package-chiller"
+      ],
+      "modelIds": [
+        "act",
+        "ax"
+      ],
+      "alarm": "E2",
+      "descriptionEn": "Compressor1 overload fault",
+      "descriptionTh": "คอม 1 ตัดโอเวอร์โหลด",
+      "descriptionOnly": true,
+      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "aliases": [
+        "E2",
+        "Compressor1 overload fault",
+        "คอม 1 ตัดโอเวอร์โหลด"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "safeObservations": [
+        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      ],
+      "technicianChecks": [],
+      "stopIf": []
+    },
+    {
+      "id": "actax-e3",
+      "system": "Package Chiller",
+      "systemTypes": [
+        "package-chiller"
+      ],
+      "modelIds": [
+        "act",
+        "ax"
+      ],
+      "alarm": "E3",
+      "descriptionEn": "High-pressure compressor1 failure",
+      "descriptionTh": "คอม 1 ตัดเพรสเชอร์สูง",
+      "descriptionOnly": true,
+      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "aliases": [
+        "E3",
+        "High-pressure compressor1 failure",
+        "คอม 1 ตัดเพรสเชอร์สูง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "safeObservations": [
+        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      ],
+      "technicianChecks": [],
+      "stopIf": []
+    },
+    {
+      "id": "actax-e4",
+      "system": "Package Chiller",
+      "systemTypes": [
+        "package-chiller"
+      ],
+      "modelIds": [
+        "act",
+        "ax"
+      ],
+      "alarm": "E4",
+      "descriptionEn": "Low-pressure compressor1 failure",
+      "descriptionTh": "คอม 1 ตัดเพรสเชอร์ต่ำ",
+      "descriptionOnly": true,
+      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "aliases": [
+        "E4",
+        "Low-pressure compressor1 failure",
+        "คอม 1 ตัดเพรสเชอร์ต่ำ"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "safeObservations": [
+        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      ],
+      "technicianChecks": [],
+      "stopIf": []
+    },
+    {
+      "id": "actax-e5",
+      "system": "Package Chiller",
+      "systemTypes": [
+        "package-chiller"
+      ],
+      "modelIds": [
+        "act",
+        "ax"
+      ],
+      "alarm": "E5",
+      "descriptionEn": "Compressor2 overload fault",
+      "descriptionTh": "คอม 2 ตัดโอเวอร์โหลด",
+      "descriptionOnly": true,
+      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "aliases": [
+        "E5",
+        "Compressor2 overload fault",
+        "คอม 2 ตัดโอเวอร์โหลด"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "safeObservations": [
+        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      ],
+      "technicianChecks": [],
+      "stopIf": []
+    },
+    {
+      "id": "actax-e6",
+      "system": "Package Chiller",
+      "systemTypes": [
+        "package-chiller"
+      ],
+      "modelIds": [
+        "act",
+        "ax"
+      ],
+      "alarm": "E6",
+      "descriptionEn": "High-pressure compressor2 failure",
+      "descriptionTh": "คอม 2 ตัดเพรสเชอร์สูง",
+      "descriptionOnly": true,
+      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "aliases": [
+        "E6",
+        "High-pressure compressor2 failure",
+        "คอม 2 ตัดเพรสเชอร์สูง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "safeObservations": [
+        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      ],
+      "technicianChecks": [],
+      "stopIf": []
+    },
+    {
+      "id": "actax-e7",
+      "system": "Package Chiller",
+      "systemTypes": [
+        "package-chiller"
+      ],
+      "modelIds": [
+        "act",
+        "ax"
+      ],
+      "alarm": "E7",
+      "descriptionEn": "Low-pressure compressor2 failure",
+      "descriptionTh": "คอม 2 ตัดเพรสเชอร์ต่ำ",
+      "descriptionOnly": true,
+      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "aliases": [
+        "E7",
+        "Low-pressure compressor2 failure",
+        "คอม 2 ตัดเพรสเชอร์ต่ำ"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "safeObservations": [
+        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      ],
+      "technicianChecks": [],
+      "stopIf": []
+    },
+    {
+      "id": "actax-e8",
+      "system": "Package Chiller",
+      "systemTypes": [
+        "package-chiller"
+      ],
+      "modelIds": [
+        "act",
+        "ax"
+      ],
+      "alarm": "E8",
+      "descriptionEn": "Phase sequence protection fault",
+      "descriptionTh": "ไฟสลับเฟส",
+      "descriptionOnly": true,
+      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "aliases": [
+        "E8",
+        "Phase sequence protection fault",
+        "ไฟสลับเฟส"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "safeObservations": [
+        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      ],
+      "technicianChecks": [],
+      "stopIf": []
+    },
+    {
+      "id": "actax-e9",
+      "system": "Package Chiller",
+      "systemTypes": [
+        "package-chiller"
+      ],
+      "modelIds": [
+        "act",
+        "ax"
+      ],
+      "alarm": "E9",
+      "descriptionEn": "Ambient Temp. Alarm",
+      "descriptionTh": "อุณหภูมิรอบเครื่องสูงเกิน 49°C",
+      "descriptionOnly": true,
+      "codeScope": "รหัสเฉพาะรุ่น ACT / AX",
+      "aliases": [
+        "E9",
+        "Ambient Temp. Alarm",
+        "อุณหภูมิรอบเครื่องสูงเกิน 49°C"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "safeObservations": [
+        "จดรหัสบนหน้าจอและถ่ายภาพจากตำแหน่งที่ปลอดภัย"
+      ],
+      "technicianChecks": [],
+      "stopIf": []
     }
   ],
   "models": [
@@ -365,6 +655,18 @@
       "category": "*",
       "typeLabel": "ข้อมูลทั่วไป",
       "label": "ยังไม่ระบุรุ่น"
+    },
+    {
+      "id": "act",
+      "category": "package-chiller",
+      "typeLabel": "Package Chiller",
+      "label": "ACT"
+    },
+    {
+      "id": "ax",
+      "category": "package-chiller",
+      "typeLabel": "Package Chiller",
+      "label": "AX"
     }
   ]
 }
