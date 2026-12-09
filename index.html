@@ -1371,6 +1371,17 @@ function satTempError(refKey){
        + (R.critT != null ? ` หรือเกินจุดวิกฤต ${R.critT} °C (สภาวะเหนือวิกฤตไม่มีจุดอิ่มตัว)` : '');
 }
 
+function satTempInputError(refKey){
+  const R = REF[refKey];
+  const {tMin,tMax} = satCurve(refKey,'mid');
+  return `อุณหภูมิอิ่มตัวอยู่นอกช่วงที่รองรับ (${tMin} ถึง ${tMax} °C; อนุญาตประมาณค่านอกช่วงไม่เกิน ${EXTRAP_MARGIN_K} K)`
+       + (R.critT != null ? ` หรือเกินจุดวิกฤต ${R.critT} °C` : '');
+}
+
+function isSatTempSupported(refKey,tC,curve){
+  return isFinite(tC) && isFinite(satPFromTemp(refKey,tC,curve || 'mid'));
+}
+
 /* ---------- Pressure units — GAUGE ONLY (internal = absolute) ---------- */
 const ATM = 101.325;
 const PUNITS = [
@@ -1650,6 +1661,7 @@ function calcCondWater(){
   }
   const lcwt = parseFloat(document.getElementById('condw-lcwt').value);
   if(!isFinite(tcond) || !isFinite(lcwt)){ showFieldError('condw', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
+  if(mode==='t' && !isSatTempSupported(ref,tcond,'bubble')){ showFieldError('condw', satTempInputError(ref)); return; }
   clearFieldError('condw');
   const approach = tcond - lcwt;
   const out = document.getElementById('condw-out');
@@ -1679,6 +1691,7 @@ function calcCondAir(){
   }
   const amb = parseFloat(document.getElementById('conda-amb').value);
   if(!isFinite(tcond) || !isFinite(amb)){ showFieldError('conda', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
+  if(mode==='t' && !isSatTempSupported(ref,tcond,'bubble')){ showFieldError('conda', satTempInputError(ref)); return; }
   clearFieldError('conda');
   const approach = tcond - amb;
   const out = document.getElementById('conda-out');
@@ -1709,6 +1722,7 @@ function calcEvap(){
   }
   const refVal = parseFloat(document.getElementById('evap-refval').value);
   if(!isFinite(tevap) || !isFinite(refVal)){ showFieldError('evap', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
+  if(mode==='t' && !isSatTempSupported(ref,tevap,'dew')){ showFieldError('evap', satTempInputError(ref)); return; }
   clearFieldError('evap');
   const approach = refVal - tevap;
   const [lo,hi] = type==='water' ? [2,6] : [10,22];
@@ -1740,6 +1754,7 @@ function calcSH(){
   }
   const actual = parseFloat(document.getElementById('sh-actual').value);
   if(!isFinite(tsat) || !isFinite(actual)){ showFieldError('sh', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
+  if(mode==='t' && !isSatTempSupported(ref,tsat,'dew')){ showFieldError('sh', satTempInputError(ref)); return; }
   clearFieldError('sh');
   const sh = actual - tsat;
   const out = document.getElementById('sh-out');
@@ -1770,6 +1785,7 @@ function calcSC(){
   }
   const actual = parseFloat(document.getElementById('sc-actual').value);
   if(!isFinite(tsat) || !isFinite(actual)){ showFieldError('sc', 'กรุณาป้อนข้อมูลให้ครบทุกช่อง'); return; }
+  if(mode==='t' && !isSatTempSupported(ref,tsat,'bubble')){ showFieldError('sc', satTempInputError(ref)); return; }
   clearFieldError('sc');
   const sc = tsat - actual;
   const out = document.getElementById('sc-out');
