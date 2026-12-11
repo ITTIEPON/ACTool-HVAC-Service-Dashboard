@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "Contains generic HVAC records and AI-generated preliminary explanations for ACT / AX alarm descriptions supplied by the user. Verify model-specific diagnosis with a qualified technician and the equipment manual.",
+  "scope": "Contains generic HVAC records and user-provided model-specific alarm descriptions for ACT / AX, TASD, and TCA.",
   "entries": [
     {
       "id": "high-pressure",
@@ -2013,6 +2013,1202 @@
       ],
       "symptoms": [],
       "stopIf": []
+    },
+    {
+      "id": "tca-01",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "01",
+      "descriptionEn": "Insufficient water flow",
+      "descriptionTh": "อัตราการไหลน้ำไม่เพียงพอ",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "01",
+        "Insufficient water flow",
+        "อัตราการไหลน้ำไม่เพียงพอ"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-02",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "02",
+      "descriptionEn": "External interlocking",
+      "descriptionTh": "อินเตอร์ล็อกภายนอกทำงาน",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "02",
+        "External interlocking",
+        "อินเตอร์ล็อกภายนอกทำงาน"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-03",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "03",
+      "descriptionEn": "Wired controller failure",
+      "descriptionTh": "อุปกรณ์ควบคุมแบบต่อสายขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "03",
+        "Wired controller failure",
+        "อุปกรณ์ควบคุมแบบต่อสายขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-04",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "04",
+      "descriptionEn": "Error in communication with the master unit (slave unit)",
+      "descriptionTh": "การสื่อสารระหว่างชุด Master กับชุด Slave ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "04",
+        "Error in communication with the master unit (slave unit)",
+        "การสื่อสารระหว่างชุด Master กับชุด Slave ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-05",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "05",
+      "descriptionEn": "Ambient temperature failure",
+      "descriptionTh": "เซนเซอร์อุณหภูมิแวดล้อมขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "05",
+        "Ambient temperature failure",
+        "เซนเซอร์อุณหภูมิแวดล้อมขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-06",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "06",
+      "descriptionEn": "Anti-freezing temperature failure",
+      "descriptionTh": "ระบบป้องกันอุณหภูมิต่ำ/ป้องกันการแข็งตัวขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "06",
+        "Anti-freezing temperature failure",
+        "ระบบป้องกันอุณหภูมิต่ำ/ป้องกันการแข็งตัวขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-07",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "07",
+      "descriptionEn": "Main water outlet failure (master unit)",
+      "descriptionTh": "ความผิดปกติของอุณหภูมิน้ำออกหลัก (Master)",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "07",
+        "Main water outlet failure (master unit)",
+        "ความผิดปกติของอุณหภูมิน้ำออกหลัก (Master)"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-08",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "08",
+      "descriptionEn": "Master and slave module incompatibility",
+      "descriptionTh": "โมดูล Master และ Slave ไม่รองรับกัน",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "08",
+        "Master and slave module incompatibility",
+        "โมดูล Master และ Slave ไม่รองรับกัน"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-09",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "09",
+      "descriptionEn": "Air discharge temperature high 01",
+      "descriptionTh": "อุณหภูมิระบายไอสูง 01",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "09",
+        "Air discharge temperature high 01",
+        "อุณหภูมิระบายไอสูง 01"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-10",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "10",
+      "descriptionEn": "Air discharge temperature high 02",
+      "descriptionTh": "อุณหภูมิระบายไอสูง 02",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "10",
+        "Air discharge temperature high 02",
+        "อุณหภูมิระบายไอสูง 02"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-11",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "11",
+      "descriptionEn": "Air discharge temperature 1# failure",
+      "descriptionTh": "เซนเซอร์อุณหภูมิระบายไอ 1# ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "11",
+        "Air discharge temperature 1# failure",
+        "เซนเซอร์อุณหภูมิระบายไอ 1# ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-12",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "12",
+      "descriptionEn": "Air discharge temperature 2# failure",
+      "descriptionTh": "เซนเซอร์อุณหภูมิระบายไอ 2# ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "12",
+        "Air discharge temperature 2# failure",
+        "เซนเซอร์อุณหภูมิระบายไอ 2# ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-13",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "13",
+      "descriptionEn": "Out coil temperature 1# failure",
+      "descriptionTh": "เซนเซอร์อุณหภูมิคอยล์ด้านนอก 1# ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "13",
+        "Out coil temperature 1# failure",
+        "เซนเซอร์อุณหภูมิคอยล์ด้านนอก 1# ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-14",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "14",
+      "descriptionEn": "Out coil temperature 2# failure",
+      "descriptionTh": "เซนเซอร์อุณหภูมิคอยล์ด้านนอก 2# ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "14",
+        "Out coil temperature 2# failure",
+        "เซนเซอร์อุณหภูมิคอยล์ด้านนอก 2# ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-15",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "15",
+      "descriptionEn": "System 1# overload",
+      "descriptionTh": "ระบบ 1# โอเวอร์โหลด",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "15",
+        "System 1# overload",
+        "ระบบ 1# โอเวอร์โหลด"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-16",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "16",
+      "descriptionEn": "System 2# overload",
+      "descriptionTh": "ระบบ 2# โอเวอร์โหลด",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "16",
+        "System 2# overload",
+        "ระบบ 2# โอเวอร์โหลด"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-17",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "17",
+      "descriptionEn": "1#1 current too high",
+      "descriptionTh": "กระแส 1#1 สูงเกิน",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "17",
+        "1#1 current too high",
+        "กระแส 1#1 สูงเกิน"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-18",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "18",
+      "descriptionEn": "1#2 current too high",
+      "descriptionTh": "กระแส 1#2 สูงเกิน",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "18",
+        "1#2 current too high",
+        "กระแส 1#2 สูงเกิน"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-19",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "19",
+      "descriptionEn": "2#1 current too high",
+      "descriptionTh": "กระแส 2#1 สูงเกิน",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "19",
+        "2#1 current too high",
+        "กระแส 2#1 สูงเกิน"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-20",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "20",
+      "descriptionEn": "2#2 current too high",
+      "descriptionTh": "กระแส 2#2 สูงเกิน",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "20",
+        "2#2 current too high",
+        "กระแส 2#2 สูงเกิน"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-21",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "21",
+      "descriptionEn": "Inner coil 1# temperature failure",
+      "descriptionTh": "เซนเซอร์อุณหภูมิคอยล์ด้านใน 1# ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "21",
+        "Inner coil 1# temperature failure",
+        "เซนเซอร์อุณหภูมิคอยล์ด้านใน 1# ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-22",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "22",
+      "descriptionEn": "Inner coil 2# temperature failure",
+      "descriptionTh": "เซนเซอร์อุณหภูมิคอยล์ด้านใน 2# ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "22",
+        "Inner coil 2# temperature failure",
+        "เซนเซอร์อุณหภูมิคอยล์ด้านใน 2# ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-25",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "25",
+      "descriptionEn": "Single-module water inlet temperature sensor failure",
+      "descriptionTh": "เซนเซอร์อุณหภูมิน้ำเข้าของโมดูลเดี่ยวขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "25",
+        "Single-module water inlet temperature sensor failure",
+        "เซนเซอร์อุณหภูมิน้ำเข้าของโมดูลเดี่ยวขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-26",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "26",
+      "descriptionEn": "Single-module water Outlet temperature sensor failure",
+      "descriptionTh": "เซนเซอร์อุณหภูมิน้ำออกของโมดูลเดี่ยวขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "26",
+        "Single-module water Outlet temperature sensor failure",
+        "เซนเซอร์อุณหภูมิน้ำออกของโมดูลเดี่ยวขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-27",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "27",
+      "descriptionEn": "The water inlet/outlet temperature is lower than the water inlet/outlet protection value",
+      "descriptionTh": "อุณหภูมิน้ำเข้า/ออกต่ำกว่าค่าป้องกันน้ำเข้า/ออก",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "27",
+        "The water inlet/outlet temperature is lower than the water inlet/outlet protection value",
+        "อุณหภูมิน้ำเข้า/ออกต่ำกว่าค่าป้องกันน้ำเข้า/ออก"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-28",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "28",
+      "descriptionEn": "The water inlet/outlet temperature is lower than the protection value",
+      "descriptionTh": "อุณหภูมิน้ำเข้า/ออกต่ำกว่าค่าป้องกัน",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "28",
+        "The water inlet/outlet temperature is lower than the protection value",
+        "อุณหภูมิน้ำเข้า/ออกต่ำกว่าค่าป้องกัน"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-29",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "29",
+      "descriptionEn": "The water inlet/outlet temperature is too high",
+      "descriptionTh": "อุณหภูมิน้ำเข้า/ออกสูงเกิน",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "29",
+        "The water inlet/outlet temperature is too high",
+        "อุณหภูมิน้ำเข้า/ออกสูงเกิน"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-30",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "30",
+      "descriptionEn": "An unrecoverable failure occurs",
+      "descriptionTh": "เกิดความขัดข้องที่ไม่สามารถกู้คืนได้",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "30",
+        "An unrecoverable failure occurs",
+        "เกิดความขัดข้องที่ไม่สามารถกู้คืนได้"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-33",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "33",
+      "descriptionEn": "Air discharge temperature #1#2 failure",
+      "descriptionTh": "ความผิดปกติของอุณหภูมิระบายไอ #1#2",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "33",
+        "Air discharge temperature #1#2 failure",
+        "เซนเซอร์/วงจรอุณหภูมิระบายไอ #1/#2 ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-34",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "34",
+      "descriptionEn": "Air discharge temperature #2#2 failure",
+      "descriptionTh": "ความผิดปกติของอุณหภูมิระบายไอ #2#2",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "34",
+        "Air discharge temperature #2#2 failure",
+        "เซนเซอร์/วงจรอุณหภูมิระบายไอ #2/#2 ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-35",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "35",
+      "descriptionEn": "Open phase protection",
+      "descriptionTh": "ระบบป้องกันเฟสขาดทำงาน",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "35",
+        "Open phase protection",
+        "ระบบป้องกันเฟสขาดทำงาน"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-36",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "36",
+      "descriptionEn": "Misphase protection",
+      "descriptionTh": "ระบบป้องกันลำดับเฟสผิดทำงาน",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "36",
+        "Misphase protection",
+        "ระบบป้องกันลำดับเฟสผิดทำงาน"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-37",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "37",
+      "descriptionEn": "1# system current low",
+      "descriptionTh": "กระแสระบบ 1# ต่ำ",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "37",
+        "1# system current low",
+        "กระแสระบบ 1# ต่ำ"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-38",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "38",
+      "descriptionEn": "2# system current low",
+      "descriptionTh": "กระแสระบบ 2# ต่ำ",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "38",
+        "2# system current low",
+        "กระแสระบบ 2# ต่ำ"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-41",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "41",
+      "descriptionEn": "1# cooling pressure low",
+      "descriptionTh": "แรงดันทำความเย็นระบบ 1# ต่ำ",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "41",
+        "1# cooling pressure low",
+        "แรงดันทำความเย็นระบบ 1# ต่ำ"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-42",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "42",
+      "descriptionEn": "2# cooling pressure low",
+      "descriptionTh": "แรงดันทำความเย็นระบบ 2# ต่ำ",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "42",
+        "2# cooling pressure low",
+        "แรงดันทำความเย็นระบบ 2# ต่ำ"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-43",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "43",
+      "descriptionEn": "1# heating pressure low",
+      "descriptionTh": "แรงดันทำความร้อนระบบ 1# ต่ำ",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "43",
+        "1# heating pressure low",
+        "แรงดันทำความร้อนระบบ 1# ต่ำ"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-44",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "44",
+      "descriptionEn": "2# heating pressure low",
+      "descriptionTh": "แรงดันทำความร้อนระบบ 2# ต่ำ",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "44",
+        "2# heating pressure low",
+        "แรงดันทำความร้อนระบบ 2# ต่ำ"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-49",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "49",
+      "descriptionEn": "Slave module 1 communication failure",
+      "descriptionTh": "การสื่อสารกับโมดูล Slave 1 ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "49",
+        "Slave module 1 communication failure",
+        "การสื่อสารกับโมดูล Slave 1 ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-50",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "50",
+      "descriptionEn": "Slave module 2 communication failure",
+      "descriptionTh": "การสื่อสารกับโมดูล Slave 2 ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "50",
+        "Slave module 2 communication failure",
+        "การสื่อสารกับโมดูล Slave 2 ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-51",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "51",
+      "descriptionEn": "Slave module 4 communication failure",
+      "descriptionTh": "การสื่อสารกับโมดูล Slave 4 ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "51",
+        "Slave module 4 communication failure",
+        "การสื่อสารกับโมดูล Slave 4 ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-52",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "52",
+      "descriptionEn": "Slave module 5 communication failure",
+      "descriptionTh": "การสื่อสารกับโมดูล Slave 5 ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "52",
+        "Slave module 5 communication failure",
+        "การสื่อสารกับโมดูล Slave 5 ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-53",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "53",
+      "descriptionEn": "Slave module 6 communication failure",
+      "descriptionTh": "การสื่อสารกับโมดูล Slave 6 ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "53",
+        "Slave module 6 communication failure",
+        "การสื่อสารกับโมดูล Slave 6 ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-55",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "55",
+      "descriptionEn": "Slave module 7 communication failure",
+      "descriptionTh": "การสื่อสารกับโมดูล Slave 7 ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "55",
+        "Slave module 7 communication failure",
+        "การสื่อสารกับโมดูล Slave 7 ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-56",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "56",
+      "descriptionEn": "Slave module 8 communication failure",
+      "descriptionTh": "การสื่อสารกับโมดูล Slave 8 ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "56",
+        "Slave module 8 communication failure",
+        "การสื่อสารกับโมดูล Slave 8 ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-57",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "57",
+      "descriptionEn": "Slave module 9 communication failure",
+      "descriptionTh": "การสื่อสารกับโมดูล Slave 9 ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "57",
+        "Slave module 9 communication failure",
+        "การสื่อสารกับโมดูล Slave 9 ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-58",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "58",
+      "descriptionEn": "Slave module 10 communication failure",
+      "descriptionTh": "การสื่อสารกับโมดูล Slave 10 ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "58",
+        "Slave module 10 communication failure",
+        "การสื่อสารกับโมดูล Slave 10 ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-59",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "59",
+      "descriptionEn": "Slave module 11 communication failure",
+      "descriptionTh": "การสื่อสารกับโมดูล Slave 11 ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "59",
+        "Slave module 11 communication failure",
+        "การสื่อสารกับโมดูล Slave 11 ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-60",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "60",
+      "descriptionEn": "Slave module 12 communication failure",
+      "descriptionTh": "การสื่อสารกับโมดูล Slave 12 ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "60",
+        "Slave module 12 communication failure",
+        "การสื่อสารกับโมดูล Slave 12 ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-61",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "61",
+      "descriptionEn": "Slave module 13 communication failure",
+      "descriptionTh": "การสื่อสารกับโมดูล Slave 13 ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "61",
+        "Slave module 13 communication failure",
+        "การสื่อสารกับโมดูล Slave 13 ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-62",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "62",
+      "descriptionEn": "Slave module 14 communication failure",
+      "descriptionTh": "การสื่อสารกับโมดูล Slave 14 ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "62",
+        "Slave module 14 communication failure",
+        "การสื่อสารกับโมดูล Slave 14 ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
+    },
+    {
+      "id": "tca-63",
+      "system": "Air cooled TCA",
+      "displaySystem": "Air cooled TCA",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tca"
+      ],
+      "alarm": "63",
+      "descriptionEn": "Slave module 15 communication failure",
+      "descriptionTh": "การสื่อสารกับโมดูล Slave 15 ขัดข้อง",
+      "codeScope": "รหัสจากชุด Failure Code List รุ่น TCA ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "63",
+        "Slave module 15 communication failure",
+        "การสื่อสารกับโมดูล Slave 15 ขัดข้อง"
+      ],
+      "symptoms": [],
+      "possibleCauses": [],
+      "stopIf": []
     }
   ],
   "models": [
@@ -2033,6 +3229,12 @@
       "category": "air-cooled",
       "typeLabel": "Air cooled",
       "label": "TASD"
+    },
+    {
+      "id": "tca",
+      "category": "air-cooled",
+      "typeLabel": "Air cooled",
+      "label": "TCA"
     }
   ]
 }
