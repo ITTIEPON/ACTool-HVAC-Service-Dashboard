@@ -575,6 +575,1414 @@
       "stopIf": [],
       "aiGenerated": true,
       "aiExplanation": "หน้าจอแจ้งว่าอุณหภูมิรอบเครื่องสูงกว่าค่าที่เครื่องกำหนด ควรพิจารณาว่าอุณหภูมิสูงจริงหรือเซนเซอร์อ่านคลาดเคลื่อน"
+    },
+    {
+      "id": "tasd-power-anomaly",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Power anomaly",
+      "titleTh": "ความผิดปกติของไฟฟ้า",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "ระบบป้องกันไฟฟ้าหรือคุณภาพไฟฟ้าหน้างานอาจไม่ตรงกับเงื่อนไขของเครื่อง",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "ค่าตั้งอุปกรณ์ป้องกันไฟฟ้าไม่ตรงข้อกำหนดผู้ผลิต",
+        "แรงดันหรือคุณภาพไฟฟ้าหน้างานผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Power anomaly",
+        "ความผิดปกติของไฟฟ้า",
+        "ค่าตั้งอุปกรณ์ป้องกันไฟฟ้าไม่ตรงข้อกำหนดผู้ผลิต",
+        "แรงดันหรือคุณภาพไฟฟ้าหน้างานผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-compressor-overcurrent",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Over-current of compressor",
+      "titleTh": "กระแสคอมเพรสเซอร์สูง",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "คอมเพรสเซอร์ใช้กระแสเกินช่วงที่กำหนด อาจเกี่ยวข้องกับโหลด การเริ่มเดินเครื่อง หรือแหล่งจ่ายไฟ",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "กระแสขณะทำงานสูงกว่าค่าที่กำหนด",
+        "สภาวะเริ่มเดินเครื่องหรือโหลดไม่เหมาะสม",
+        "แรงดันไฟฟ้าหรืออุปกรณ์ป้องกันมอเตอร์ผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Over-current of compressor",
+        "กระแสคอมเพรสเซอร์สูง",
+        "กระแสขณะทำงานสูงกว่าค่าที่กำหนด",
+        "สภาวะเริ่มเดินเครื่องหรือโหลดไม่เหมาะสม",
+        "แรงดันไฟฟ้าหรืออุปกรณ์ป้องกันมอเตอร์ผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-compressor-built-in-protection",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Built-in protection of compressor",
+      "titleTh": "ระบบป้องกันภายในคอมเพรสเซอร์",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "ระบบป้องกันภายในอาจตัดจากสภาวะไฟฟ้า อุณหภูมิระบายไอ หรืออุณหภูมิขดลวดมอเตอร์",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "ลำดับเฟส แรงดัน เฟสขาด หรือแรงดันไม่สมดุล",
+        "วงจรโมดูลป้องกันภายในผิดปกติ",
+        "อุณหภูมิระบายไอหรือขดลวดมอเตอร์สูง"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Built-in protection of compressor",
+        "ระบบป้องกันภายในคอมเพรสเซอร์",
+        "ลำดับเฟส แรงดัน เฟสขาด หรือแรงดันไม่สมดุล",
+        "วงจรโมดูลป้องกันภายในผิดปกติ",
+        "อุณหภูมิระบายไอหรือขดลวดมอเตอร์สูง"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-oil-level-alarm",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Oil level alarm",
+      "titleTh": "Alarm ระดับน้ำมันคอมเพรสเซอร์",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "ระดับน้ำมันในคอมเพรสเซอร์หรือสัญญาณจากสวิตช์ระดับน้ำมันอาจผิดปกติ",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "ระดับน้ำมันต่ำกว่าช่วงที่กำหนด",
+        "สวิตช์ระดับน้ำมันหรือวงจรสัญญาณผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Oil level alarm",
+        "Alarm ระดับน้ำมันคอมเพรสเซอร์",
+        "ระดับน้ำมันต่ำกว่าช่วงที่กำหนด",
+        "สวิตช์ระดับน้ำมันหรือวงจรสัญญาณผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-fan-motor-overheat",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Fan motor overheating",
+      "titleTh": "มอเตอร์พัดลมร้อนเกิน",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "มอเตอร์พัดลมอาจรับภาระสูง ระบายความร้อนไม่ดี หรือทำงานนอกช่วงที่กำหนด",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "อุปกรณ์ป้องกันมอเตอร์ตั้งค่าไม่ตรงข้อกำหนด",
+        "แผงแลกเปลี่ยนความร้อนมีสิ่งอุดกั้น หรือใบพัด/มอเตอร์ติดขัด",
+        "ภาระการทำงานสูงเกินช่วงที่กำหนด"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Fan motor overheating",
+        "มอเตอร์พัดลมร้อนเกิน",
+        "อุปกรณ์ป้องกันมอเตอร์ตั้งค่าไม่ตรงข้อกำหนด",
+        "แผงแลกเปลี่ยนความร้อนมีสิ่งอุดกั้น หรือใบพัด/มอเตอร์ติดขัด",
+        "ภาระการทำงานสูงเกินช่วงที่กำหนด"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-compressor-reverse-rotation",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Wrong rotation of compressor",
+      "titleTh": "คอมเพรสเซอร์หมุนผิดทิศ",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "ลำดับเฟสไฟฟ้าอาจไม่ถูกต้อง ทำให้ทิศทางหมุนและความต่างแรงดันผิดปกติ",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "ลำดับเฟสไม่ตรงตามข้อกำหนด",
+        "ความดันด้านดูดสูงกว่าด้านจ่าย"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Wrong rotation of compressor",
+        "คอมเพรสเซอร์หมุนผิดทิศ",
+        "ลำดับเฟสไม่ตรงตามข้อกำหนด",
+        "ความดันด้านดูดสูงกว่าด้านจ่าย"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-no-pressure-difference",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "No pressure difference",
+      "titleTh": "ความดันด้านดูดและด้านจ่ายไม่ต่างกัน",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "วงจรคอมเพรสเซอร์อาจสร้างความต่างแรงดันได้ไม่เพียงพอ หรือสภาวะน้ำทำให้ระบบทำงานผิดช่วง",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "การทำงานของคอมเพรสเซอร์หรือวงจรน้ำผิดปกติ",
+        "อุณหภูมิน้ำด้านแหล่งความร้อน/ความเย็นอยู่นอกช่วงเหมาะสม"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "No pressure difference",
+        "ความดันด้านดูดและด้านจ่ายไม่ต่างกัน",
+        "การทำงานของคอมเพรสเซอร์หรือวงจรน้ำผิดปกติ",
+        "อุณหภูมิน้ำด้านแหล่งความร้อน/ความเย็นอยู่นอกช่วงเหมาะสม"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-compressor-start-failure",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Starting failure of compressor",
+      "titleTh": "คอมเพรสเซอร์เริ่มเดินเครื่องไม่สำเร็จ",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "ชุดสตาร์ตแบบ Y-Δ หรือวงจรเริ่มเดินเครื่องอาจทำงานไม่ถูกต้อง",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "ชุดสตาร์ต Y-Δ หรือวงจรควบคุมเริ่มเดินเครื่องผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Starting failure of compressor",
+        "คอมเพรสเซอร์เริ่มเดินเครื่องไม่สำเร็จ",
+        "ชุดสตาร์ต Y-Δ หรือวงจรควบคุมเริ่มเดินเครื่องผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-cutoff-protection",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Cutoff protection",
+      "titleTh": "ระบบป้องกันตัดการทำงาน",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "ระบบน้ำหรือสวิตช์ตรวจจับการไหลอาจไม่ยืนยันสภาวะพร้อมทำงาน",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "ปั๊มน้ำหรืออัตราการไหลไม่ถึงข้อกำหนด",
+        "ทิศทางติดตั้ง ค่าตั้ง หรือสัญญาณของ water switch ไม่ถูกต้อง"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Cutoff protection",
+        "ระบบป้องกันตัดการทำงาน",
+        "ปั๊มน้ำหรืออัตราการไหลไม่ถึงข้อกำหนด",
+        "ทิศทางติดตั้ง ค่าตั้ง หรือสัญญาณของ water switch ไม่ถูกต้อง"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-insufficient-water-flow",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Insufficient water flow protection",
+      "titleTh": "ป้องกันอัตราการไหลน้ำต่ำ",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "อัตราการไหลน้ำในระบบต่ำกว่าค่าที่เครื่องต้องการ หรือสัญญาณ flow switch ผิดปกติ",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "ปั๊มหรือการไหลน้ำไม่เพียงพอ",
+        "วาล์วหรือ water switch ทำงาน/ส่งสัญญาณผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Insufficient water flow protection",
+        "ป้องกันอัตราการไหลน้ำต่ำ",
+        "ปั๊มหรือการไหลน้ำไม่เพียงพอ",
+        "วาล์วหรือ water switch ทำงาน/ส่งสัญญาณผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-excessive-water-delta-t",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Excessive water temperature difference protection",
+      "titleTh": "อุณหภูมิน้ำเข้า–ออกต่างกันมากเกิน",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "ความต่างอุณหภูมิน้ำสูงอาจสัมพันธ์กับอัตราการไหลต่ำหรือวาล์วน้ำเปิดไม่เต็ม",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "อัตราการไหลน้ำไม่ถึงข้อกำหนด",
+        "วาล์วน้ำเปิดไม่เต็ม"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Excessive water temperature difference protection",
+        "อุณหภูมิน้ำเข้า–ออกต่างกันมากเกิน",
+        "อัตราการไหลน้ำไม่ถึงข้อกำหนด",
+        "วาล์วน้ำเปิดไม่เต็ม"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-freezing-point-protection",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Freezing point protection",
+      "titleTh": "ระบบป้องกันอุณหภูมิต่ำ/เสี่ยงเป็นน้ำแข็ง",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "อุณหภูมิน้ำออกอาจต่ำกว่าเกณฑ์ป้องกันของเครื่อง โดยข้อมูลในตารางกล่าวถึงค่า 2°C",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "อุณหภูมิน้ำออกต่ำกว่า 2°C",
+        "อุณหภูมิน้ำก่อนเริ่มระบบต่ำเกินไป",
+        "สวิตช์ป้องกันน้ำแข็งหรือวงจรสัญญาณผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Freezing point protection",
+        "ระบบป้องกันอุณหภูมิต่ำ/เสี่ยงเป็นน้ำแข็ง",
+        "อุณหภูมิน้ำออกต่ำกว่า 2°C",
+        "อุณหภูมิน้ำก่อนเริ่มระบบต่ำเกินไป",
+        "สวิตช์ป้องกันน้ำแข็งหรือวงจรสัญญาณผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-heating-water-overtemp",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Excessive heating water temperature protection",
+      "titleTh": "ป้องกันอุณหภูมิน้ำร้อนสูงเกิน",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "อุณหภูมิน้ำออกขณะทำความร้อนอาจสูงกว่าค่าป้องกัน หรือการไหลน้ำไม่พอ",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "อัตราการไหลน้ำไม่ถึงข้อกำหนด",
+        "อุณหภูมิน้ำออกสูงกว่าค่าป้องกัน"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Excessive heating water temperature protection",
+        "ป้องกันอุณหภูมิน้ำร้อนสูงเกิน",
+        "อัตราการไหลน้ำไม่ถึงข้อกำหนด",
+        "อุณหภูมิน้ำออกสูงกว่าค่าป้องกัน"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-high-discharge-pressure",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "High discharge pressure",
+      "titleTh": "แรงดันด้านจ่ายสูง",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "แรงดันด้านจ่ายสูงกว่าค่าป้องกัน หรือวงจรสวิตช์/เซนเซอร์แรงดันรายงานผิดปกติ",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "แรงดันสูงกว่าค่าที่ตั้งป้องกัน",
+        "สวิตช์แรงดันสูงหรือสัญญาณต่อวงจรผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "High discharge pressure",
+        "แรงดันด้านจ่ายสูง",
+        "แรงดันสูงกว่าค่าที่ตั้งป้องกัน",
+        "สวิตช์แรงดันสูงหรือสัญญาณต่อวงจรผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-low-suction-pressure-cooling",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Low suction pressure (cooling)",
+      "titleTh": "แรงดันด้านดูดต่ำ (โหมดทำความเย็น)",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "แรงดันด้านดูดต่ำกว่าค่าป้องกันในโหมดทำความเย็น หรือสัญญาณ pressure switch ผิดปกติ",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "แรงดันด้านดูดต่ำกว่าค่าป้องกัน",
+        "สวิตช์แรงดันต่ำหรือสัญญาณต่อวงจรผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Low suction pressure (cooling)",
+        "แรงดันด้านดูดต่ำ (โหมดทำความเย็น)",
+        "แรงดันด้านดูดต่ำกว่าค่าป้องกัน",
+        "สวิตช์แรงดันต่ำหรือสัญญาณต่อวงจรผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-low-suction-pressure-heating",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Low suction pressure (heating)",
+      "titleTh": "แรงดันด้านดูดต่ำ (โหมดทำความร้อน)",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "แรงดันด้านดูดต่ำกว่าค่าป้องกันในโหมดทำความร้อน หรือสัญญาณ pressure switch ผิดปกติ",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "แรงดันด้านดูดต่ำกว่าค่าป้องกัน",
+        "สวิตช์แรงดันต่ำหรือสัญญาณต่อวงจรผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Low suction pressure (heating)",
+        "แรงดันด้านดูดต่ำ (โหมดทำความร้อน)",
+        "แรงดันด้านดูดต่ำกว่าค่าป้องกัน",
+        "สวิตช์แรงดันต่ำหรือสัญญาณต่อวงจรผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-high-discharge-temperature",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "High discharge temperature",
+      "titleTh": "อุณหภูมิด้านจ่ายสูง",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "อุณหภูมิระบายไอสูงอาจสัมพันธ์กับการไหลสารทำความเย็น การหล่อลื่น วาล์ว หรือการถ่ายเทความร้อน",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สภาวะทำงานอยู่นอกช่วงที่กำหนด",
+        "วาล์วระบายความร้อนน้ำมันหรือวาล์วในระบบผิดปกติ",
+        "ระดับน้ำมันต่ำ การอุดตัน หรือการรั่วของสารทำความเย็น"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "High discharge temperature",
+        "อุณหภูมิด้านจ่ายสูง",
+        "สภาวะทำงานอยู่นอกช่วงที่กำหนด",
+        "วาล์วระบายความร้อนน้ำมันหรือวาล์วในระบบผิดปกติ",
+        "ระดับน้ำมันต่ำ การอุดตัน หรือการรั่วของสารทำความเย็น"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-suction-pressure-sensor-failure",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Suction pressure sensor failure",
+      "titleTh": "เซนเซอร์แรงดันด้านดูดขัดข้อง",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "สัญญาณเซนเซอร์แรงดันด้านดูดอาจขาด ลัดวงจร หรือแสดงค่าที่ไม่สมเหตุสมผล",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "เซนเซอร์หรือสายสัญญาณเสียหาย",
+        "ค่าความดันที่อ่านได้ต่ำกว่า 0"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Suction pressure sensor failure",
+        "เซนเซอร์แรงดันด้านดูดขัดข้อง",
+        "เซนเซอร์หรือสายสัญญาณเสียหาย",
+        "ค่าความดันที่อ่านได้ต่ำกว่า 0"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-discharge-pressure-sensor-failure",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Discharge pressure sensor failure",
+      "titleTh": "เซนเซอร์แรงดันด้านจ่ายขัดข้อง",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "สัญญาณเซนเซอร์แรงดันด้านจ่ายอาจขาด ลัดวงจร หรือแสดงค่าที่ไม่สมเหตุสมผล",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "เซนเซอร์หรือสายสัญญาณเสียหาย",
+        "ค่าความดันที่อ่านได้ต่ำกว่า 0"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Discharge pressure sensor failure",
+        "เซนเซอร์แรงดันด้านจ่ายขัดข้อง",
+        "เซนเซอร์หรือสายสัญญาณเสียหาย",
+        "ค่าความดันที่อ่านได้ต่ำกว่า 0"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-leaving-water-sensor-disconnection",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Leaving water temperature sensor disconnection",
+      "titleTh": "เซนเซอร์อุณหภูมิน้ำออกขาดการเชื่อมต่อ",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "เซนเซอร์หรือวงจรสัญญาณอุณหภูมิน้ำออกอาจขาดหรือเสียหาย",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สายสัญญาณหรือเซนเซอร์อุณหภูมิน้ำออกผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Leaving water temperature sensor disconnection",
+        "เซนเซอร์อุณหภูมิน้ำออกขาดการเชื่อมต่อ",
+        "สายสัญญาณหรือเซนเซอร์อุณหภูมิน้ำออกผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-leaving-water-reading-zero",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Leaving water temperature not displayed or displayed value is 0",
+      "titleTh": "ไม่แสดงอุณหภูมิน้ำออก หรือแสดงค่า 0",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "controller อาจไม่ได้รับสัญญาณจากเซนเซอร์อุณหภูมิน้ำออก",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สายเซนเซอร์ลัดวงจรหรือเสียหาย",
+        "ตัวเซนเซอร์ผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Leaving water temperature not displayed or displayed value is 0",
+        "ไม่แสดงอุณหภูมิน้ำออก หรือแสดงค่า 0",
+        "สายเซนเซอร์ลัดวงจรหรือเสียหาย",
+        "ตัวเซนเซอร์ผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-return-water-sensor-disconnection",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Return water temperature sensor disconnection",
+      "titleTh": "เซนเซอร์อุณหภูมิน้ำกลับขาดการเชื่อมต่อ",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "เซนเซอร์หรือวงจรสัญญาณอุณหภูมิน้ำกลับอาจขาดหรือเสียหาย",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สายสัญญาณหรือเซนเซอร์อุณหภูมิน้ำกลับผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Return water temperature sensor disconnection",
+        "เซนเซอร์อุณหภูมิน้ำกลับขาดการเชื่อมต่อ",
+        "สายสัญญาณหรือเซนเซอร์อุณหภูมิน้ำกลับผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-return-water-reading-zero",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Return water temperature not displayed or displayed value is 0",
+      "titleTh": "ไม่แสดงอุณหภูมิน้ำกลับ หรือแสดงค่า 0",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "controller อาจไม่ได้รับสัญญาณจากเซนเซอร์อุณหภูมิน้ำกลับ",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สายเซนเซอร์ลัดวงจรหรือเสียหาย",
+        "ตัวเซนเซอร์ผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Return water temperature not displayed or displayed value is 0",
+        "ไม่แสดงอุณหภูมิน้ำกลับ หรือแสดงค่า 0",
+        "สายเซนเซอร์ลัดวงจรหรือเสียหาย",
+        "ตัวเซนเซอร์ผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-fin-temp-sensor-disconnection",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Fin temperature sensor disconnection",
+      "titleTh": "เซนเซอร์อุณหภูมิครีบคอยล์ขาดการเชื่อมต่อ",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "เซนเซอร์หรือวงจรสัญญาณอุณหภูมิครีบคอยล์อาจขาดหรือเสียหาย",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สายสัญญาณหรือเซนเซอร์อุณหภูมิครีบคอยล์ผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Fin temperature sensor disconnection",
+        "เซนเซอร์อุณหภูมิครีบคอยล์ขาดการเชื่อมต่อ",
+        "สายสัญญาณหรือเซนเซอร์อุณหภูมิครีบคอยล์ผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-fin-water-sensor-disconnection",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Fin water temperature sensor disconnection",
+      "titleTh": "เซนเซอร์อุณหภูมิน้ำครีบคอยล์ขาดการเชื่อมต่อ",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "เซนเซอร์หรือวงจรสัญญาณอุณหภูมิน้ำ/ครีบคอยล์อาจขาดหรือเสียหาย",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สายสัญญาณหรือเซนเซอร์อุณหภูมิน้ำ/ครีบคอยล์ผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Fin water temperature sensor disconnection",
+        "เซนเซอร์อุณหภูมิน้ำครีบคอยล์ขาดการเชื่อมต่อ",
+        "สายสัญญาณหรือเซนเซอร์อุณหภูมิน้ำ/ครีบคอยล์ผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-fin-water-reading-zero",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Fin water temperature not displayed or displayed value is 0",
+      "titleTh": "ไม่แสดงอุณหภูมิน้ำ/ครีบคอยล์ หรือแสดงค่า 0",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "controller อาจไม่ได้รับสัญญาณจากเซนเซอร์อุณหภูมิน้ำ/ครีบคอยล์",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สายเซนเซอร์ลัดวงจรหรือเสียหาย",
+        "ตัวเซนเซอร์ผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Fin water temperature not displayed or displayed value is 0",
+        "ไม่แสดงอุณหภูมิน้ำ/ครีบคอยล์ หรือแสดงค่า 0",
+        "สายเซนเซอร์ลัดวงจรหรือเสียหาย",
+        "ตัวเซนเซอร์ผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-environment-temp-sensor-disconnection",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Environment temperature sensor disconnection",
+      "titleTh": "เซนเซอร์อุณหภูมิแวดล้อมขาดการเชื่อมต่อ",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "เซนเซอร์หรือวงจรสัญญาณอุณหภูมิแวดล้อมอาจขาดหรือเสียหาย",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สายสัญญาณหรือเซนเซอร์อุณหภูมิแวดล้อมผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Environment temperature sensor disconnection",
+        "เซนเซอร์อุณหภูมิแวดล้อมขาดการเชื่อมต่อ",
+        "สายสัญญาณหรือเซนเซอร์อุณหภูมิแวดล้อมผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-environment-temp-reading-zero",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Environment temperature not displayed or displayed value is 0",
+      "titleTh": "ไม่แสดงอุณหภูมิแวดล้อม หรือแสดงค่า 0",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "controller อาจไม่ได้รับสัญญาณจากเซนเซอร์อุณหภูมิแวดล้อม",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สายเซนเซอร์ลัดวงจรหรือเสียหาย",
+        "ตัวเซนเซอร์ผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Environment temperature not displayed or displayed value is 0",
+        "ไม่แสดงอุณหภูมิแวดล้อม หรือแสดงค่า 0",
+        "สายเซนเซอร์ลัดวงจรหรือเสียหาย",
+        "ตัวเซนเซอร์ผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-discharge-temp-sensor-disconnection",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Discharge temperature sensor disconnection",
+      "titleTh": "เซนเซอร์อุณหภูมิด้านจ่ายขาดการเชื่อมต่อ",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "เซนเซอร์หรือวงจรสัญญาณอุณหภูมิด้านจ่ายอาจขาดหรือเสียหาย",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สายสัญญาณหรือเซนเซอร์อุณหภูมิด้านจ่ายผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Discharge temperature sensor disconnection",
+        "เซนเซอร์อุณหภูมิด้านจ่ายขาดการเชื่อมต่อ",
+        "สายสัญญาณหรือเซนเซอร์อุณหภูมิด้านจ่ายผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-discharge-temp-reading-zero",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Discharge temperature not displayed or displayed value is 0",
+      "titleTh": "ไม่แสดงอุณหภูมิด้านจ่าย หรือแสดงค่า 0",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "controller อาจไม่ได้รับสัญญาณจากเซนเซอร์อุณหภูมิด้านจ่าย",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สายเซนเซอร์ลัดวงจรหรือเสียหาย",
+        "ตัวเซนเซอร์ผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Discharge temperature not displayed or displayed value is 0",
+        "ไม่แสดงอุณหภูมิด้านจ่าย หรือแสดงค่า 0",
+        "สายเซนเซอร์ลัดวงจรหรือเสียหาย",
+        "ตัวเซนเซอร์ผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-suction-temp-sensor-disconnection",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Suction temperature sensor disconnection",
+      "titleTh": "เซนเซอร์อุณหภูมิด้านดูดขาดการเชื่อมต่อ",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "เซนเซอร์หรือวงจรสัญญาณอุณหภูมิด้านดูดอาจขาดหรือเสียหาย",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สายสัญญาณหรือเซนเซอร์อุณหภูมิด้านดูดผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Suction temperature sensor disconnection",
+        "เซนเซอร์อุณหภูมิด้านดูดขาดการเชื่อมต่อ",
+        "สายสัญญาณหรือเซนเซอร์อุณหภูมิด้านดูดผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-suction-temp-reading-zero",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Suction temperature not displayed or displayed value is 0",
+      "titleTh": "ไม่แสดงอุณหภูมิด้านดูด หรือแสดงค่า 0",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "controller อาจไม่ได้รับสัญญาณจากเซนเซอร์อุณหภูมิด้านดูด",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สายเซนเซอร์ลัดวงจรหรือเสียหาย",
+        "ตัวเซนเซอร์ผิดปกติ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Suction temperature not displayed or displayed value is 0",
+        "ไม่แสดงอุณหภูมิด้านดูด หรือแสดงค่า 0",
+        "สายเซนเซอร์ลัดวงจรหรือเสียหาย",
+        "ตัวเซนเซอร์ผิดปกติ"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-communication-fault",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Communication fault",
+      "titleTh": "การสื่อสารขัดข้อง",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "การสื่อสารระหว่าง controller หรือชุด slave อาจขาดหาย",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สายสื่อสารขาดหรือสัญญาณไม่ต่อเนื่อง",
+        "ชุด slave ไม่มีไฟเลี้ยง"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Communication fault",
+        "การสื่อสารขัดข้อง",
+        "สายสื่อสารขาดหรือสัญญาณไม่ต่อเนื่อง",
+        "ชุด slave ไม่มีไฟเลี้ยง"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-compressor-failure-in-operation",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Compressor failure in operation",
+      "titleTh": "คอมเพรสเซอร์ขัดข้องระหว่างทำงาน",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "คอมเพรสเซอร์อาจหยุดจากไฟเลี้ยงขาด อุปกรณ์ป้องกันกระแสเกิน หรือชุดสตาร์ตผิดปกติ",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "ไฟเลี้ยงหรือวงจรควบคุมขาดช่วง",
+        "อุปกรณ์ป้องกันกระแสเกินตัด",
+        "ชุดสตาร์ตหรือคอมเพรสเซอร์ขัดข้อง"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Compressor failure in operation",
+        "คอมเพรสเซอร์ขัดข้องระหว่างทำงาน",
+        "ไฟเลี้ยงหรือวงจรควบคุมขาดช่วง",
+        "อุปกรณ์ป้องกันกระแสเกินตัด",
+        "ชุดสตาร์ตหรือคอมเพรสเซอร์ขัดข้อง"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-shutdown-shortly-after-starting",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Shutdown shortly after starting",
+      "titleTh": "เครื่องหยุดหลังเริ่มทำงานไม่นาน",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "เครื่องอาจถูกตัดจากฟิวส์วงจรควบคุม ชุด interlock หรือสวิตช์แรงดันสูง/ต่ำ",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "ฟิวส์วงจรควบคุมขาด",
+        "ชุด interlock ทำงานผิดปกติ",
+        "สวิตช์แรงดันสูง/ต่ำตัดวงจร"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Shutdown shortly after starting",
+        "เครื่องหยุดหลังเริ่มทำงานไม่นาน",
+        "ฟิวส์วงจรควบคุมขาด",
+        "ชุด interlock ทำงานผิดปกติ",
+        "สวิตช์แรงดันสูง/ต่ำตัดวงจร"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-compressor-hums-no-start",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Compressor doesn't work but makes sound",
+      "titleTh": "คอมเพรสเซอร์มีเสียงแต่ไม่ทำงาน",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "อาจเกี่ยวข้องกับการต่อวงจร แรงดันไฟต่ำ หรือความเสียหายภายในคอมเพรสเซอร์",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "วงจรไฟฟ้าหรือการต่อสายผิดปกติ",
+        "แรงดันไฟฟ้าต่ำ",
+        "คอมเพรสเซอร์เสียหาย"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Compressor doesn't work but makes sound",
+        "คอมเพรสเซอร์มีเสียงแต่ไม่ทำงาน",
+        "วงจรไฟฟ้าหรือการต่อสายผิดปกติ",
+        "แรงดันไฟฟ้าต่ำ",
+        "คอมเพรสเซอร์เสียหาย"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-compressor-noise-vibration",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Abnormal noise or vibration existing in compressor",
+      "titleTh": "คอมเพรสเซอร์มีเสียงหรือแรงสั่นผิดปกติ",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "อาจมีของเหลวเข้าสู่คอมเพรสเซอร์ วาล์วขยายตัวทำงานผิดปกติ หรือชิ้นส่วนคอมเพรสเซอร์เสียหาย",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "วาล์วขยายตัวเปิดมากผิดปกติหรือมีของเหลวกลับเข้าคอมเพรสเซอร์",
+        "คอมเพรสเซอร์หรือฐานยึดเสียหาย"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Abnormal noise or vibration existing in compressor",
+        "คอมเพรสเซอร์มีเสียงหรือแรงสั่นผิดปกติ",
+        "วาล์วขยายตัวเปิดมากผิดปกติหรือมีของเหลวกลับเข้าคอมเพรสเซอร์",
+        "คอมเพรสเซอร์หรือฐานยึดเสียหาย"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-compressor-loading-unloading-failure",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Compressor failure in loading and deloading",
+      "titleTh": "คอมเพรสเซอร์ปรับโหลด/ลดโหลดผิดปกติ",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "วงจรควบคุมโหลด วาล์วแม่เหล็กไฟฟ้า หรือวงจรน้ำมันอาจทำงานผิดปกติ",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "แผงควบคุมไม่ส่งสัญญาณออกตามปกติ",
+        "วาล์วควบคุมโหลดหรือวงจรน้ำมันอุดตัน/เสียหาย"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Compressor failure in loading and deloading",
+        "คอมเพรสเซอร์ปรับโหลด/ลดโหลดผิดปกติ",
+        "แผงควบคุมไม่ส่งสัญญาณออกตามปกติ",
+        "วาล์วควบคุมโหลดหรือวงจรน้ำมันอุดตัน/เสียหาย"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-oil-level-too-low",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Oil level is too low",
+      "titleTh": "ระดับน้ำมันต่ำ",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "ระดับน้ำมันต่ำอาจเกี่ยวข้องกับการรั่ว วาล์วขยายตัว หรือการตัดต่อเครื่องถี่",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "น้ำมันรั่วจากระบบ",
+        "วาล์วขยายตัวเปิดน้อยเกินไป",
+        "เครื่องเริ่มและหยุดบ่อย"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Oil level is too low",
+        "ระดับน้ำมันต่ำ",
+        "น้ำมันรั่วจากระบบ",
+        "วาล์วขยายตัวเปิดน้อยเกินไป",
+        "เครื่องเริ่มและหยุดบ่อย"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-discharge-pressure-low-cooling",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Discharge pressure too low (Refrigerating)",
+      "titleTh": "แรงดันด้านจ่ายต่ำ (ทำความเย็น)",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "แรงดันต่ำในโหมดทำความเย็นอาจเกี่ยวข้องกับอุณหภูมิแวดล้อม วาล์วขยายตัว หรือปริมาณสารทำความเย็น",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "อุณหภูมิแวดล้อมต่ำ",
+        "วาล์วขยายตัวหรือค่า superheat ผิดปกติ",
+        "สารทำความเย็นไม่เพียงพอหรือมีการรั่ว"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Discharge pressure too low (Refrigerating)",
+        "แรงดันด้านจ่ายต่ำ (ทำความเย็น)",
+        "อุณหภูมิแวดล้อมต่ำ",
+        "วาล์วขยายตัวหรือค่า superheat ผิดปกติ",
+        "สารทำความเย็นไม่เพียงพอหรือมีการรั่ว"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-discharge-pressure-high-cooling",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Discharge pressure too high (Cooling)",
+      "titleTh": "แรงดันด้านจ่ายสูง (ทำความเย็น)",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "แรงดันสูงในโหมดทำความเย็นอาจมาจากอุณหภูมิแวดล้อมสูง การระบายความร้อนไม่ดี หรือปริมาณสารทำความเย็น/ก๊าซในระบบผิดปกติ",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "อุณหภูมิแวดล้อมสูง",
+        "พัดลมหมุนผิดทิศหรือไม่ทำงาน",
+        "คอยล์คอนเดนเซอร์อุดตัน มีสารทำความเย็นมากเกิน หรือมีก๊าซที่ไม่ควบแน่น"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Discharge pressure too high (Cooling)",
+        "แรงดันด้านจ่ายสูง (ทำความเย็น)",
+        "อุณหภูมิแวดล้อมสูง",
+        "พัดลมหมุนผิดทิศหรือไม่ทำงาน",
+        "คอยล์คอนเดนเซอร์อุดตัน มีสารทำความเย็นมากเกิน หรือมีก๊าซที่ไม่ควบแน่น"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-suction-pressure-high-cooling",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Suction pressure is too high (Cooling)",
+      "titleTh": "แรงดันด้านดูดสูง (ทำความเย็น)",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "แรงดันด้านดูดสูงอาจสัมพันธ์กับอุณหภูมิน้ำหรืออัตราการไหลสูง และการตั้งวาล์วขยายตัว",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "อุณหภูมิน้ำหรืออัตราการไหลสูง",
+        "ค่า superheat ของวาล์วขยายตัวต่ำเกินไป"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Suction pressure is too high (Cooling)",
+        "แรงดันด้านดูดสูง (ทำความเย็น)",
+        "อุณหภูมิน้ำหรืออัตราการไหลสูง",
+        "ค่า superheat ของวาล์วขยายตัวต่ำเกินไป"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-suction-pressure-low-cooling",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Suction pressure is too low (Cooling)",
+      "titleTh": "แรงดันด้านดูดต่ำ (ทำความเย็น)",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "แรงดันด้านดูดต่ำอาจเกิดจากน้ำเย็นหรือการไหลต่ำ ตัวกรองอุดตัน หรือสารทำความเย็นไม่พอ",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "อุณหภูมิน้ำต่ำหรืออัตราการไหลไม่เพียงพอ",
+        "ตัวกรองน้ำหรือตัวกรองดรายเออร์อุดตัน",
+        "สารทำความเย็นไม่เพียงพอหรือมีการรั่ว"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Suction pressure is too low (Cooling)",
+        "แรงดันด้านดูดต่ำ (ทำความเย็น)",
+        "อุณหภูมิน้ำต่ำหรืออัตราการไหลไม่เพียงพอ",
+        "ตัวกรองน้ำหรือตัวกรองดรายเออร์อุดตัน",
+        "สารทำความเย็นไม่เพียงพอหรือมีการรั่ว"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-discharge-pressure-high-heating",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Discharge pressure is too high (Heating)",
+      "titleTh": "แรงดันด้านจ่ายสูง (ทำความร้อน)",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "แรงดันสูงในโหมดทำความร้อนอาจเกี่ยวกับการไหลน้ำต่ำ อุณหภูมิน้ำสูง การอุดตัน หรือสารทำความเย็น/ก๊าซที่ไม่ควบแน่นมากเกิน",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "ปั๊มหรือการไหลน้ำผิดปกติ",
+        "ตัวกรองน้ำหรือเครื่องแลกเปลี่ยนความร้อนมีตะกรัน/อุดตัน",
+        "สารทำความเย็นมากเกินหรือมีก๊าซที่ไม่ควบแน่น"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Discharge pressure is too high (Heating)",
+        "แรงดันด้านจ่ายสูง (ทำความร้อน)",
+        "ปั๊มหรือการไหลน้ำผิดปกติ",
+        "ตัวกรองน้ำหรือเครื่องแลกเปลี่ยนความร้อนมีตะกรัน/อุดตัน",
+        "สารทำความเย็นมากเกินหรือมีก๊าซที่ไม่ควบแน่น"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-suction-pressure-high-heating",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Suction pressure is too high (Heating)",
+      "titleTh": "แรงดันด้านดูดสูง (ทำความร้อน)",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "แรงดันด้านดูดสูงอาจสัมพันธ์กับอากาศเข้าเครื่องร้อนเกิน ค่า superheat ต่ำ หรือสารทำความเย็นมากเกิน",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "อุณหภูมิอากาศเข้าคอยล์สูง",
+        "ค่า superheat ของวาล์วขยายตัวต่ำเกินไป",
+        "สารทำความเย็นมากเกิน"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Suction pressure is too high (Heating)",
+        "แรงดันด้านดูดสูง (ทำความร้อน)",
+        "อุณหภูมิอากาศเข้าคอยล์สูง",
+        "ค่า superheat ของวาล์วขยายตัวต่ำเกินไป",
+        "สารทำความเย็นมากเกิน"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-suction-pressure-low-heating",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Suction pressure is too low (Heating)",
+      "titleTh": "แรงดันด้านดูดต่ำ (ทำความร้อน)",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "แรงดันด้านดูดต่ำอาจมาจากสารทำความเย็นไม่พอหรืออากาศผ่านคอยล์ไม่เพียงพอ",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สารทำความเย็นไม่เพียงพอหรือมีการรั่ว",
+        "อากาศผ่านคอยล์ไม่พอหรือคอยล์อุดตัน"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Suction pressure is too low (Heating)",
+        "แรงดันด้านดูดต่ำ (ทำความร้อน)",
+        "สารทำความเย็นไม่เพียงพอหรือมีการรั่ว",
+        "อากาศผ่านคอยล์ไม่พอหรือคอยล์อุดตัน"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-compressor-overheating",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Compressor overheating",
+      "titleTh": "คอมเพรสเซอร์ร้อนเกิน",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "อุณหภูมิสูงอาจเกี่ยวกับการระบายความร้อนน้ำมัน การหล่อลื่น หรือแรงดันและอุณหภูมิของสารทำความเย็น",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "วาล์วระบายความร้อนน้ำมันทำงานผิดปกติ",
+        "ระดับน้ำมันต่ำหรือการหล่อลื่นไม่พอ",
+        "แรงดัน/อุณหภูมิฝั่งสูงหรือฝั่งต่ำอยู่นอกช่วง"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Compressor overheating",
+        "คอมเพรสเซอร์ร้อนเกิน",
+        "วาล์วระบายความร้อนน้ำมันทำงานผิดปกติ",
+        "ระดับน้ำมันต่ำหรือการหล่อลื่นไม่พอ",
+        "แรงดัน/อุณหภูมิฝั่งสูงหรือฝั่งต่ำอยู่นอกช่วง"
+      ],
+      "symptoms": [],
+      "stopIf": []
+    },
+    {
+      "id": "tasd-nfb-tripping",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "NFB tripping",
+      "titleTh": "NFB ตัด",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "อุปกรณ์ป้องกันตัดจากกระแสเกิน วงจรลัดวงจร ไฟรั่วลงดิน หรือมอเตอร์คอมเพรสเซอร์ขัดข้อง",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สายไฟหรือวงจรมีการลัดวงจร",
+        "มีไฟรั่วลงดิน",
+        "มอเตอร์คอมเพรสเซอร์ขัดข้อง"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "NFB tripping",
+        "NFB ตัด",
+        "สายไฟหรือวงจรมีการลัดวงจร",
+        "มีไฟรั่วลงดิน",
+        "มอเตอร์คอมเพรสเซอร์ขัดข้อง"
+      ],
+      "symptoms": [],
+      "stopIf": []
     }
   ],
   "models": [
@@ -589,6 +1997,12 @@
       "category": "package-chiller",
       "typeLabel": "Package Chiller",
       "label": "ACT / AX"
+    },
+    {
+      "id": "tasd",
+      "category": "air-cooled",
+      "typeLabel": "Air cooled",
+      "label": "TASD"
     }
   ]
 }
