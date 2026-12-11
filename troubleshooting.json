@@ -1983,6 +1983,36 @@
       ],
       "symptoms": [],
       "stopIf": []
+    },
+    {
+      "id": "tasd-discharge-pressure-low-heating",
+      "system": "Air cooled TASD",
+      "displaySystem": "Air cooled TASD",
+      "systemTypes": [
+        "air-cooled"
+      ],
+      "modelIds": [
+        "tasd"
+      ],
+      "alarm": "Discharge pressure is too low (Heating)",
+      "titleTh": "แรงดันด้านจ่ายต่ำ (ทำความร้อน)",
+      "explanationLabel": "สรุปจากชุดข้อมูล TASD (เรียบเรียง)",
+      "aiExplanation": "แรงดันด้านจ่ายต่ำในโหมดทำความร้อนอาจเกี่ยวข้องกับการรั่วของสารทำความเย็น วาล์วขยายตัว หรืออัตราการไหลน้ำต่ำ",
+      "causeLabel": "สาเหตุและประเด็นตรวจตามชุด TASD",
+      "possibleCauses": [
+        "สารทำความเย็นไม่เพียงพอหรือมีการรั่ว",
+        "วาล์วขยายตัวหรือค่า superheat ผิดปกติ",
+        "อัตราการไหลน้ำหรือแรงดันอากาศเข้าเครื่องต่ำ"
+      ],
+      "codeScope": "ข้อมูลจากตาราง Faults / Reasons and treatment ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "Discharge pressure is too low (Heating)",
+        "แรงดันด้านจ่ายต่ำ (ทำความร้อน)",
+        "สารทำความเย็นรั่ว",
+        "วาล์วขยายตัว"
+      ],
+      "symptoms": [],
+      "stopIf": []
     }
   ],
   "models": [
