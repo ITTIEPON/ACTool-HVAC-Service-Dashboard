@@ -1,7 +1,7 @@
 /* ACTool HVAC Service — Service Worker
    ทำให้แอปเปิดใช้งานได้แม้ไม่มีสัญญาณอินเทอร์เน็ต หลังจากเปิดใช้ครั้งแรก
    อัปเดต CACHE_VERSION ทุกครั้งที่แก้ไข index.html เพื่อบังคับดึงไฟล์ใหม่ */
-const CACHE_VERSION = 'actool-v12';
+const CACHE_VERSION = 'actool-v13';
 const APP_SHELL = [
   './',
   './index.html',
