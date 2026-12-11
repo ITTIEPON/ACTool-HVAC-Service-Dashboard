@@ -3166,17 +3166,17 @@ function renderTroubleshooting(){
   }
   results.innerHTML=entries.map(item=>{
     const model=(TROUBLESHOOTING_MODELS.find(x=>x.id===modelId)||{}).label||'';
-    const resultSystem=item.aiGenerated?item.system:[item.system,model,TROUBLE_SYSTEM_LABELS[category]||''].filter(Boolean).join(' · ');
+    const resultSystem=item.displaySystem|| (item.aiGenerated?item.system:[item.system,model,TROUBLE_SYSTEM_LABELS[category]||''].filter(Boolean).join(' · '));
     return `
     <details class="subcard trouble-card">
-      <summary><span class="trouble-title-row">${escapeHtml(item.alarm)}${item.descriptionEn ? ' — '+escapeHtml(item.descriptionEn):''}</span><div class="trouble-meta">${escapeHtml(resultSystem)}</div></summary>
+      <summary><span class="trouble-title-row">${escapeHtml(item.alarm)}${item.titleTh ? ' · '+escapeHtml(item.titleTh):(item.descriptionEn ? ' — '+escapeHtml(item.descriptionEn):'')}</span><div class="trouble-meta">${escapeHtml(resultSystem)}</div></summary>
       <div class="trouble-card-body">
         <div class="warn-line">${escapeHtml(item.codeScope)}</div>
         ${troubleDescription(item)}
-        ${item.aiExplanation?'<div><h4>คำอธิบายจาก AI</h4><p>'+escapeHtml(item.aiExplanation)+'</p></div>':''}
+        ${item.aiExplanation?'<div><h4>'+escapeHtml(item.explanationLabel||'คำอธิบายจาก AI')+'</h4><p>'+escapeHtml(item.aiExplanation)+'</p></div>':''}
         ${item.manufacturer||item.model||item.controller?'<div class="trouble-meta">'+escapeHtml([item.manufacturer,item.model,item.controller].filter(Boolean).join(' · '))+'</div>':''}
         ${troubleList('อาการที่พบ',item.symptoms)}
-        ${troubleList(item.aiGenerated?'สาเหตุที่เป็นไปได้ (AI แนะนำ)':'สาเหตุที่เป็นไปได้ (ยังไม่ใช่ข้อสรุป)',item.possibleCauses)}
+        ${troubleList(item.causeLabel||(item.aiGenerated?'สาเหตุที่เป็นไปได้ (AI แนะนำ)':'สาเหตุที่เป็นไปได้ (ยังไม่ใช่ข้อสรุป)'),item.possibleCauses)}
                 ${troubleList('หยุดอยู่ห่างและแจ้งผู้ดูแลทันทีเมื่อ',item.stopIf)}
       </div>
     </details>`;
