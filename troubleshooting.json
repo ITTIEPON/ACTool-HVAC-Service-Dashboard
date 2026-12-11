@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "Contains generic HVAC records and user-provided model-specific alarm descriptions for ACT / AX, TASD, and TCA.",
+  "scope": "Contains generic HVAC records and user-provided model-specific alarm descriptions for ACT / AX, TASD, TCA, and TCAH.",
   "entries": [
     {
       "id": "high-pressure",
@@ -3209,6 +3209,797 @@
       "symptoms": [],
       "possibleCauses": [],
       "stopIf": []
+    },
+    {
+      "id": "tcah-e00",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E00",
+      "descriptionEn": "Communication faults",
+      "descriptionTh": "การสื่อสารขัดข้อง",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E00",
+        "Communication faults",
+        "การสื่อสารขัดข้อง",
+        "ชุด Slave ไม่มีไฟเลี้ยง",
+        "สายสื่อสารหลวมหรือเชื่อมต่อผิด",
+        "แผงควบคุมเสีย"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "ชุด Slave ไม่มีไฟเลี้ยง",
+        "สายสื่อสารหลวมหรือเชื่อมต่อผิด",
+        "แผงควบคุมเสีย"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจไฟเลี้ยงชุด Slave สายสื่อสารระหว่าง controller/master/slave และแผงควบคุมตามคู่มือ",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e01",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E01",
+      "descriptionEn": "Power phase sequence fault",
+      "descriptionTh": "ลำดับเฟสไฟฟ้าผิดปกติ",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E01",
+        "Power phase sequence fault",
+        "ลำดับเฟสไฟฟ้าผิดปกติ",
+        "ลำดับเฟสไฟฟ้าผิดหรือไฟขาดเฟส"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "ลำดับเฟสไฟฟ้าผิดหรือไฟขาดเฟส"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจแหล่งจ่ายและลำดับเฟสตามข้อกำหนดของเครื่อง",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e02",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E02",
+      "descriptionEn": "Water temperature sensor fault in the water tank (only the master unit displays)",
+      "descriptionTh": "เซนเซอร์อุณหภูมิน้ำในถังขัดข้อง (แสดงที่ชุด Master เท่านั้น)",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E02",
+        "Water temperature sensor fault in the water tank (only the master unit displays)",
+        "เซนเซอร์อุณหภูมิน้ำในถังขัดข้อง (แสดงที่ชุด Master เท่านั้น)",
+        "สายเซนเซอร์หลวมหรือขาด",
+        "เซนเซอร์อุณหภูมิเสีย"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "สายเซนเซอร์หลวมหรือขาด",
+        "เซนเซอร์อุณหภูมิเสีย"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจวงจรและเซนเซอร์อุณหภูมิน้ำในถังตามแบบของรุ่น",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e03",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E03",
+      "descriptionEn": "Water outlet temperature sensor failure",
+      "descriptionTh": "เซนเซอร์อุณหภูมิน้ำออกขัดข้อง",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E03",
+        "Water outlet temperature sensor failure",
+        "เซนเซอร์อุณหภูมิน้ำออกขัดข้อง",
+        "สายเซนเซอร์หลวมหรือขาด",
+        "เซนเซอร์อุณหภูมิเสีย"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "สายเซนเซอร์หลวมหรือขาด",
+        "เซนเซอร์อุณหภูมิเสีย"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจวงจรและเซนเซอร์อุณหภูมิน้ำออกตามแบบของรุ่น",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e04",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E04",
+      "descriptionEn": "Direct-heating water inlet temperature sensor fault",
+      "descriptionTh": "เซนเซอร์อุณหภูมิน้ำเข้าระบบทำความร้อนโดยตรงขัดข้อง",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E04",
+        "Direct-heating water inlet temperature sensor fault",
+        "เซนเซอร์อุณหภูมิน้ำเข้าระบบทำความร้อนโดยตรงขัดข้อง",
+        "สายเซนเซอร์หลวมหรือขาด",
+        "เซนเซอร์อุณหภูมิเสีย"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "สายเซนเซอร์หลวมหรือขาด",
+        "เซนเซอร์อุณหภูมิเสีย"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจวงจรและเซนเซอร์อุณหภูมิน้ำเข้าตามแบบของรุ่น",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e05",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E05",
+      "descriptionEn": "Circulating water inlet temperature sensor fault",
+      "descriptionTh": "เซนเซอร์อุณหภูมิน้ำเข้าระบบหมุนเวียนขัดข้อง",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E05",
+        "Circulating water inlet temperature sensor fault",
+        "เซนเซอร์อุณหภูมิน้ำเข้าระบบหมุนเวียนขัดข้อง",
+        "สายเซนเซอร์หลวมหรือขาด",
+        "เซนเซอร์อุณหภูมิเสีย"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "สายเซนเซอร์หลวมหรือขาด",
+        "เซนเซอร์อุณหภูมิเสีย"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจวงจรและเซนเซอร์อุณหภูมิน้ำเข้าระบบหมุนเวียนตามแบบของรุ่น",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e06",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E06",
+      "descriptionEn": "Discharge temperature sensor failure",
+      "descriptionTh": "เซนเซอร์อุณหภูมิด้านจ่ายขัดข้อง",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E06",
+        "Discharge temperature sensor failure",
+        "เซนเซอร์อุณหภูมิด้านจ่ายขัดข้อง",
+        "สายเซนเซอร์หลวมหรือขาด",
+        "เซนเซอร์อุณหภูมิเสีย"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "สายเซนเซอร์หลวมหรือขาด",
+        "เซนเซอร์อุณหภูมิเสีย"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจวงจรและเซนเซอร์อุณหภูมิด้านจ่ายตามแบบของรุ่น",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e07",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E07",
+      "descriptionEn": "Fin-tube heat exchanger tube temperature sensor fault",
+      "descriptionTh": "เซนเซอร์อุณหภูมิท่อของคอยล์แบบ Fin-tube ขัดข้อง",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E07",
+        "Fin-tube heat exchanger tube temperature sensor fault",
+        "เซนเซอร์อุณหภูมิท่อของคอยล์แบบ Fin-tube ขัดข้อง",
+        "สายเซนเซอร์หลวมหรือขาด",
+        "เซนเซอร์อุณหภูมิเสีย"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "สายเซนเซอร์หลวมหรือขาด",
+        "เซนเซอร์อุณหภูมิเสีย"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจวงจรและเซนเซอร์อุณหภูมิท่อคอยล์ตามแบบของรุ่น",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e08",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E08",
+      "descriptionEn": "Return water temperature sensor fault",
+      "descriptionTh": "เซนเซอร์อุณหภูมิน้ำกลับขัดข้อง",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E08",
+        "Return water temperature sensor fault",
+        "เซนเซอร์อุณหภูมิน้ำกลับขัดข้อง",
+        "สายเซนเซอร์หลวมหรือขาด",
+        "เซนเซอร์อุณหภูมิเสีย"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "สายเซนเซอร์หลวมหรือขาด",
+        "เซนเซอร์อุณหภูมิเสีย"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจวงจรและเซนเซอร์อุณหภูมิน้ำกลับตามแบบของรุ่น",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e09",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E09",
+      "descriptionEn": "Outdoor ambient temperature sensor fault",
+      "descriptionTh": "เซนเซอร์อุณหภูมิอากาศภายนอกขัดข้อง",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E09",
+        "Outdoor ambient temperature sensor fault",
+        "เซนเซอร์อุณหภูมิอากาศภายนอกขัดข้อง",
+        "สายเซนเซอร์หลวมหรือขาด",
+        "เซนเซอร์อุณหภูมิเสีย"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "สายเซนเซอร์หลวมหรือขาด",
+        "เซนเซอร์อุณหภูมิเสีย"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจวงจรและเซนเซอร์อุณหภูมิภายนอกตามแบบของรุ่น",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e10",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E10",
+      "descriptionEn": "Water inlet pressure protection",
+      "descriptionTh": "ระบบป้องกันแรงดันน้ำเข้าทำงาน",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E10",
+        "Water inlet pressure protection",
+        "ระบบป้องกันแรงดันน้ำเข้าทำงาน",
+        "สายวาล์วน้ำแบบปรับขั้นหลวม",
+        "แรงดันน้ำเข้าระบบไม่เพียงพอ",
+        "วาล์วน้ำเปิดไม่เต็มหรือระบบน้ำอุดตัน"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "สายวาล์วน้ำแบบปรับขั้นหลวม",
+        "แรงดันน้ำเข้าระบบไม่เพียงพอ",
+        "วาล์วน้ำเปิดไม่เต็มหรือระบบน้ำอุดตัน"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจแรงดันน้ำ วาล์วน้ำ และการอุดตันในระบบตามข้อกำหนดของเครื่อง",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e11",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E11",
+      "descriptionEn": "Direct-heating water flow fault",
+      "descriptionTh": "อัตราการไหลน้ำระบบทำความร้อนโดยตรงผิดปกติ",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E11",
+        "Direct-heating water flow fault",
+        "อัตราการไหลน้ำระบบทำความร้อนโดยตรงผิดปกติ",
+        "แรงดันน้ำไม่พอ",
+        "สายวาล์วน้ำแบบปรับขั้นหรือวาล์วผิดปกติ",
+        "วาล์วน้ำเปิดไม่เต็มหรือระบบน้ำอุดตัน"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "แรงดันน้ำไม่พอ",
+        "สายวาล์วน้ำแบบปรับขั้นหรือวาล์วผิดปกติ",
+        "วาล์วน้ำเปิดไม่เต็มหรือระบบน้ำอุดตัน"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจแรงดันน้ำ วาล์ว อัตราการไหล และตัวกรองตามคู่มือ",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e12",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E12",
+      "descriptionEn": "Circulating water flow fault",
+      "descriptionTh": "อัตราการไหลน้ำหมุนเวียนผิดปกติ",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E12",
+        "Circulating water flow fault",
+        "อัตราการไหลน้ำหมุนเวียนผิดปกติ",
+        "สายเซนเซอร์วัดการไหลหลวม",
+        "ปริมาณน้ำไม่พอหรือวาล์วเปิดไม่เต็ม",
+        "เซนเซอร์การไหลหรือตัวกรองน้ำมีปัญหา"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "สายเซนเซอร์วัดการไหลหลวม",
+        "ปริมาณน้ำไม่พอหรือวาล์วเปิดไม่เต็ม",
+        "เซนเซอร์การไหลหรือตัวกรองน้ำมีปัญหา"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจเซนเซอร์การไหล วาล์ว และตัวกรองในระบบน้ำ",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e13",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E13",
+      "descriptionEn": "Abnormal water level switch (low)",
+      "descriptionTh": "สวิตช์ระดับน้ำต่ำผิดปกติ",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E13",
+        "Abnormal water level switch (low)",
+        "สวิตช์ระดับน้ำต่ำผิดปกติ",
+        "สายสวิตช์ระดับน้ำต่ำหลวมหรือต่อผิด",
+        "ลูกลอยระดับน้ำต่ำเสีย"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "สายสวิตช์ระดับน้ำต่ำหลวมหรือต่อผิด",
+        "ลูกลอยระดับน้ำต่ำเสีย"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจวงจรสวิตช์ระดับน้ำต่ำและลูกลอยตามแบบของรุ่น",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e14",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E14",
+      "descriptionEn": "Abnormal water level switch (medium)",
+      "descriptionTh": "สวิตช์ระดับน้ำปานกลางผิดปกติ",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E14",
+        "Abnormal water level switch (medium)",
+        "สวิตช์ระดับน้ำปานกลางผิดปกติ",
+        "สายสวิตช์ระดับน้ำหลวมหรือต่อผิด",
+        "ลูกลอยระดับน้ำปานกลางเสีย"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "สายสวิตช์ระดับน้ำหลวมหรือต่อผิด",
+        "ลูกลอยระดับน้ำปานกลางเสีย"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจวงจรสวิตช์ระดับน้ำปานกลางและลูกลอยตามแบบของรุ่น",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e15",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E15",
+      "descriptionEn": "Abnormal water level switch (high)",
+      "descriptionTh": "สวิตช์ระดับน้ำสูงผิดปกติ",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E15",
+        "Abnormal water level switch (high)",
+        "สวิตช์ระดับน้ำสูงผิดปกติ",
+        "สายสวิตช์ระดับน้ำหลวมหรือต่อผิด",
+        "ลูกลอยระดับน้ำสูงเสีย"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "สายสวิตช์ระดับน้ำหลวมหรือต่อผิด",
+        "ลูกลอยระดับน้ำสูงเสีย"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจวงจรสวิตช์ระดับน้ำสูงและลูกลอยตามแบบของรุ่น",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e16",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E16",
+      "descriptionEn": "Water tank overflow prompt",
+      "descriptionTh": "แจ้งเตือนน้ำในถังล้น",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E16",
+        "Water tank overflow prompt",
+        "แจ้งเตือนน้ำในถังล้น",
+        "ระดับน้ำในถังสูงเกิน",
+        "สวิตช์ระดับน้ำหรือวงจรตรวจระดับน้ำผิดปกติ"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "ระดับน้ำในถังสูงเกิน",
+        "สวิตช์ระดับน้ำหรือวงจรตรวจระดับน้ำผิดปกติ"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจระดับน้ำและสวิตช์ตรวจระดับน้ำตามคู่มือ",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e17",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E17",
+      "descriptionEn": "Protection of too high outlet water temperature",
+      "descriptionTh": "ระบบป้องกันอุณหภูมิน้ำออกสูงเกิน",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E17",
+        "Protection of too high outlet water temperature",
+        "ระบบป้องกันอุณหภูมิน้ำออกสูงเกิน",
+        "แรงดันน้ำเข้าต่ำ",
+        "วาล์วน้ำแบบปรับขั้นหรือระบบน้ำผิดปกติ",
+        "อุณหภูมิน้ำเข้าสูงหรือระบบน้ำอุดตัน"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "แรงดันน้ำเข้าต่ำ",
+        "วาล์วน้ำแบบปรับขั้นหรือระบบน้ำผิดปกติ",
+        "อุณหภูมิน้ำเข้าสูงหรือระบบน้ำอุดตัน"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจแรงดันน้ำ อุณหภูมิน้ำ วาล์ว และตัวกรองตามค่าที่ผู้ผลิตกำหนด",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e18",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E18",
+      "descriptionEn": "Remote interlocking protection",
+      "descriptionTh": "ระบบป้องกันอินเตอร์ล็อกจากระยะไกลทำงาน",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E18",
+        "Remote interlocking protection",
+        "ระบบป้องกันอินเตอร์ล็อกจากระยะไกลทำงาน",
+        "สัญญาณจากจุดเชื่อมต่อควบคุมระยะไกลขาดหาย"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "สัญญาณจากจุดเชื่อมต่อควบคุมระยะไกลขาดหาย"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจสถานะและวงจรสัญญาณ remote interlock ตามแบบของระบบ",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e19",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E19",
+      "descriptionEn": "Excessive temperature difference between circulating water inlet and outlet",
+      "descriptionTh": "ความต่างอุณหภูมิน้ำเข้า–ออกระบบหมุนเวียนสูงเกิน",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E19",
+        "Excessive temperature difference between circulating water inlet and outlet",
+        "ความต่างอุณหภูมิน้ำเข้า–ออกระบบหมุนเวียนสูงเกิน",
+        "อัตราการไหลน้ำต่ำ",
+        "ตัวกรองน้ำอุดตัน"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "อัตราการไหลน้ำต่ำ",
+        "ตัวกรองน้ำอุดตัน"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจอัตราการไหล ปั๊มน้ำ และตัวกรองเทียบข้อกำหนดของเครื่อง",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e20",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E20",
+      "descriptionEn": "Protection of too high discharge temperature",
+      "descriptionTh": "ระบบป้องกันอุณหภูมิด้านจ่ายสูงเกิน",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E20",
+        "Protection of too high discharge temperature",
+        "ระบบป้องกันอุณหภูมิด้านจ่ายสูงเกิน",
+        "สารทำความเย็นรั่ว",
+        "มีก๊าซที่ไม่ควบแน่นในระบบ",
+        "เซนเซอร์อุณหภูมิคอยล์หลุดหรือเสีย"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "สารทำความเย็นรั่ว",
+        "มีก๊าซที่ไม่ควบแน่นในระบบ",
+        "เซนเซอร์อุณหภูมิคอยล์หลุดหรือเสีย"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจวงจรสารทำความเย็นและเซนเซอร์อุณหภูมิคอยล์ตามคู่มือ",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e21",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E21",
+      "descriptionEn": "Low pressure protection of system",
+      "descriptionTh": "ระบบป้องกันแรงดันต่ำทำงาน",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E21",
+        "Low pressure protection of system",
+        "ระบบป้องกันแรงดันต่ำทำงาน",
+        "วงจรสวิตช์แรงดันต่ำผิดปกติ",
+        "สารทำความเย็นรั่ว",
+        "อุปกรณ์ควบคุมหรือ Evaporator อุดตัน/ถ่ายเทความร้อนไม่ดี",
+        "สวิตช์แรงดันต่ำเสีย"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "วงจรสวิตช์แรงดันต่ำผิดปกติ",
+        "สารทำความเย็นรั่ว",
+        "อุปกรณ์ควบคุมหรือ Evaporator อุดตัน/ถ่ายเทความร้อนไม่ดี",
+        "สวิตช์แรงดันต่ำเสีย"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจวงจรสารทำความเย็น Evaporator และสวิตช์แรงดันต่ำตามคู่มือ",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e22",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E22",
+      "descriptionEn": "High pressure protection of system",
+      "descriptionTh": "ระบบป้องกันแรงดันสูงทำงาน",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E22",
+        "High pressure protection of system",
+        "ระบบป้องกันแรงดันสูงทำงาน",
+        "วงจรสวิตช์แรงดันสูงผิดปกติ",
+        "อัตราการไหลน้ำต่ำหรือตัวกรองอุดตัน",
+        "คอนเดนเซอร์สกปรกหรือทางเดินสารทำความเย็นอุดตัน",
+        "น้ำประปาหรือน้ำป้อนระบบหยุดไหล"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "วงจรสวิตช์แรงดันสูงผิดปกติ",
+        "อัตราการไหลน้ำต่ำหรือตัวกรองอุดตัน",
+        "คอนเดนเซอร์สกปรกหรือทางเดินสารทำความเย็นอุดตัน",
+        "น้ำประปาหรือน้ำป้อนระบบหยุดไหล"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจการไหลน้ำ คอนเดนเซอร์ ตัวกรอง และอุปกรณ์ป้องกันแรงดันสูงตามคู่มือ",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-e23",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "E23",
+      "descriptionEn": "Over-current protection of compressor",
+      "descriptionTh": "ระบบป้องกันกระแสเกินของคอมเพรสเซอร์ทำงาน",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "E23",
+        "Over-current protection of compressor",
+        "ระบบป้องกันกระแสเกินของคอมเพรสเซอร์ทำงาน",
+        "กระแสคอมเพรสเซอร์สูงเกิน",
+        "หม้อแปลงกระแสหรือวงจรวัดกระแสเสีย"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "กระแสคอมเพรสเซอร์สูงเกิน",
+        "หม้อแปลงกระแสหรือวงจรวัดกระแสเสีย"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ช่างตรวจคอมเพรสเซอร์ วงจรวัดกระแส และอุปกรณ์ป้องกันตามคู่มือ",
+      "stopIf": []
+    },
+    {
+      "id": "tcah-cf",
+      "system": "Heat Pump TCAH",
+      "displaySystem": "Heat Pump TCAH",
+      "systemTypes": [
+        "heat-pump"
+      ],
+      "modelIds": [
+        "tcah"
+      ],
+      "alarm": "CF",
+      "descriptionEn": "Ambient temperature is too low and heat pump is limited to start",
+      "descriptionTh": "อุณหภูมิแวดล้อมต่ำ ทำให้จำกัดการเริ่มทำงานของ Heat Pump",
+      "codeScope": "รหัสจากชุด Fault Code TCAH ที่ผู้ใช้ให้มา",
+      "aliases": [
+        "CF",
+        "Ambient temperature is too low and heat pump is limited to start",
+        "อุณหภูมิแวดล้อมต่ำ ทำให้จำกัดการเริ่มทำงานของ Heat Pump",
+        "อุณหภูมิแวดล้อมต่ำกว่า −10°C ตามข้อมูลในภาพ",
+        "เซนเซอร์อุณหภูมิแวดล้อมเสีย"
+      ],
+      "symptoms": [],
+      "causeLabel": "สาเหตุจากชุดข้อมูล TCAH",
+      "possibleCauses": [
+        "อุณหภูมิแวดล้อมต่ำกว่า −10°C ตามข้อมูลในภาพ",
+        "เซนเซอร์อุณหภูมิแวดล้อมเสีย"
+      ],
+      "explanationLabel": "แนวทางจัดการจากชุดข้อมูล TCAH",
+      "aiExplanation": "ยืนยันขีดจำกัดของรุ่นจากคู่มือ และให้ช่างตรวจเซนเซอร์อุณหภูมิภายนอก",
+      "stopIf": []
     }
   ],
   "models": [
@@ -3235,6 +4026,12 @@
       "category": "air-cooled",
       "typeLabel": "Air cooled",
       "label": "TCA"
+    },
+    {
+      "id": "tcah",
+      "category": "heat-pump",
+      "typeLabel": "Heat Pump",
+      "label": "TCAH"
     }
   ]
 }
