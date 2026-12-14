@@ -2200,7 +2200,7 @@ function wetBulbFromDbRh(Tdb, RH, P_kPa){
   const Pws_db = satPws(Tdb);
   if(!isFinite(Pws_db)) return NaN;
   const PwActual_kPa = ((RH/100)*Pws_db)/1000;
-  let lo = Math.min(-100, Tdb - 80);                  // bracket ปรับตาม Tdb
+  let lo = Math.max(-45, Tdb - 80);    // satPws() รองรับ ≥ -45 °C เท่านั้น จึงต้องไม่ให้ bracket ต่ำกว่านี้
   let hi = Tdb;
   for(let i=0;i<80;i++){
     const mid = (lo+hi)/2;
@@ -2649,7 +2649,7 @@ function calcNTC(){
   const disp = parseFloat(document.getElementById('ntc-display').value);
   if(isFinite(disp)){
     const dev = disp - T;
-    const errBlock = `
+    errBlock = `
       <div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)">
         <div class="rlabel">เทียบกับค่าที่อ่านได้จากจอ/PLC</div>
         <div class="sub" style="margin-top:4px">
