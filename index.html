@@ -52,9 +52,11 @@
   .category-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:2px 34px 6px;}
   .category-btn{min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--muted);
     padding:8px 4px;border-radius:10px;font-family:inherit;font-size:12.5px;font-weight:600;
-    cursor:pointer;white-space:nowrap;transition:all .15s ease;}
+    cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all .15s ease;}
   .category-btn.active{background:linear-gradient(135deg,var(--low-dim),var(--panel-2));border-color:var(--low);color:#fff;}
-  @media(max-width:560px){.category-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}.tabs-scroll-btn{top:89px;}.tabs-fade{top:88px;height:calc(100% - 102px);}}
+  @media(max-width:560px){.category-btn{white-space:normal;line-height:1.2;font-size:11px;padding:8px 2px;letter-spacing:-.2px;display:flex;align-items:center;justify-content:center;text-align:center;}}
+  @media(max-width:400px){.category-btn{font-size:10px;letter-spacing:-.3px;}}
+  @media(max-width:820px){.category-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}.tabs-scroll-btn{top:89px;}.tabs-fade{top:88px;height:calc(100% - 102px);}}
   .tabs-scroll-btn{top:48px;}
   .tabs-fade{top:47px;height:calc(100% - 61px);}
   .trouble-card{padding:0;overflow:hidden;}
@@ -192,7 +194,7 @@
       <button class="category-btn" data-group="air">Airside &amp; Load</button>
       <button class="category-btn" data-group="performance">Performance</button>
       <button class="category-btn" data-group="sensors">Instrumentation</button>
-      <button class="category-btn" data-group="other">Utilities &amp; Service Log</button>
+      <button class="category-btn" data-group="other">Utilities &amp; Log</button>
       <button class="category-btn" data-group="troubleshooting">Troubleshooting</button>
     </nav>
     <nav class="tabs" id="tabs" aria-label="เครื่องคำนวณในหมวดที่เลือก">
