@@ -17,6 +17,14 @@
 <meta name="apple-mobile-web-app-title" content="ACTool HVAC Service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  (function(){
+    var t = null;
+    try{ t = localStorage.getItem('actool-theme'); }catch(e){}
+    if(t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 <style>
   :root{
     --bg:#0d1420; --panel:#141d2b; --panel-2:#1a2536; --line:#263244;
@@ -24,16 +32,40 @@
     --low:#3aa0ff; --low-dim:#1c3a55;
     --high:#ff6a45; --high-dim:#5a2c1e;
     --good:#4fce8a; --warn:#f2b84b; --radius:14px;
+    --strong:#fff; --body:#c3cddb; --well:#0a1119; --sym:#9fb2cc; --axis:#3b4c66;
+    --row:#1a2330; --tag:#101825; --track:#1c2636; --on-good:#04121f;
+    --glow-1:#16233a; --glow-2:#241a2c;
+    color-scheme:dark;
   }
+  :root[data-theme="light"]{
+    --bg:#f2f5f9; --panel:#ffffff; --panel-2:#edf1f7; --line:#cfd8e4;
+    --text:#16202e; --muted:#55647a;
+    --low:#0a66bf; --low-dim:#d6eaff;
+    --high:#c33d19; --high-dim:#ffe0d6;
+    --good:#127542; --warn:#8a5a00;
+    --strong:#0f1826; --body:#33415a; --well:#f5f7fb; --sym:#4f617a; --axis:#9dacc1;
+    --row:#e3e8f0; --tag:#ffffff; --track:#dbe2ec; --on-good:#fff;
+    --glow-1:#dcebfb; --glow-2:#f6e6e8;
+    color-scheme:light;
+  }
+  /* แถบหลังนาฬิกา iPhone เป็นสีเข้มเสมอ เพราะตัวอักษรแถบสถานะเป็นสีขาว */
+  body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#0d1420;z-index:10;}
+  .title-block{flex:1;min-width:0;}
+  .theme-btn{flex:none;align-self:flex-start;width:38px;height:38px;border-radius:50%;cursor:pointer;
+    background:var(--panel);border:1px solid var(--line);color:var(--low);
+    display:flex;align-items:center;justify-content:center;}
+  .theme-btn svg{width:19px;height:19px;}
+  .theme-btn .i-moon,:root[data-theme="light"] .theme-btn .i-sun{display:none;}
+  :root[data-theme="light"] .theme-btn .i-moon{display:block;}
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
     background:
-      radial-gradient(1200px 600px at 15% -10%, #16233a 0%, transparent 60%),
-      radial-gradient(900px 500px at 110% 10%, #241a2c 0%, transparent 55%),
+      radial-gradient(1200px 600px at 15% -10%, var(--glow-1) 0%, transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, var(--glow-2) 0%, transparent 55%),
       var(--bg);
     color:var(--text); font-family:'Sarabun', system-ui, sans-serif;
-    min-height:100vh; padding-bottom:60px;
+    min-height:100vh; padding-top:env(safe-area-inset-top); padding-bottom:60px;
   }
   .wrap{max-width:760px;margin:0 auto;padding:18px 16px 0;}
 
@@ -42,7 +74,8 @@
     flex:none;width:72px;height:72px;border-radius:18px;
     background:linear-gradient(150deg,#f7f9fc,#e7ecf3);
     display:flex;align-items:center;justify-content:center;
-    box-shadow:0 8px 20px -6px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.6);
+    border:1px solid var(--line);
+    box-shadow:0 8px 20px -6px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.6);
   }
   .brand-logo{width:78%;height:auto;display:block;}
   .title-block h1{margin:0;font-size:20px;font-weight:800;letter-spacing:.2px;color:var(--text);}
@@ -53,18 +86,18 @@
   .category-btn{min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--muted);
     padding:8px 4px;border-radius:10px;font-family:inherit;font-size:12.5px;font-weight:600;
     cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all .15s ease;}
-  .category-btn.active{background:linear-gradient(135deg,var(--low-dim),var(--panel-2));border-color:var(--low);color:#fff;}
+  .category-btn.active{background:linear-gradient(135deg,var(--low-dim),var(--panel-2));border-color:var(--low);color:var(--strong);}
   @media(max-width:560px){.category-btn{white-space:normal;line-height:1.2;font-size:11px;padding:8px 2px;letter-spacing:-.2px;display:flex;align-items:center;justify-content:center;text-align:center;}}
   @media(max-width:400px){.category-btn{font-size:10px;letter-spacing:-.3px;}}
   @media(max-width:820px){.category-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}}
   .trouble-card{padding:0;overflow:hidden;}
-  .trouble-card summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;color:#fff;}
+  .trouble-card summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;color:var(--strong);}
   .trouble-card summary::-webkit-details-marker{display:none;}
   .trouble-card summary:after{content:'＋';float:right;color:var(--low);}
   .trouble-card[open] summary:after{content:'−';}
   .trouble-card-body{padding:0 16px 14px;}
-  .trouble-card-body h4{margin:12px 0 4px;color:#fff;font-size:13px;}
-  .trouble-card-body ul{margin:4px 0 8px;padding-left:20px;color:#c3cddb;font-size:13px;line-height:1.6;}
+  .trouble-card-body h4{margin:12px 0 4px;color:var(--strong);font-size:13px;}
+  .trouble-card-body ul{margin:4px 0 8px;padding-left:20px;color:var(--body);font-size:13px;line-height:1.6;}
   .trouble-meta{font-size:12px;color:var(--muted);margin-top:4px;}
   .trouble-title-row{display:inline-flex;align-items:center;gap:8px;max-width:90%;}
   nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 34px 14px 34px;scrollbar-width:none;scroll-behavior:smooth;}
@@ -81,10 +114,10 @@
   .tab-btn{flex:none;background:var(--panel);border:1px solid var(--line);color:var(--muted);
     padding:9px 14px;border-radius:999px;font-family:inherit;font-size:13.5px;font-weight:600;
     cursor:pointer;white-space:nowrap;transition:all .15s ease;}
-  .tab-btn.active{background:linear-gradient(135deg,var(--low-dim),var(--panel-2));border-color:var(--low);color:#fff;}
+  .tab-btn.active{background:linear-gradient(135deg,var(--low-dim),var(--panel-2));border-color:var(--low);color:var(--strong);}
 
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 20px;margin-bottom:16px;}
-  .card h2{font-size:16px;margin:0 0 4px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .card h2{font-size:16px;margin:0 0 4px;font-weight:700;color:var(--strong);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .card .desc{color:var(--muted);font-size:13px;margin:0 0 16px;line-height:1.5;}
   .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;
     background:var(--low-dim);color:var(--low);letter-spacing:.3px;}
@@ -106,20 +139,20 @@
   .segmented{display:flex;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
   .segmented button{flex:1;background:transparent;border:none;color:var(--muted);
     font-family:'Sarabun',sans-serif;font-weight:600;font-size:13px;padding:10px 6px;cursor:pointer;}
-  .segmented button.active{background:var(--low-dim);color:#fff;}
+  .segmented button.active{background:var(--low-dim);color:var(--strong);}
 
   .calc-btn{width:100%;margin-top:6px;background:linear-gradient(135deg,#2f8fd1,#3aa0ff);
     color:#04121f;border:none;border-radius:10px;font-family:'Sarabun',sans-serif;
     font-weight:700;font-size:15px;padding:13px;cursor:pointer;box-shadow:0 6px 18px -6px rgba(58,160,255,.5);}
   .calc-btn:active{transform:translateY(1px);}
 
-  .readout{margin-top:16px;background:#0a1119;border:1px solid var(--line);border-radius:12px;padding:16px;display:none;}
+  .readout{margin-top:16px;background:var(--well);border:1px solid var(--line);border-radius:12px;padding:16px;display:none;}
   .readout.show{display:block;}
   .readout .rlabel{font-size:12px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase;}
   .readout .rvalue{font-family:'JetBrains Mono', monospace;font-size:34px;font-weight:700;color:var(--good);margin:2px 0 8px;}
   .readout .rvalue .unit{font-size:16px;color:var(--muted);margin-left:6px;}
-  .readout .sub{font-size:13px;color:#c3cddb;line-height:1.6;}
-  .readout .sub b{color:#fff;}
+  .readout .sub{font-size:13px;color:var(--body);line-height:1.6;}
+  .readout .sub b{color:var(--strong);}
   .status-pill{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;}
   .status-good{background:rgba(79,206,138,.15);color:var(--good);}
   .status-warn{background:rgba(242,184,75,.15);color:var(--warn);}
@@ -137,24 +170,24 @@
   .note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;}
 
   .subcard{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;}
-  .subcard h3{margin:0 0 12px;font-size:14px;color:#fff;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-  .subcard h3 .tag{font-size:10px;font-weight:700;color:var(--muted);background:#101825;
+  .subcard h3{margin:0 0 12px;font-size:14px;color:var(--strong);font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .subcard h3 .tag{font-size:10px;font-weight:700;color:var(--muted);background:var(--tag);
     border:1px solid var(--line);padding:2px 6px;border-radius:5px;letter-spacing:.3px;}
 
   .mini-table{width:100%;border-collapse:collapse;margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:12.5px;}
   .mini-table th{color:var(--muted);text-align:left;font-weight:600;padding:4px 8px;border-bottom:1px solid var(--line);font-family:'Sarabun',sans-serif;}
-  .mini-table td{padding:5px 8px;border-bottom:1px solid #1a2330;color:#cdd7e4;}
-  .mini-table tr.highlight td{background:rgba(58,160,255,.12);color:#fff;font-weight:600;}
+  .mini-table td{padding:5px 8px;border-bottom:1px solid var(--row);color:var(--body);}
+  .mini-table tr.highlight td{background:rgba(58,160,255,.12);color:var(--strong);font-weight:600;}
   .table-scroll{max-height:340px;overflow-y:auto;border-radius:8px;}
-  .pt-chart-title{font-size:13px;font-weight:700;color:#fff;margin-bottom:2px;}
+  .pt-chart-title{font-size:13px;font-weight:700;color:var(--strong);margin-bottom:2px;}
   .pt-chart-sub{font-size:11.5px;color:var(--muted);margin-bottom:8px;}
   #pt-chart-wrap{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:6px 4px 2px;}
   #pt-chart-wrap svg{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none;}
   .pt-chart-read{margin-top:8px;font-size:12.5px;color:var(--muted);min-height:20px;line-height:1.5;}
-  .pt-chart-read b{color:#fff;font-family:'JetBrains Mono',monospace;font-weight:600;}
+  .pt-chart-read b{color:var(--strong);font-family:'JetBrains Mono',monospace;font-weight:600;}
   .ch-grid{stroke:var(--line);stroke-width:1;}
-  .ch-zero{stroke:#3b4c66;stroke-width:1.2;stroke-dasharray:4 3;}
-  .ch-axis{stroke:#3b4c66;stroke-width:1.2;}
+  .ch-zero{stroke:var(--axis);stroke-width:1.2;stroke-dasharray:4 3;}
+  .ch-axis{stroke:var(--axis);stroke-width:1.2;}
   .ch-tick{fill:var(--muted);font-size:12px;font-family:'JetBrains Mono',monospace;}
   .ch-axis-title{fill:var(--muted);font-size:12.5px;font-family:'Sarabun',sans-serif;}
   .ch-line-b{fill:none;stroke:var(--low);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;}
@@ -162,10 +195,10 @@
   .ch-band{fill:rgba(255,106,69,.10);stroke:none;}
   .ch-mark-line{stroke:var(--good);stroke-width:1.2;stroke-dasharray:4 3;}
   .ch-mark-dot{fill:var(--bg);stroke:var(--good);stroke-width:2.6;}
-  .ch-hover-line{stroke:#9fb2cc;stroke-width:1;stroke-dasharray:3 3;}
+  .ch-hover-line{stroke:var(--sym);stroke-width:1;stroke-dasharray:3 3;}
   .ch-hover-dot-b{fill:var(--low);stroke:#fff;stroke-width:1.5;}
   .ch-hover-dot-d{fill:var(--high);stroke:#fff;stroke-width:1.5;}
-  .ch-legend{fill:#cdd7e4;font-size:12.5px;font-family:'Sarabun',sans-serif;}
+  .ch-legend{fill:var(--body);font-size:12.5px;font-family:'Sarabun',sans-serif;}
 
   .cyc-stage{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:340/440;}
   .cyc-stage svg{position:absolute;inset:0;width:100%;height:100%;}
@@ -176,25 +209,25 @@
   .cyc-bulb{fill:var(--muted);}
   .cyc-arrow-hi{fill:var(--high);}
   .cyc-arrow-lo{fill:var(--low);}
-  .cyc-box{fill:var(--panel-2);stroke:#9fb2cc;stroke-width:1.4;}
-  .cyc-sym{fill:none;stroke:#cdd7e4;stroke-width:1.4;stroke-linecap:round;}
+  .cyc-box{fill:var(--panel-2);stroke:var(--sym);stroke-width:1.4;}
+  .cyc-sym{fill:none;stroke:var(--body);stroke-width:1.4;stroke-linecap:round;}
   .cyc-name{fill:var(--muted);font-size:11px;text-anchor:middle;}
   .cyc-name[text-anchor="end"]{text-anchor:end;}
   .cyc-pt{cursor:pointer;}
-  .cyc-pt circle{fill:var(--bg);stroke:#9fb2cc;stroke-width:1.6;}
-  .cyc-pt text{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle;}
+  .cyc-pt circle{fill:var(--bg);stroke:var(--sym);stroke-width:1.6;}
+  .cyc-pt text{fill:var(--strong);font-size:12px;font-weight:700;text-anchor:middle;}
   .cyc-pt.on circle{fill:var(--good);stroke:var(--good);}
-  .cyc-pt.on text{fill:#04121f;}
+  .cyc-pt.on text{fill:var(--on-good);}
   .cyc-in{position:absolute;width:27%;transform:translate(-50%,-50%);}
   .cyc-in label{display:block;font-size:10.5px;color:var(--muted);text-align:center;white-space:nowrap;margin-bottom:2px;}
   .cyc-stage .cyc-in input{padding:4px 2px;text-align:center;border-radius:8px;}
-  .cyc-guide{margin-top:12px;font-size:12.5px;line-height:1.6;color:#c3cddb;background:var(--panel-2);
+  .cyc-guide{margin-top:12px;font-size:12.5px;line-height:1.6;color:var(--body);background:var(--panel-2);
     border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
-  .cyc-guide b{color:#fff;}
+  .cyc-guide b{color:var(--strong);}
   .cyc-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;}
-  .cyc-res{background:#0a1119;border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;}
+  .cyc-res{background:var(--well);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;}
   .cyc-res .k{font-size:10.5px;color:var(--muted);}
-  .cyc-res .v{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#fff;}
+  .cyc-res .v{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--strong);}
   .cyc-res.good .v{color:var(--good);}
   .cyc-res.warn .v{color:var(--warn);}
   .cyc-res.low .v{color:var(--low);}
@@ -202,13 +235,13 @@
 
   .log-entry{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;position:relative;}
   .log-entry .le-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
-  .log-entry .le-tag{font-weight:700;color:#fff;font-size:14.5px;}
+  .log-entry .le-tag{font-weight:700;color:var(--strong);font-size:14.5px;}
   .log-entry .le-date{font-size:11.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
   .log-entry .le-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px;}
-  .log-entry .le-item{background:#0a1119;border-radius:8px;padding:7px 9px;}
+  .log-entry .le-item{background:var(--well);border-radius:8px;padding:7px 9px;}
   .log-entry .le-item .k{font-size:10.5px;color:var(--muted);}
   .log-entry .le-item .v{font-family:'JetBrains Mono', monospace;font-size:14px;color:var(--good);font-weight:700;}
-  .log-entry .le-note{margin-top:10px;font-size:12.5px;color:#c3cddb;font-style:italic;}
+  .log-entry .le-note{margin-top:10px;font-size:12.5px;color:var(--body);font-style:italic;}
   .del-btn{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;
     padding:4px 9px;font-size:11px;cursor:pointer;font-family:'Sarabun',sans-serif;}
   .del-btn:hover{border-color:var(--high);color:var(--high);}
@@ -234,6 +267,10 @@
       <h1>ACTool HVAC Service</h1>
       <p>HVAC Engineering Calculator Suite for Service &amp; Commissioning</p>
     </div>
+    <button type="button" class="theme-btn" id="themeBtn">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+    </button>
   </header>
 
     <nav class="category-tabs" id="categoryTabs" aria-label="หมวดเครื่องคำนวณ">
@@ -1728,6 +1765,27 @@ const SIGTYPES = {
 document.getElementById('cal-sig').innerHTML =
   Object.entries(SIGTYPES).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('');
 
+/* ---------- Theme ---------- */
+(function(){
+  const root = document.documentElement, btn = document.getElementById('themeBtn');
+  const system = window.matchMedia('(prefers-color-scheme: light)');
+  const saved = ()=>{ try{ return localStorage.getItem('actool-theme'); }catch(e){ return null; } };
+  function apply(t){
+    root.dataset.theme = t;
+    document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#f2f5f9' : '#0d1420';
+    const label = t === 'light' ? 'เปลี่ยนเป็นโหมดมืด' : 'เปลี่ยนเป็นโหมดสว่าง';
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+  }
+  apply(root.dataset.theme);
+  btn.addEventListener('click', ()=>{
+    const t = root.dataset.theme === 'light' ? 'dark' : 'light';
+    apply(t);
+    try{ localStorage.setItem('actool-theme', t); }catch(e){}
+  });
+  system.addEventListener('change', e=>{ if(!saved()) apply(e.matches ? 'light' : 'dark'); });
+})();
+
 /* ---------- Tabs ---------- */
 const tabsNav = document.getElementById('tabs');
 const tabsScrollBtn = document.getElementById('tabsScrollBtn');
@@ -1920,9 +1978,9 @@ function miniGauge(value, min, max, lo, hi){
   return `
   <svg viewBox="0 0 180 100" class="mini-gauge">
     <path d="${arcPath(cx,cy,rBand,loAngle,hiAngle)}" fill="none" stroke="var(--good)" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
-    <path d="${arcPath(cx,cy,r,-90,90)}" fill="none" stroke="#1c2636" stroke-width="10" stroke-linecap="round"/>
+    <path d="${arcPath(cx,cy,r,-90,90)}" fill="none" stroke="var(--track)" stroke-width="10" stroke-linecap="round"/>
     <path d="${arcPath(cx,cy,r,-90,vAngle)}" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round"/>
-    <circle cx="${mx.toFixed(2)}" cy="${my.toFixed(2)}" r="7" fill="${color}" stroke="#0a1119" stroke-width="2"/>
+    <circle cx="${mx.toFixed(2)}" cy="${my.toFixed(2)}" r="7" fill="${color}" stroke="var(--well)" stroke-width="2"/>
     <text x="12" y="${cy+16}" text-anchor="start" class="mg-lo">${fmt(min)}</text>
     <text x="${cx*2-12}" y="${cy+16}" text-anchor="end" class="mg-lo">${fmt(max)}</text>
   </svg>`;
@@ -2183,7 +2241,7 @@ function renderPTTable(refKey, unit, highlightT){
     rows += `<tr${cls}><td>${t}</td><td>${cell}</td></tr>`;
   }
   document.getElementById('pt-table-wrap').innerHTML = `
-    <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:2px">ตารางอ้างอิง P–T — ${REF[refKey].label}</div>
+    <div style="font-size:13px;font-weight:700;color:var(--strong);margin-bottom:2px">ตารางอ้างอิง P–T — ${REF[refKey].label}</div>
     <div style="font-size:11.5px;color:var(--muted)">หน่วยความดัน: ${unitShort(unit)}${glide ? ' • แสดงเป็น Bubble / Dew' : ''}${vac ? ' • ค่าติดลบ = ต่ำกว่าบรรยากาศ (สุญญากาศ)' : ''}</div>
     <div class="table-scroll">
     <table class="mini-table">
@@ -2810,7 +2868,7 @@ function renderCalTable(st, lrv, urv, unit, currentPct){
     return `<tr${cls}><td>${p}%</td><td>${fmt(sig,3)}</td><td>${fmt(eng,2)}</td></tr>`;
   }).join('');
   document.getElementById('cal-table-wrap').innerHTML = `
-    <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:2px">ตารางสอบเทียบ 5 จุด</div>
+    <div style="font-size:13px;font-weight:700;color:var(--strong);margin-bottom:2px">ตารางสอบเทียบ 5 จุด</div>
     <div style="font-size:11.5px;color:var(--muted)">ใช้ไล่ตรวจ linearity ทั้งขาขึ้นและขาลง (hysteresis)</div>
     <table class="mini-table">
       <thead><tr><th>% Span</th><th>สัญญาณ (${st.u})</th><th>ค่าจริง (${unit})</th></tr></thead>
