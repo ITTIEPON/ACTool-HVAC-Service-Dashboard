@@ -73,11 +73,11 @@
   .brand-badge{
     flex:none;width:72px;height:72px;border-radius:18px;
     background:linear-gradient(150deg,#f7f9fc,#e7ecf3);
-    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
     border:1px solid var(--line);
-    box-shadow:0 8px 20px -6px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.6);
+    box-shadow:0 8px 20px -6px rgba(0,0,0,.25);
   }
-  .brand-logo{width:78%;height:auto;display:block;}
+  .brand-logo{width:100%;height:100%;object-fit:cover;display:block;}
   .title-block h1{margin:0;font-size:20px;font-weight:800;letter-spacing:.2px;color:var(--text);}
   .title-block p{margin:2px 0 0;font-size:13px;color:var(--muted);}
 
