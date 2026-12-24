@@ -1,7 +1,7 @@
 /* ACTool HVAC Service — Service Worker
    ทำให้แอปเปิดใช้งานได้แม้ไม่มีสัญญาณอินเทอร์เน็ต หลังจากเปิดใช้ครั้งแรก
    อัปเดต CACHE_VERSION ทุกครั้งที่แก้ไข index.html เพื่อบังคับดึงไฟล์ใหม่ */
-const CACHE_VERSION = 'actool-v24';
+const CACHE_VERSION = 'actool-v25';
 const APP_SHELL = [
   './',
   './index.html',
@@ -31,6 +31,14 @@ self.addEventListener('activate', event => {
   );
 });
 
+/* เก็บเฉพาะไฟล์ที่โหลดสำเร็จ ไม่ให้หน้า 404/500 ค้างอยู่ในแคช
+   (opaque คือไฟล์ข้ามโดเมน เช่น ฟอนต์ ซึ่งอ่านสถานะไม่ได้) */
+function saveToCache(req, res){
+  if(!res.ok && res.type !== 'opaque') return;
+  const copy = res.clone();
+  caches.open(CACHE_VERSION).then(cache => cache.put(req, copy));
+}
+
 /* กลยุทธ์: network-first สำหรับ index.html (จะได้อัปเดตทันทีเมื่อออนไลน์)
    cache-first สำหรับไฟล์อื่น ๆ (ไอคอน/ฟอนต์ ฯลฯ) เพื่อความเร็ว */
 self.addEventListener('fetch', event => {
@@ -43,8 +51,7 @@ self.addEventListener('fetch', event => {
     event.respondWith(
       fetch(req)
         .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE_VERSION).then(cache => cache.put(req, copy));
+          saveToCache(req, res);
           return res;
         })
         .catch(() => caches.match(req).then(cached => cached || caches.match('./index.html')))
@@ -55,8 +62,7 @@ self.addEventListener('fetch', event => {
   event.respondWith(
     caches.match(req).then(cached =>
       cached || fetch(req).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE_VERSION).then(cache => cache.put(req, copy));
+        saveToCache(req, res);
         return res;
       }).catch(() => cached)
     )

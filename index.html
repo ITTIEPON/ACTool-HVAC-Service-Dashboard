@@ -91,15 +91,15 @@
   @media(max-width:400px){.category-btn{font-size:10px;letter-spacing:-.3px;}}
   @media(max-width:820px){.category-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}}
   .trouble-card{padding:0;overflow:hidden;}
-  .trouble-card summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;color:var(--strong);}
+  .trouble-card summary{position:relative;cursor:pointer;list-style:none;padding:14px 42px 14px 16px;font-weight:700;color:var(--strong);}
   .trouble-card summary::-webkit-details-marker{display:none;}
-  .trouble-card summary:after{content:'＋';float:right;color:var(--low);}
+  .trouble-card summary:after{content:'＋';position:absolute;top:14px;right:16px;color:var(--low);}
   .trouble-card[open] summary:after{content:'−';}
   .trouble-card-body{padding:0 16px 14px;}
   .trouble-card-body h4{margin:12px 0 4px;color:var(--strong);font-size:13px;}
   .trouble-card-body ul{margin:4px 0 8px;padding-left:20px;color:var(--body);font-size:13px;line-height:1.6;}
   .trouble-meta{font-size:12px;color:var(--muted);margin-top:4px;}
-  .trouble-title-row{display:inline-flex;align-items:center;gap:8px;max-width:90%;}
+  .trouble-title-row{display:inline-flex;align-items:center;gap:8px;max-width:100%;}
   nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 34px 14px 34px;scrollbar-width:none;scroll-behavior:smooth;}
   nav.tabs::-webkit-scrollbar{display:none;}
   .tabs-fade{position:absolute;top:0;right:0;height:calc(100% - 14px);width:44px;
@@ -1435,7 +1435,7 @@
       <h2>Troubleshooting Assistant</h2>
       <p class="desc">เลือกหมวดระบบและรุ่นเครื่องหรือหน้าจอควบคุมก่อน จากนั้นค้น Alarm, Error Code, อาการ หรือสาเหตุ</p>
       <p class="note">รหัสตัวเลข เช่น E01/Fxx ไม่มีความหมายสากลเดียวกัน ต้องเลือกยี่ห้อ/รุ่นเครื่องหรือหน้าจอให้ตรงก่อนเทียบข้อมูล</p>
-      <p class="note">คำอธิบายและสาเหตุที่ AI แนะนำเป็นแนวทางเบื้องต้นจากชื่อ Alarm เท่านั้น ไม่ใช่การวินิจฉัยยืนยัน ให้ช่างผู้ชำนาญตรวจเทียบคู่มือและสภาวะจริงของเครื่อง</p>
+      <p class="note">คำอธิบายและสาเหตุเรียบเรียงจากคู่มือและข้อมูลหน้างาน บางรายการเป็นคำแนะนำเบื้องต้นจาก AI ไม่ใช่การวินิจฉัยยืนยัน ให้ช่างผู้ชำนาญตรวจเทียบคู่มือและสภาวะจริงของเครื่อง</p>
       <div class="field">
         <label for="trouble-category">1. เลือกหมวดระบบ</label>
         <select id="trouble-category">
