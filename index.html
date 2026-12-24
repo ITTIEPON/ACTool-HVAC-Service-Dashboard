@@ -105,10 +105,11 @@
   .tabs-fade{position:absolute;top:0;right:0;height:calc(100% - 14px);width:44px;
     background:linear-gradient(90deg, transparent, var(--bg) 78%);pointer-events:none;}
   .tabs-fade.left{right:auto;left:0;background:linear-gradient(270deg, transparent, var(--bg) 78%);}
-  .tabs-scroll-btn{position:absolute;top:0;right:0;height:38px;width:32px;
+  /* z-index ให้ปุ่มอยู่เหนือแถบไล่สีเสมอ (ปุ่มซ้ายอยู่ก่อนแถบใน DOM) */
+  .tabs-scroll-btn{position:absolute;z-index:2;top:3px;right:0;width:36px;height:36px;padding:0;
     background:var(--panel);border:1px solid var(--line);border-radius:50%;
     color:var(--low);display:flex;align-items:center;justify-content:center;
-    cursor:pointer;font-size:16px;box-shadow:0 4px 10px rgba(0,0,0,.35);}
+    cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent;}
   .tabs-scroll-btn.left{right:auto;left:0;}
   .tabs-scroll-btn svg{width:16px;height:16px;}
   .tab-btn{flex:none;background:var(--panel);border:1px solid var(--line);color:var(--muted);
