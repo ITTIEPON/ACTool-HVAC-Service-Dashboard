@@ -167,6 +167,39 @@
   .ch-hover-dot-d{fill:var(--high);stroke:#fff;stroke-width:1.5;}
   .ch-legend{fill:#cdd7e4;font-size:12.5px;font-family:'Sarabun',sans-serif;}
 
+  .cyc-stage{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:340/440;}
+  .cyc-stage svg{position:absolute;inset:0;width:100%;height:100%;}
+  .cyc-hi,.cyc-lo,.cyc-sense{fill:none;stroke-width:2.4;stroke-linejoin:round;}
+  .cyc-hi{stroke:var(--high);}
+  .cyc-lo{stroke:var(--low);}
+  .cyc-sense{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3;}
+  .cyc-bulb{fill:var(--muted);}
+  .cyc-arrow-hi{fill:var(--high);}
+  .cyc-arrow-lo{fill:var(--low);}
+  .cyc-box{fill:var(--panel-2);stroke:#9fb2cc;stroke-width:1.4;}
+  .cyc-sym{fill:none;stroke:#cdd7e4;stroke-width:1.4;stroke-linecap:round;}
+  .cyc-name{fill:var(--muted);font-size:11px;text-anchor:middle;}
+  .cyc-name[text-anchor="end"]{text-anchor:end;}
+  .cyc-pt{cursor:pointer;}
+  .cyc-pt circle{fill:var(--bg);stroke:#9fb2cc;stroke-width:1.6;}
+  .cyc-pt text{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle;}
+  .cyc-pt.on circle{fill:var(--good);stroke:var(--good);}
+  .cyc-pt.on text{fill:#04121f;}
+  .cyc-in{position:absolute;width:27%;transform:translate(-50%,-50%);}
+  .cyc-in label{display:block;font-size:10.5px;color:var(--muted);text-align:center;white-space:nowrap;margin-bottom:2px;}
+  .cyc-stage .cyc-in input{padding:4px 2px;text-align:center;border-radius:8px;}
+  .cyc-guide{margin-top:12px;font-size:12.5px;line-height:1.6;color:#c3cddb;background:var(--panel-2);
+    border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+  .cyc-guide b{color:#fff;}
+  .cyc-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;}
+  .cyc-res{background:#0a1119;border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;}
+  .cyc-res .k{font-size:10.5px;color:var(--muted);}
+  .cyc-res .v{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#fff;}
+  .cyc-res.good .v{color:var(--good);}
+  .cyc-res.warn .v{color:var(--warn);}
+  .cyc-res.low .v{color:var(--low);}
+  .cyc-res .s{font-size:10.5px;color:var(--muted);min-height:15px;}
+
   .log-entry{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;position:relative;}
   .log-entry .le-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
   .log-entry .le-tag{font-weight:700;color:#fff;font-size:14.5px;}
@@ -216,7 +249,8 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
     <nav class="tabs" id="tabs" aria-label="เครื่องคำนวณในหมวดที่เลือก">
-      <button class="tab-btn active" data-group="refrigeration" data-tab="approach">Approach</button>
+      <button class="tab-btn active" data-group="refrigeration" data-tab="cycle">Refrigeration cycle</button>
+      <button class="tab-btn" data-group="refrigeration" data-tab="approach">Approach</button>
       <button class="tab-btn" data-group="refrigeration" data-tab="pt">P–T น้ำยา</button>
       <button class="tab-btn" data-group="refrigeration" data-tab="sh">Superheat</button>
       <button class="tab-btn" data-group="refrigeration" data-tab="sc">Subcool</button>
@@ -243,8 +277,110 @@
     </button>
   </div>
 
+  <!-- ================= REFRIGERATION CYCLE ================= -->
+  <section class="panel" id="panel-cycle">
+    <div class="card">
+      <h2>Refrigeration Cycle</h2>
+      <p class="desc">กรอกค่าที่วัดได้ลงบนแผนภาพตามจุดหมายเลข ① – ⑤ ระบบคำนวณให้ทันที แตะช่องหรือหมายเลขเพื่อดูวิธีวัด</p>
+
+      <div class="field">
+        <label for="cycle-ref">น้ำยาแอร์ (Refrigerant)</label>
+        <select id="cycle-ref"></select>
+      </div>
+      <div class="field row">
+        <div>
+          <span class="field-label" id="cycle-mode-label">① ③ ป้อนด้วย</span>
+          <div class="segmented" id="cycle-mode" role="group" aria-labelledby="cycle-mode-label">
+            <button class="active" data-v="p">แรงดัน</button>
+            <button data-v="t">อุณหภูมิอิ่มตัว</button>
+          </div>
+        </div>
+        <div>
+          <label for="cycle-p-unit">หน่วยแรงดัน</label>
+          <select id="cycle-p-unit"></select>
+        </div>
+      </div>
+
+      <div class="cyc-stage">
+        <svg viewBox="0 0 340 440" aria-hidden="true">
+          <!-- ท่อ: แดง = ด้านแรงดันสูง, น้ำเงิน = ด้านแรงดันต่ำ -->
+          <path class="cyc-hi" d="M290 197V60H50V390H72"/>
+          <path class="cyc-lo" d="M98 390H290V253"/>
+          <path class="cyc-sense" d="M85 376V352H266V385"/>
+          <circle class="cyc-bulb" cx="266" cy="390" r="5"/>
+          <path class="cyc-arrow-hi" d="M290 70l-6 13h12zM246 60l13-6v12zM50 112l-6-13h12zM50 372l-6-13h12z"/>
+          <path class="cyc-arrow-lo" d="M290 362l-6 13h12zM122 390l-13-6v12z"/>
+
+          <!-- Condenser -->
+          <rect class="cyc-box" x="112" y="30" width="116" height="56" rx="8"/>
+          <circle class="cyc-sym" cx="170" cy="52" r="15"/>
+          <path class="cyc-sym" d="M170 52V39M170 52l11 7M170 52l-11 7M132 68v12M151 68v12M170 70v10M189 68v12M208 68v12"/>
+          <text class="cyc-name" x="170" y="22">Condenser</text>
+
+          <!-- Compressor -->
+          <circle class="cyc-box" cx="290" cy="225" r="28"/>
+          <path class="cyc-sym" d="M274 232l16-14 16 14M278 243l12-10 12 10"/>
+          <text class="cyc-name" x="255" y="229" text-anchor="end">Compressor</text>
+
+          <!-- Receiver / Filter drier / Sight glass -->
+          <rect class="cyc-box" x="37" y="130" width="26" height="62" rx="12"/>
+          <path class="cyc-sym" d="M39 150h22M45 156h12"/>
+          <rect class="cyc-box" x="39" y="246" width="22" height="30" rx="2"/>
+          <path class="cyc-sym" d="M39 246l22 30M61 246l-22 30"/>
+          <rect class="cyc-box" x="39" y="284" width="22" height="24" rx="2"/>
+          <circle class="cyc-sym" cx="50" cy="296" r="7"/>
+
+          <!-- Expansion valve -->
+          <path class="cyc-box" d="M72 380l13 10-13 10zM98 380l-13 10 13 10z"/>
+          <circle class="cyc-box" cx="85" cy="376" r="7"/>
+          <text class="cyc-name" x="85" y="416">Exp. Valve</text>
+
+          <!-- Evaporator -->
+          <rect class="cyc-box" x="128" y="362" width="116" height="56" rx="8"/>
+          <circle class="cyc-sym" cx="186" cy="384" r="15"/>
+          <path class="cyc-sym" d="M186 384v-13M186 384l11 7M186 384l-11 7M148 400v12M167 400v12M186 402v10M205 400v12M224 400v12"/>
+          <text class="cyc-name" x="186" y="434">Evaporator</text>
+
+          <!-- จุดวัด -->
+          <g class="cyc-pt" data-pt="1"><circle cx="290" cy="286" r="11"/><text x="290" y="290">1</text></g>
+          <g class="cyc-pt" data-pt="2"><circle cx="290" cy="336" r="11"/><text x="290" y="340">2</text></g>
+          <g class="cyc-pt" data-pt="3"><circle cx="290" cy="112" r="11"/><text x="290" y="116">3</text></g>
+          <g class="cyc-pt" data-pt="4"><circle cx="290" cy="166" r="11"/><text x="290" y="170">4</text></g>
+          <g class="cyc-pt" data-pt="5"><circle cx="50" cy="336" r="11"/><text x="50" y="340">5</text></g>
+        </svg>
+
+        <div class="cyc-in" style="left:50%;top:27.7%" data-pt="3">
+          <label for="cycle-pc" id="cycle-pc-label">③ Discharge P</label>
+          <input type="number" id="cycle-pc" step="0.1" inputmode="decimal">
+        </div>
+        <div class="cyc-in" style="left:68%;top:38.6%" data-pt="4">
+          <label for="cycle-td">④ ท่อ Dis. °C</label>
+          <input type="number" id="cycle-td" step="0.1">
+        </div>
+        <div class="cyc-in" style="left:33%;top:48.9%" data-pt="5">
+          <label for="cycle-tl">⑤ ท่อ Liquid °C</label>
+          <input type="number" id="cycle-tl" step="0.1">
+        </div>
+        <div class="cyc-in" style="left:68%;top:61.4%" data-pt="2">
+          <label for="cycle-ts">② ท่อ Suc. °C</label>
+          <input type="number" id="cycle-ts" step="0.1">
+        </div>
+        <div class="cyc-in" style="left:50%;top:73.9%" data-pt="1">
+          <label for="cycle-pe" id="cycle-pe-label">① Suction P</label>
+          <input type="number" id="cycle-pe" step="0.1" inputmode="decimal">
+        </div>
+      </div>
+
+      <div class="cyc-guide" id="cycle-guide" aria-live="polite">แตะช่องกรอกหรือหมายเลขบนแผนภาพ เพื่อดูตำแหน่งและวิธีวัด</div>
+      <div class="cyc-results" id="cycle-results"></div>
+      <div id="cycle-msg"></div>
+
+      <p class="note">ช่วงอ้างอิงเป็นค่าตัวอย่างเดียวกับแท็บ Superheat / Subcool / Compression Ratio ให้ยึดคู่มือผู้ผลิตเป็นหลัก การคำนวณถือว่าแรงดันท่อน้ำยาเหลวเท่ากับ Discharge Pressure (ไม่คิดแรงดันตกในคอนเดนเซอร์และท่อ) สารผสม zeotropic ใช้ Dew point กับ Superheat และ Bubble point กับ Subcool</p>
+    </div>
+  </section>
+
   <!-- ================= COND APPROACH - WATER ================= -->
-  <section class="panel" id="panel-approach">
+  <section class="panel hide" id="panel-approach">
     <section class="approach-calc" id="panel-condw">
     <div class="card">
       <h2>Condenser Approach — Water Cooled <span class="badge hi">High Side</span></h2>
@@ -1572,10 +1708,10 @@ function fillSelect(sel, options, isUnit){
   ).join('');
 }
 const refKeys = Object.keys(REF);
-['condw-ref','conda-ref','evap-ref','pt-ref','sh-ref','sc-ref','log-ref'].forEach(id=>{
+['cycle-ref','condw-ref','conda-ref','evap-ref','pt-ref','sh-ref','sc-ref','log-ref'].forEach(id=>{
   fillSelect(document.getElementById(id), refKeys, false);
 });
-['condw-p-unit','conda-p-unit','evap-p-unit','pt-p-unit','sh-p-unit','sc-p-unit','pt-out-unit','cr-suc-unit','cr-dis-unit','log-suc-unit','log-dis-unit'].forEach(id=>{
+['cycle-p-unit','condw-p-unit','conda-p-unit','evap-p-unit','pt-p-unit','sh-p-unit','sc-p-unit','pt-out-unit','cr-suc-unit','cr-dis-unit','log-suc-unit','log-dis-unit'].forEach(id=>{
   const el = document.getElementById(id);
   if(!el) return;
   fillSelect(el, PUNITS, true);
@@ -2980,6 +3116,124 @@ function convPress(src){
   if(src!=='kpa') kpa.value = fmt(kPa,1);
   if(src!=='kgcm') kg.value = fmt(kPa/98.0665,3);
 }
+
+/* ============================================================
+   REFRIGERATION CYCLE — คำนวณสดจากจุดวัดบนแผนภาพ
+   ============================================================ */
+const CYCLE_GUIDE = {
+  1: '<b>① Suction Pressure</b> — ต่อเกจด้าน Low ที่ Service port ท่อดูดใกล้คอมเพรสเซอร์ อ่านขณะเครื่องทำงานคงที่',
+  2: '<b>② อุณหภูมิท่อ Suction</b> — ติดเซนเซอร์แนบท่อทางออก Evaporator ใกล้กระเปาะวาล์ว ขัดผิวท่อให้สะอาดและหุ้มฉนวนทับ ใช้หา Superheat',
+  3: '<b>③ Discharge Pressure</b> — ต่อเกจด้าน High ที่ Service port ท่อจ่ายหรือท่อน้ำยาเหลว ใช้หา SCT',
+  4: '<b>④ อุณหภูมิท่อ Discharge</b> — วัดบนท่อจ่ายห่างจากคอมเพรสเซอร์ประมาณ 15 ซม. และหุ้มฉนวนเซนเซอร์ ระวังท่อร้อน',
+  5: '<b>⑤ อุณหภูมิท่อ Liquid</b> — วัดบนท่อน้ำยาเหลวก่อนเข้า Expansion valve ใช้หา Subcool',
+};
+
+function cycleShowPoint(n){
+  document.querySelectorAll('.cyc-pt').forEach(g=>g.classList.toggle('on', g.dataset.pt === n));
+  document.getElementById('cycle-guide').innerHTML = CYCLE_GUIDE[n];
+}
+
+function cycleCard(label, value, unit, sub, state){
+  return `<div class="cyc-res ${state||''}"><div class="k">${label}</div>`
+       + `<div class="v">${isFinite(value) ? fmt(value, unit===':1'?2:1) : '—'}</div>`
+       + `<div class="s">${isFinite(value) ? (sub || unit) : unit}</div></div>`;
+}
+function cycleRange(v, lo, hi){
+  if(!isFinite(v)) return ['', ''];
+  if(v < lo) return ['low', 'ต่ำกว่าช่วงตัวอย่าง'];
+  if(v > hi) return ['warn', 'สูงกว่าช่วงตัวอย่าง'];
+  return ['good', 'อยู่ในช่วงตัวอย่าง'];
+}
+
+function calcCycle(){
+  const ref = document.getElementById('cycle-ref').value;
+  const mode = document.querySelector('#cycle-mode .active').dataset.v;
+  const unit = document.getElementById('cycle-p-unit').value;
+  const num = id => parseFloat(document.getElementById(id).value);
+  const msgs = [];
+
+  /* ฝั่งอิ่มตัว: คืน {p: ความดันสัมบูรณ์, t: อุณหภูมิ} */
+  const side = (id, curve, name)=>{
+    const v = num(id);
+    if(!isFinite(v)) return {p:NaN, t:NaN};
+    if(mode === 'p'){
+      const p = toKpaAbs(v, unit), t = satTempFromP(ref, p, curve);
+      if(!isFinite(t)) msgs.push(`${name}: ${satTempError(ref)}`);
+      return {p: isFinite(t) ? p : NaN, t};
+    }
+    const p = satPFromTemp(ref, v, curve);
+    if(!isFinite(p)) msgs.push(`${name}: ${satTempInputError(ref)}`);
+    return {p, t: isFinite(p) ? v : NaN};
+  };
+  const ev = side('cycle-pe', 'dew', '① Suction');
+  const cd = side('cycle-pc', 'bubble', '③ Discharge');
+  const temp = (id, name)=>{
+    const v = num(id);
+    if(!isFinite(v)) return NaN;
+    if(!isPhysicalTempC(v)){ msgs.push(`${name}: อุณหภูมิต้องสูงกว่าศูนย์สัมบูรณ์ (−273.15 °C)`); return NaN; }
+    return v;
+  };
+  const ts = temp('cycle-ts', '② ท่อ Suction');
+  const td = temp('cycle-td', '④ ท่อ Discharge');
+  const tl = temp('cycle-tl', '⑤ ท่อ Liquid');
+
+  const sh = ts - ev.t;
+  const sc = cd.t - tl;
+  let cr = cd.p / ev.p;
+  if(isFinite(cr) && cr <= 1){ msgs.push('แรงดันด้าน Discharge ต้องสูงกว่าด้าน Suction — ตรวจว่ากรอกสลับช่องหรือไม่'); cr = NaN; }
+  const cdDew = !isFinite(cd.p) ? NaN : satTempFromP(ref, cd.p, 'dew');
+  const dsh = td - cdDew;
+
+  const [shS, shT] = cycleRange(sh, 4, 10);
+  const [scS, scT] = cycleRange(sc, 4, 8);
+  const [crS, crT] = cycleRange(cr, 2, 5);
+  document.getElementById('cycle-results').innerHTML =
+      cycleCard('Superheat', sh, '°C', shT, shS)
+    + cycleCard('Subcool', sc, '°C', scT, scS)
+    + cycleCard('Compression Ratio', cr, ':1', crT, crS)
+    + cycleCard('SST (ระเหย)', ev.t, '°C')
+    + cycleCard('SCT (ควบแน่น)', cd.t, '°C')
+    + cycleCard('Discharge SH', dsh, '°C', '', dsh <= 0 ? 'warn' : '');
+
+  if(sh <= 0) msgs.push('Superheat ≤ 0 — เสี่ยงน้ำยาเหลวไหลกลับเข้าคอมเพรสเซอร์ ควรหยุดตรวจสอบ');
+  if(sc <= 0) msgs.push('Subcool ≤ 0 — อาจมีไอผสมในท่อน้ำยาเหลว (flash gas) ตรวจปริมาณน้ำยาและดรายเออร์');
+  if(dsh <= 0) msgs.push('อุณหภูมิท่อ Discharge ไม่สูงกว่าอุณหภูมิอิ่มตัว — ตรวจค่าที่วัด หรืออาจมีน้ำยาเหลวเข้าคอมเพรสเซอร์');
+  if(td > 107) msgs.push('อุณหภูมิท่อ Discharge เกิน 107 °C — เสี่ยงน้ำมันเสื่อมสภาพ (เกณฑ์ทั่วไป ให้เทียบคู่มือคอมเพรสเซอร์)');
+  document.getElementById('cycle-msg').innerHTML =
+    msgs.map(m=>`<div class="warn-line">⚠ ${m}</div>`).join('');
+}
+
+(function(){
+  const panel = document.getElementById('panel-cycle');
+  const setLabels = ()=>{
+    const byP = document.querySelector('#cycle-mode .active').dataset.v === 'p';
+    document.getElementById('cycle-pe-label').textContent = byP ? '① Suction P' : '① ระเหย °C';
+    document.getElementById('cycle-pc-label').textContent = byP ? '③ Discharge P' : '③ ควบแน่น °C';
+    ['cycle-pe','cycle-pc'].forEach(id=>{
+      const el = document.getElementById(id);
+      el.value = '';
+      if(byP) el.setAttribute('inputmode','decimal'); else el.removeAttribute('inputmode');
+    });
+    document.getElementById('cycle-p-unit').disabled = !byP;
+  };
+  panel.addEventListener('input', calcCycle);
+  panel.addEventListener('change', calcCycle);
+  document.getElementById('cycle-mode').addEventListener('click', e=>{
+    const btn = e.target.closest('button'); if(!btn || btn.classList.contains('active')) return;
+    [...e.currentTarget.children].forEach(b=>b.classList.toggle('active', b === btn));
+    setLabels();
+    calcCycle();
+  });
+  panel.addEventListener('focusin', e=>{
+    const box = e.target.closest('.cyc-in');
+    if(box) cycleShowPoint(box.dataset.pt);
+  });
+  panel.addEventListener('click', e=>{
+    const pt = e.target.closest('.cyc-pt');
+    if(pt) cycleShowPoint(pt.dataset.pt);
+  });
+  calcCycle();
+})();
 
 /* ============================================================
    AUTO-CLEAR RESULTS + ENTER TO CALCULATE
